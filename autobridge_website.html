@@ -1,0 +1,1640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Autobridge LLC — Your Bridge from the US to Nigeria</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #050C1A;
+  --navy2: #0B1729;
+  --navy3: #112040;
+  --gold: #E3A000;
+  --gold-light: #FFD04D;
+  --gold-dim: rgba(227,160,0,0.15);
+  --blue: #2563EB;
+  --blue-light: #4A80FF;
+  --blue-dim: rgba(37,99,235,0.12);
+  --white: #FFFFFF;
+  --white70: rgba(255,255,255,0.7);
+  --white40: rgba(255,255,255,0.4);
+  --white15: rgba(255,255,255,0.07);
+  --white08: rgba(255,255,255,0.04);
+  --border: rgba(255,255,255,0.08);
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--navy);
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--navy); }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+
+/* ── UTILITY ── */
+.container { max-width: 1160px; margin: 0 auto; padding: 0 32px; }
+.gold { color: var(--gold); }
+.blue { color: var(--blue-light); }
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  padding: 18px 0;
+  background: rgba(5,12,26,0.85);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--border);
+  transition: all .3s;
+}
+.nav-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  max-width: 1160px; margin: 0 auto; padding: 0 32px;
+}
+.nav-logo {
+  display: flex; align-items: center; gap: 12px;
+  text-decoration: none;
+}
+.nav-logo-icon {
+  width: 40px; height: 40px;
+  background: linear-gradient(135deg, var(--gold-light), #C77700);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 18px; color: var(--navy); letter-spacing: 1px;
+  flex-shrink: 0;
+}
+.nav-logo-text {
+  display: flex; flex-direction: column; line-height: 1;
+}
+.nav-logo-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 22px; color: var(--white); letter-spacing: 2px;
+}
+.nav-logo-sub {
+  font-size: 9px; font-weight: 500; letter-spacing: 3px;
+  text-transform: uppercase; color: var(--gold);
+}
+.nav-links {
+  display: flex; align-items: center; gap: 32px; list-style: none;
+}
+.nav-links a {
+  font-size: 13px; font-weight: 500; letter-spacing: 0.5px;
+  color: var(--white70); text-decoration: none;
+  transition: color .2s;
+}
+.nav-links a:hover { color: var(--white); }
+.nav-cta {
+  background: linear-gradient(135deg, var(--gold), #C77700);
+  color: var(--navy) !important;
+  font-weight: 700 !important;
+  padding: 10px 24px;
+  border-radius: 8px;
+  letter-spacing: 0.5px !important;
+}
+.nav-cta:hover { opacity: 0.88; }
+
+.hamburger {
+  display: none; flex-direction: column; gap: 5px; cursor: pointer;
+  background: none; border: none; padding: 4px;
+}
+.hamburger span {
+  display: block; width: 24px; height: 2px;
+  background: var(--white); border-radius: 2px; transition: all .3s;
+}
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: flex; align-items: center;
+  padding: 120px 0 80px;
+  position: relative; overflow: hidden;
+}
+
+/* Grid background */
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(227,160,0,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(227,160,0,0.04) 1px, transparent 1px);
+  background-size: 72px 72px;
+  z-index: 0;
+}
+
+/* Glow blobs */
+.hero-glow1 {
+  position: absolute; top: -100px; right: -150px;
+  width: 700px; height: 700px; border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(227,160,0,0.08) 0%, transparent 70%);
+  z-index: 0;
+}
+.hero-glow2 {
+  position: absolute; bottom: -200px; left: -100px;
+  width: 600px; height: 600px; border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(37,99,235,0.1) 0%, transparent 70%);
+  z-index: 0;
+}
+
+.hero-inner {
+  position: relative; z-index: 2;
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 80px; align-items: center;
+  max-width: 1160px; margin: 0 auto; padding: 0 32px;
+}
+
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--gold-dim);
+  border: 1px solid rgba(227,160,0,0.3);
+  border-radius: 100px; padding: 6px 16px;
+  font-size: 12px; font-weight: 600; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--gold);
+  margin-bottom: 28px;
+}
+.hero-badge-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--gold); animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.7); }
+}
+
+.hero-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(64px, 6vw, 92px);
+  line-height: 0.92; letter-spacing: 2px;
+  margin-bottom: 24px;
+}
+.hero-title .line2 { color: var(--gold); display: block; }
+.hero-title .line3 { color: var(--blue-light); }
+
+.hero-desc {
+  font-size: 17px; font-weight: 300; color: var(--white70);
+  line-height: 1.75; max-width: 480px; margin-bottom: 40px;
+}
+.hero-desc strong { color: var(--white); font-weight: 500; }
+
+.hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: linear-gradient(135deg, var(--gold), #C77700);
+  color: var(--navy); font-weight: 700; font-size: 14px;
+  letter-spacing: 0.5px; padding: 15px 32px;
+  border-radius: 10px; text-decoration: none; border: none; cursor: pointer;
+  transition: transform .2s, box-shadow .2s;
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(227,160,0,0.3); }
+
+.btn-secondary {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: transparent; color: var(--white);
+  font-weight: 500; font-size: 14px; letter-spacing: 0.5px;
+  padding: 15px 32px; border-radius: 10px;
+  border: 1px solid var(--border); text-decoration: none; cursor: pointer;
+  transition: border-color .2s, background .2s;
+}
+.btn-secondary:hover { border-color: rgba(255,255,255,0.25); background: var(--white15); }
+
+.hero-stats {
+  display: flex; gap: 36px; margin-top: 52px;
+  padding-top: 36px; border-top: 1px solid var(--border);
+}
+.stat-item {}
+.stat-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 42px; color: var(--gold); letter-spacing: 1px; line-height: 1;
+}
+.stat-label {
+  font-size: 12px; font-weight: 500; letter-spacing: 1.5px;
+  text-transform: uppercase; color: var(--white40); margin-top: 4px;
+}
+
+/* Hero right - visual card stack */
+.hero-visual { position: relative; height: 500px; }
+
+.hero-card {
+  position: absolute;
+  background: var(--navy2);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 28px 32px;
+}
+
+.hc-main {
+  top: 0; right: 0; width: 100%;
+  background: linear-gradient(135deg, var(--navy2), var(--navy3));
+  border-color: rgba(227,160,0,0.2);
+}
+
+.hc-floating1 {
+  bottom: 60px; left: -20px; width: 200px;
+  background: linear-gradient(135deg, rgba(37,99,235,0.15), rgba(37,99,235,0.05));
+  border-color: rgba(37,99,235,0.3);
+  animation: float1 4s ease-in-out infinite;
+}
+
+.hc-floating2 {
+  top: 30px; left: -30px; width: 160px;
+  background: var(--gold-dim);
+  border-color: rgba(227,160,0,0.3);
+  animation: float2 5s ease-in-out infinite;
+}
+
+@keyframes float1 {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+@keyframes float2 {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(8px); }
+}
+
+.hc-label {
+  font-size: 10px; font-weight: 600; letter-spacing: 2.5px;
+  text-transform: uppercase; color: var(--white40); margin-bottom: 14px;
+}
+.hc-main-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 26px; color: var(--white); line-height: 1.3; margin-bottom: 20px;
+}
+
+.route-line {
+  display: flex; align-items: center; gap: 10px; margin-bottom: 12px;
+}
+.route-dot {
+  width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
+}
+.route-dot.gold { background: var(--gold); }
+.route-dot.blue { background: var(--blue-light); }
+.route-line-bar {
+  flex: 1; height: 1px;
+  background: linear-gradient(90deg, var(--gold), var(--blue-light));
+  opacity: 0.4;
+}
+.route-text {
+  font-size: 13px; font-weight: 500; color: var(--white70);
+}
+
+.port-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.port-tag {
+  background: var(--white15); border: 1px solid var(--border);
+  border-radius: 6px; padding: 5px 12px;
+  font-size: 11px; font-weight: 600; letter-spacing: 1px;
+  text-transform: uppercase; color: var(--white70);
+}
+
+.float-stat { text-align: center; }
+.float-stat-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 32px; line-height: 1;
+}
+.float-stat-label {
+  font-size: 10px; font-weight: 500; letter-spacing: 1.5px;
+  text-transform: uppercase; color: var(--white40); margin-top: 4px;
+}
+
+/* ── SECTION COMMON ── */
+section { padding: 100px 0; }
+
+.section-eyebrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: 11px; font-weight: 700; letter-spacing: 3px;
+  text-transform: uppercase; color: var(--gold);
+  margin-bottom: 16px;
+}
+.section-eyebrow::before {
+  content: '';
+  display: block; width: 24px; height: 2px; background: var(--gold);
+}
+
+.section-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(44px, 4vw, 64px);
+  letter-spacing: 1px; line-height: 1;
+  margin-bottom: 16px;
+}
+
+.section-desc {
+  font-size: 17px; font-weight: 300;
+  color: var(--white70); line-height: 1.75; max-width: 560px;
+}
+
+/* ── SERVICES ── */
+.services { background: var(--navy2); }
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  margin-top: 64px;
+  border-radius: 20px; overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.service-card {
+  background: var(--navy);
+  padding: 40px 36px;
+  position: relative; overflow: hidden;
+  transition: background .3s;
+}
+.service-card:hover { background: var(--navy3); }
+.service-card::after {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 3px;
+  transition: opacity .3s;
+  opacity: 0;
+}
+.service-card:hover::after { opacity: 1; }
+.sc-gold::after { background: linear-gradient(90deg, var(--gold), var(--gold-light)); }
+.sc-blue::after { background: linear-gradient(90deg, var(--blue), var(--blue-light)); }
+.sc-teal::after { background: linear-gradient(90deg, #0EA5E9, #06B6D4); }
+
+.service-icon {
+  width: 56px; height: 56px; border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 26px; margin-bottom: 24px;
+}
+.si-gold { background: var(--gold-dim); }
+.si-blue { background: var(--blue-dim); }
+.si-teal { background: rgba(14,165,233,0.1); }
+
+.service-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 26px; letter-spacing: 1px; margin-bottom: 12px;
+}
+.service-desc {
+  font-size: 14px; font-weight: 300; color: var(--white70); line-height: 1.7;
+}
+.service-features {
+  list-style: none; margin-top: 20px; display: flex; flex-direction: column; gap: 8px;
+}
+.service-features li {
+  font-size: 13px; color: var(--white70);
+  display: flex; align-items: center; gap: 10px;
+}
+.service-features li::before {
+  content: '';
+  width: 5px; height: 5px; border-radius: 50%;
+  background: var(--gold); flex-shrink: 0;
+}
+
+/* ── HOW IT WORKS ── */
+.how-header { text-align: center; margin-bottom: 72px; }
+.how-header .section-desc { margin: 0 auto; }
+
+.steps-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 2px; position: relative;
+}
+
+.step-card {
+  background: var(--navy2);
+  border: 1px solid var(--border);
+  border-radius: 16px; padding: 36px 28px;
+  position: relative;
+  transition: border-color .3s, transform .2s;
+}
+.step-card:hover { border-color: rgba(227,160,0,0.3); transform: translateY(-4px); }
+
+.step-number {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 72px; letter-spacing: 1px; line-height: 1;
+  color: rgba(227,160,0,0.1);
+  position: absolute; top: 16px; right: 20px;
+}
+.step-icon-wrap {
+  width: 48px; height: 48px; border-radius: 12px;
+  background: var(--gold-dim); border: 1px solid rgba(227,160,0,0.2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; margin-bottom: 20px;
+}
+.step-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 22px; letter-spacing: 1px; margin-bottom: 10px;
+}
+.step-desc {
+  font-size: 13px; font-weight: 300; color: var(--white70); line-height: 1.65;
+}
+.step-connector {
+  position: absolute; top: 50px; right: -20px;
+  width: 38px; height: 2px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+  z-index: 2;
+}
+
+/* ── PORTS ── */
+.ports { background: var(--navy2); }
+
+.ports-intro {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 80px; align-items: center;
+}
+
+.ports-map {
+  position: relative;
+  background: var(--navy3);
+  border: 1px solid var(--border);
+  border-radius: 20px; padding: 40px;
+  overflow: hidden;
+}
+.ports-map::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(37,99,235,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(37,99,235,0.05) 1px, transparent 1px);
+  background-size: 30px 30px;
+}
+.ports-title-card {
+  position: relative; z-index: 2;
+  font-size: 11px; font-weight: 600; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--white40); margin-bottom: 28px;
+}
+.port-row {
+  display: flex; align-items: center; gap: 16px;
+  padding: 16px 0; border-bottom: 1px solid var(--border);
+  position: relative; z-index: 2;
+  transition: background .2s;
+}
+.port-row:last-child { border-bottom: none; }
+.port-row:hover { background: var(--white08); border-radius: 10px; padding-left: 12px; padding-right: 12px; }
+.port-flag { font-size: 28px; flex-shrink: 0; }
+.port-info {}
+.port-city {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 22px; letter-spacing: 1px; color: var(--white);
+}
+.port-detail {
+  font-size: 12px; font-weight: 500; letter-spacing: 1px;
+  text-transform: uppercase; color: var(--white40);
+}
+.port-type {
+  margin-left: auto;
+  display: flex; flex-direction: column; gap: 4px; align-items: flex-end;
+}
+.port-badge {
+  font-size: 10px; font-weight: 700; letter-spacing: 1px;
+  padding: 3px 10px; border-radius: 100px;
+  text-transform: uppercase;
+}
+.pb-gold { background: var(--gold-dim); color: var(--gold); border: 1px solid rgba(227,160,0,0.3); }
+.pb-blue { background: var(--blue-dim); color: var(--blue-light); border: 1px solid rgba(74,128,255,0.3); }
+
+.ports-right {}
+.ports-right .section-eyebrow { display: flex; }
+.ports-perks { display: flex; flex-direction: column; gap: 24px; margin-top: 40px; }
+.perk-item { display: flex; gap: 20px; align-items: flex-start; }
+.perk-icon {
+  width: 44px; height: 44px; border-radius: 12px;
+  background: var(--gold-dim); border: 1px solid rgba(227,160,0,0.2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; flex-shrink: 0;
+}
+.perk-text {}
+.perk-title { font-size: 16px; font-weight: 600; margin-bottom: 4px; }
+.perk-desc { font-size: 13px; font-weight: 300; color: var(--white70); line-height: 1.6; }
+
+/* ── SHIPPING TYPES ── */
+.shipping-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 24px; margin-top: 64px;
+}
+.ship-card {
+  border-radius: 20px; padding: 48px 40px;
+  position: relative; overflow: hidden;
+}
+.ship-card-roro {
+  background: linear-gradient(135deg, var(--navy3) 0%, #0D2050 100%);
+  border: 1px solid rgba(37,99,235,0.25);
+}
+.ship-card-container {
+  background: linear-gradient(135deg, #1A1200 0%, #2A1E00 100%);
+  border: 1px solid rgba(227,160,0,0.25);
+}
+.ship-bg-text {
+  position: absolute; bottom: -20px; right: -10px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 120px; letter-spacing: 2px; line-height: 1;
+  opacity: 0.05; pointer-events: none; white-space: nowrap;
+}
+.ship-icon { font-size: 48px; margin-bottom: 20px; }
+.ship-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 36px; letter-spacing: 2px; margin-bottom: 12px;
+}
+.ship-desc { font-size: 15px; font-weight: 300; color: var(--white70); line-height: 1.7; margin-bottom: 24px; }
+.ship-bullets { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.ship-bullets li {
+  font-size: 14px; color: var(--white70);
+  display: flex; align-items: center; gap: 10px;
+}
+.ship-bullets li::before {
+  content: '→'; font-size: 14px; font-weight: 700;
+}
+.sb-blue li::before { color: var(--blue-light); }
+.sb-gold li::before { color: var(--gold); }
+
+/* ── WHY US ── */
+.whyus { background: var(--navy2); }
+.whyus-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 24px; margin-top: 64px;
+}
+.why-card {
+  background: var(--navy); border: 1px solid var(--border);
+  border-radius: 16px; padding: 32px 28px;
+  transition: border-color .3s, transform .2s;
+}
+.why-card:hover { border-color: rgba(227,160,0,0.3); transform: translateY(-3px); }
+.why-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 52px; color: var(--gold); opacity: 0.25; line-height: 1; margin-bottom: 16px;
+}
+.why-title { font-size: 17px; font-weight: 600; margin-bottom: 10px; }
+.why-desc { font-size: 14px; font-weight: 300; color: var(--white70); line-height: 1.7; }
+
+/* ── TESTIMONIALS ── */
+.testi-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 24px; margin-top: 64px;
+}
+.testi-card {
+  background: var(--navy2); border: 1px solid var(--border);
+  border-radius: 16px; padding: 32px;
+}
+.testi-stars { color: var(--gold); font-size: 14px; letter-spacing: 2px; margin-bottom: 16px; }
+.testi-text {
+  font-family: 'DM Serif Display', serif; font-style: italic;
+  font-size: 16px; line-height: 1.65; color: var(--white70);
+  margin-bottom: 24px;
+}
+.testi-author { display: flex; align-items: center; gap: 12px; }
+.testi-avatar {
+  width: 40px; height: 40px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 15px; flex-shrink: 0;
+}
+.ta-gold { background: var(--gold-dim); color: var(--gold); }
+.ta-blue { background: var(--blue-dim); color: var(--blue-light); }
+.ta-green { background: rgba(16,185,129,0.12); color: #10B981; }
+.testi-name { font-size: 14px; font-weight: 600; }
+.testi-loc { font-size: 12px; color: var(--white40); }
+
+/* ── CTA BANNER ── */
+.cta-banner {
+  background: linear-gradient(135deg, var(--navy3) 0%, #0D2050 50%, var(--navy3) 100%);
+  border-top: 1px solid rgba(37,99,235,0.2);
+  border-bottom: 1px solid rgba(37,99,235,0.2);
+  text-align: center; padding: 100px 0;
+  position: relative; overflow: hidden;
+}
+.cta-banner::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at center, rgba(227,160,0,0.06) 0%, transparent 70%);
+}
+.cta-banner-content { position: relative; z-index: 2; }
+.cta-banner-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(48px, 5vw, 72px);
+  letter-spacing: 2px; margin-bottom: 16px;
+}
+.cta-banner-title span { color: var(--gold); }
+.cta-banner-desc {
+  font-size: 18px; font-weight: 300; color: var(--white70);
+  max-width: 500px; margin: 0 auto 40px;
+}
+.cta-banner-btns { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+
+/* ── CONTACT ── */
+.contact-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 80px; margin-top: 64px;
+}
+.contact-info { display: flex; flex-direction: column; gap: 32px; }
+.contact-item { display: flex; gap: 20px; align-items: flex-start; }
+.contact-icon {
+  width: 48px; height: 48px; border-radius: 12px;
+  background: var(--gold-dim); border: 1px solid rgba(227,160,0,0.2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; flex-shrink: 0;
+}
+.contact-label {
+  font-size: 11px; font-weight: 600; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--white40); margin-bottom: 6px;
+}
+.contact-value {
+  font-size: 16px; font-weight: 500; color: var(--white);
+  line-height: 1.5;
+}
+.contact-value a { color: var(--gold); text-decoration: none; }
+.contact-value a:hover { text-decoration: underline; }
+
+.contact-form {
+  background: var(--navy2); border: 1px solid var(--border);
+  border-radius: 20px; padding: 40px;
+}
+.form-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 28px; letter-spacing: 1px; margin-bottom: 28px;
+}
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+.form-group { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+.form-group label {
+  font-size: 12px; font-weight: 600; letter-spacing: 1.5px;
+  text-transform: uppercase; color: var(--white40);
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+  background: var(--navy); border: 1px solid var(--border);
+  border-radius: 10px; padding: 14px 16px;
+  color: var(--white); font-family: 'DM Sans', sans-serif;
+  font-size: 15px; outline: none;
+  transition: border-color .2s;
+}
+.form-group input::placeholder,
+.form-group textarea::placeholder { color: var(--white40); }
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus { border-color: var(--gold); }
+.form-group select { appearance: none; cursor: pointer; }
+.form-group select option { background: var(--navy2); }
+.form-group textarea { resize: vertical; min-height: 100px; }
+
+/* ── FOOTER ── */
+footer {
+  background: #020810;
+  border-top: 1px solid var(--border);
+  padding: 64px 0 32px;
+}
+.footer-grid {
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 48px; margin-bottom: 48px;
+}
+.footer-brand {}
+.footer-logo { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.footer-logo-icon {
+  width: 38px; height: 38px; background: linear-gradient(135deg, var(--gold-light), #C77700);
+  border-radius: 9px; display: flex; align-items: center; justify-content: center;
+  font-family: 'Bebas Neue', sans-serif; font-size: 17px; color: var(--navy);
+}
+.footer-logo-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 20px; color: var(--white); letter-spacing: 2px;
+}
+.footer-tagline {
+  font-size: 14px; font-weight: 300; color: var(--white40);
+  line-height: 1.6; max-width: 280px;
+}
+.footer-col-title {
+  font-size: 12px; font-weight: 700; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--white40);
+  margin-bottom: 20px;
+}
+.footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.footer-links a {
+  font-size: 14px; color: var(--white70); text-decoration: none;
+  transition: color .2s;
+}
+.footer-links a:hover { color: var(--gold); }
+.footer-bottom {
+  border-top: 1px solid var(--border); padding-top: 28px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.footer-copy { font-size: 13px; color: var(--white40); }
+.footer-divider {
+  width: 100%; height: 2px; margin-bottom: 32px;
+  background: linear-gradient(90deg, var(--gold), var(--blue-light), transparent);
+  opacity: 0.4;
+}
+
+/* ── MOBILE NAV ── */
+.mobile-menu {
+  display: none;
+  position: fixed; top: 73px; left: 0; right: 0; z-index: 99;
+  background: rgba(5,12,26,0.98);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  padding: 24px 32px;
+}
+.mobile-menu.open { display: flex; flex-direction: column; gap: 20px; }
+.mobile-menu a {
+  font-size: 16px; color: var(--white70); text-decoration: none; font-weight: 500;
+}
+
+/* ── ANIMATIONS ── */
+.fade-up {
+  opacity: 0; transform: translateY(24px);
+  transition: opacity .6s ease, transform .6s ease;
+}
+.fade-up.visible { opacity: 1; transform: translateY(0); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1024px) {
+  .services-grid { grid-template-columns: 1fr 1fr; }
+  .steps-grid { grid-template-columns: 1fr 1fr; }
+  .step-connector { display: none; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .hero-inner { grid-template-columns: 1fr; gap: 40px; }
+  .hero-visual { display: none; }
+  .hero-stats { gap: 20px; }
+  .services-grid { grid-template-columns: 1fr; }
+  .steps-grid { grid-template-columns: 1fr; }
+  .ports-intro { grid-template-columns: 1fr; gap: 40px; }
+  .shipping-grid { grid-template-columns: 1fr; }
+  .whyus-grid { grid-template-columns: 1fr; }
+  .testi-grid { grid-template-columns: 1fr; }
+  .contact-grid { grid-template-columns: 1fr; gap: 48px; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+}
+
+@keyframes waPulse{0%{transform:scale(1);opacity:.8;}100%{transform:scale(1.7);opacity:0;}}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+
+</style>
+</head>
+<body>
+
+<!-- ── NAVIGATION ── -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#home" class="nav-logo">
+      <div class="nav-logo-icon">AB</div>
+      <div class="nav-logo-text">
+        <span class="nav-logo-name">AUTOBRIDGE</span>
+        <span class="nav-logo-sub">LLC · Oakland, CA</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#how">How It Works</a></li>
+      <li><a href="#search">Find a Car</a></li><li><a href="#calculator">Calculator</a></li><li><a href="#ports">Ports</a></li>
+      <li><a href="#shipping">Shipping</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="/portal/">Client Portal</a></li>
+      <li><a href="#contact" class="nav-cta">Get a Quote</a></li>
+    </ul>
+    <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#services" onclick="toggleMenu()">Services</a>
+  <a href="#how" onclick="toggleMenu()">How It Works</a>
+  <a href="#search" onclick="toggleMenu()">Find a Car</a>
+  <a href="#calculator" onclick="toggleMenu()">Price Calculator</a>
+  <a href="#ports" onclick="toggleMenu()">Our Ports</a>
+  <a href="#shipping" onclick="toggleMenu()">Shipping Types</a>
+  <a href="#contact" onclick="toggleMenu()">Contact Us</a>
+  <a href="/portal/" onclick="toggleMenu()">Client Portal</a>
+  <a href="#contact" onclick="toggleMenu()" class="btn-primary" style="text-align:center;">Get a Quote →</a>
+</div>
+
+<!-- ── HERO ── -->
+<section class="hero" id="home">
+  <div class="hero-glow1"></div>
+  <div class="hero-glow2"></div>
+
+  <div class="hero-inner">
+    <div class="hero-left fade-up">
+      <div class="hero-badge">
+        <div class="hero-badge-dot"></div>
+        Trusted by Nigerian Importers
+      </div>
+
+      <h1 class="hero-title">
+        WE BID,
+        <span class="line2">WE SHIP,</span>
+        WE <span style="color:var(--blue-light)">DELIVER.</span>
+      </h1>
+
+      <p class="hero-desc">
+        Your <strong>trusted partner</strong> for importing cars from the USA to Nigeria. We handle <strong>auction bidding</strong>, <strong>payments across all US locations</strong>, and <strong>door-to-port shipping</strong> via RoRo or container — so you don't have to worry about a thing.
+      </p>
+
+      <div class="hero-btns">
+        <a href="#contact" class="btn-primary">Start Your Import →</a>
+        <a href="/portal/" class="btn-secondary">Client Portal Login</a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-num">500+</div>
+          <div class="stat-label">Cars Shipped</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">4</div>
+          <div class="stat-label">US Ports</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">100%</div>
+          <div class="stat-label">Satisfaction</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual fade-up" style="transition-delay:.2s; position:relative; height:460px;">
+      <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=720&q=80"
+        alt="Car carrier ship loaded with vehicles on the ocean"
+        style="width:100%;height:320px;object-fit:cover;border-radius:20px;border:1px solid rgba(227,160,0,0.2);display:block;"
+        onerror="this.src='https://images.unsplash.com/photo-1519003722824-194d4455a60c?w=720&q=80'">
+      <img src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=320&q=80"
+        alt="Cars on transport truck"
+        style="position:absolute;bottom:10px;right:-16px;width:200px;height:150px;object-fit:cover;border-radius:14px;border:3px solid var(--navy);box-shadow:0 8px 32px rgba(0,0,0,0.6);"
+        onerror="this.style.display='none'">
+      <div style="position:absolute;top:24px;left:-16px;background:var(--navy2);border:1px solid rgba(227,160,0,0.3);border-radius:14px;padding:14px 18px;animation:float1 4s ease-in-out infinite;">
+        <div style="font-size:20px;margin-bottom:4px;">🇺🇸→🇳🇬</div>
+        <div style="font-family:&apos;Bebas Neue&apos;,sans-serif;font-size:20px;color:var(--gold);line-height:1;">US TO NIGERIA</div>
+        <div style="font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--white40);">RoRo &amp; Container</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- PHOTO GALLERY STRIP -->
+<div style="background:var(--navy2);padding:72px 0;overflow:hidden;" id="gallery">
+  <div class="container">
+    <div style="text-align:center;font-family:&apos;Bebas Neue&apos;,sans-serif;font-size:clamp(36px,3.5vw,52px);letter-spacing:2px;margin-bottom:8px;">SEE IT IN <span style="color:var(--gold)">ACTION</span></div>
+    <p style="text-align:center;font-size:15px;font-weight:300;color:var(--white70);margin-bottom:40px;">Real ships. Real cars. Real deliveries — from US ports to Nigeria.</p>
+  </div>
+  <div id="photoTrack" style="display:flex;gap:16px;overflow-x:auto;padding:0 32px 16px;scrollbar-width:none;-ms-overflow-style:none;">
+    <div style="flex:0 0 340px;height:240px;border-radius:16px;overflow:hidden;position:relative;cursor:pointer;">
+      <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=500&q=80" alt="Car carrier ship" style="width:100%;height:100%;object-fit:cover;transition:transform .4s;" onmouseover="this.style.transform=&apos;scale(1.06)&apos;" onmouseout="this.style.transform=&apos;&apos;" loading="lazy">
+      <div style="position:absolute;inset:0;background:linear-gradient(0deg,rgba(5,12,26,0.7) 0%,transparent 60%);display:flex;align-items:flex-end;padding:16px;"><span style="font-size:13px;font-weight:600;color:#fff;">🚢 RoRo Carrier Ship — Open Ocean</span></div>
+    </div>
+    <div style="flex:0 0 340px;height:240px;border-radius:16px;overflow:hidden;position:relative;cursor:pointer;">
+      <img src="https://images.unsplash.com/photo-1519003722824-194d4455a60c?w=500&q=80" alt="Ship at port loaded with cars" style="width:100%;height:100%;object-fit:cover;transition:transform .4s;" onmouseover="this.style.transform=&apos;scale(1.06)&apos;" onmouseout="this.style.transform=&apos;&apos;" loading="lazy">
+      <div style="position:absolute;inset:0;background:linear-gradient(0deg,rgba(5,12,26,0.7) 0%,transparent 60%);display:flex;align-items:flex-end;padding:16px;"><span style="font-size:13px;font-weight:600;color:#fff;">⚓ Cars Loaded at US Port</span></div>
+    </div>
+    <div style="flex:0 0 340px;height:240px;border-radius:16px;overflow:hidden;position:relative;cursor:pointer;">
+      <img src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=500&q=80" alt="Multi-car transport truck" style="width:100%;height:100%;object-fit:cover;transition:transform .4s;" onmouseover="this.style.transform=&apos;scale(1.06)&apos;" onmouseout="this.style.transform=&apos;&apos;" loading="lazy">
+      <div style="position:absolute;inset:0;background:linear-gradient(0deg,rgba(5,12,26,0.7) 0%,transparent 60%);display:flex;align-items:flex-end;padding:16px;"><span style="font-size:13px;font-weight:600;color:#fff;">🚚 Multi-Car Hauler Transport Truck</span></div>
+    </div>
+    <div style="flex:0 0 340px;height:240px;border-radius:16px;overflow:hidden;position:relative;cursor:pointer;">
+      <img src="https://images.unsplash.com/photo-1586880244386-8b3e34c8382c?w=500&q=80" alt="Shipping containers at port" style="width:100%;height:100%;object-fit:cover;transition:transform .4s;" onmouseover="this.style.transform=&apos;scale(1.06)&apos;" onmouseout="this.style.transform=&apos;&apos;" loading="lazy">
+      <div style="position:absolute;inset:0;background:linear-gradient(0deg,rgba(5,12,26,0.7) 0%,transparent 60%);display:flex;align-items:flex-end;padding:16px;"><span style="font-size:13px;font-weight:600;color:#fff;">📦 Container Loading at Port</span></div>
+    </div>
+    <div style="flex:0 0 340px;height:240px;border-radius:16px;overflow:hidden;position:relative;cursor:pointer;">
+      <img src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?w=500&q=80" alt="US auto auction yard" style="width:100%;height:100%;object-fit:cover;transition:transform .4s;" onmouseover="this.style.transform=&apos;scale(1.06)&apos;" onmouseout="this.style.transform=&apos;&apos;" loading="lazy">
+      <div style="position:absolute;inset:0;background:linear-gradient(0deg,rgba(5,12,26,0.7) 0%,transparent 60%);display:flex;align-items:flex-end;padding:16px;"><span style="font-size:13px;font-weight:600;color:#fff;">🔨 US Auto Auction Yard</span></div>
+    </div>
+    <div style="flex:0 0 340px;height:240px;border-radius:16px;overflow:hidden;position:relative;cursor:pointer;">
+      <img src="https://images.unsplash.com/photo-1617994679330-6da4d2ef26cf?w=500&q=80" alt="Car transport towing truck" style="width:100%;height:100%;object-fit:cover;transition:transform .4s;" onmouseover="this.style.transform=&apos;scale(1.06)&apos;" onmouseout="this.style.transform=&apos;&apos;" loading="lazy">
+      <div style="position:absolute;inset:0;background:linear-gradient(0deg,rgba(5,12,26,0.7) 0%,transparent 60%);display:flex;align-items:flex-end;padding:16px;"><span style="font-size:13px;font-weight:600;color:#fff;">🚛 Cars on Towing / Transport Truck</span></div>
+    </div>
+    <div style="flex:0 0 340px;height:240px;border-radius:16px;overflow:hidden;position:relative;cursor:pointer;">
+      <img src="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=500&q=80" alt="Vehicles for export" style="width:100%;height:100%;object-fit:cover;transition:transform .4s;" onmouseover="this.style.transform=&apos;scale(1.06)&apos;" onmouseout="this.style.transform=&apos;&apos;" loading="lazy">
+      <div style="position:absolute;inset:0;background:linear-gradient(0deg,rgba(5,12,26,0.7) 0%,transparent 60%);display:flex;align-items:flex-end;padding:16px;"><span style="font-size:13px;font-weight:600;color:#fff;">🏁 Vehicles Ready for Export</span></div>
+    </div>
+  </div>
+  <div style="display:flex;justify-content:center;gap:12px;margin-top:24px;">
+    <button onclick="document.getElementById(&apos;photoTrack&apos;).scrollBy({left:-360,behavior:&apos;smooth&apos;})" style="width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.08);color:#fff;font-size:18px;display:flex;align-items:center;justify-content:center;cursor:pointer;">←</button>
+    <button onclick="document.getElementById(&apos;photoTrack&apos;).scrollBy({left:360,behavior:&apos;smooth&apos;})" style="width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.08);color:#fff;font-size:18px;display:flex;align-items:center;justify-content:center;cursor:pointer;">→</button>
+  </div>
+</div>
+
+<!-- VEHICLE SEARCH -->
+<section style="background:var(--navy);" id="search">
+  <div class="container">
+    <div class="section-eyebrow">Vehicle Search</div>
+    <h2 class="section-title">FIND YOUR <span class="gold">DREAM CAR</span></h2>
+    <p class="section-desc">Browse vehicles from US auctions that we can bid on and ship to Nigeria for you.</p>
+    <div style="background:var(--navy2);border:1px solid rgba(227,160,0,0.15);border-radius:24px;padding:40px;margin-top:52px;">
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr auto;gap:12px;margin-bottom:32px;" id="searchBarGrid">
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <label style="font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--white40);">Make</label>
+          <select id="filterMake" onchange="filterCars()" style="background:var(--navy);border:1px solid var(--border);border-radius:10px;padding:13px 16px;color:var(--white);font-family:&apos;DM Sans&apos;,sans-serif;font-size:14px;outline:none;appearance:none;cursor:pointer;">
+            <option value="">All Makes</option>
+            <option>Toyota</option><option>Honda</option><option>Mercedes-Benz</option>
+            <option>BMW</option><option>Ford</option><option>Lexus</option><option>Chevrolet</option><option>Hyundai</option>
+          </select>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <label style="font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--white40);">Type</label>
+          <select id="filterType" onchange="filterCars()" style="background:var(--navy);border:1px solid var(--border);border-radius:10px;padding:13px 16px;color:var(--white);font-family:&apos;DM Sans&apos;,sans-serif;font-size:14px;outline:none;appearance:none;cursor:pointer;">
+            <option value="">All Types</option>
+            <option>Sedan</option><option>SUV</option><option>Truck</option><option>Luxury</option>
+          </select>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <label style="font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--white40);">Max Price</label>
+          <select id="filterPrice" onchange="filterCars()" style="background:var(--navy);border:1px solid var(--border);border-radius:10px;padding:13px 16px;color:var(--white);font-family:&apos;DM Sans&apos;,sans-serif;font-size:14px;outline:none;appearance:none;cursor:pointer;">
+            <option value="">Any Price</option>
+            <option value="3000">Under $3,000</option>
+            <option value="5000">Under $5,000</option>
+            <option value="8000">Under $8,000</option>
+            <option value="15000">Under $15,000</option>
+          </select>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <label style="font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--white40);">Condition</label>
+          <select id="filterCond" onchange="filterCars()" style="background:var(--navy);border:1px solid var(--border);border-radius:10px;padding:13px 16px;color:var(--white);font-family:&apos;DM Sans&apos;,sans-serif;font-size:14px;outline:none;appearance:none;cursor:pointer;">
+            <option value="">Any</option>
+            <option>Run &amp; Drive</option><option>Clean Title</option><option>Repairable</option>
+          </select>
+        </div>
+        <div style="display:flex;align-items:flex-end;">
+          <button onclick="filterCars()" style="background:linear-gradient(135deg,var(--gold),#C77700);color:var(--navy);font-weight:700;font-size:14px;padding:13px 24px;border-radius:10px;border:none;cursor:pointer;white-space:nowrap;">🔍 Search</button>
+        </div>
+      </div>
+      <div id="resultsGrid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;"></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICE CALCULATOR -->
+<section style="background:var(--navy2);" id="calculator">
+  <div class="container">
+    <div class="section-eyebrow">Price Calculator</div>
+    <h2 class="section-title">ESTIMATE YOUR <span class="gold">IMPORT COST</span></h2>
+    <p class="section-desc">Get an instant estimate of what it will cost to import your vehicle from the US to Nigeria.</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:56px;align-items:start;">
+      <div style="background:var(--navy3);border:1px solid var(--border);border-radius:24px;padding:40px;" class="fade-up">
+        <div style="font-family:&apos;Bebas Neue&apos;,sans-serif;font-size:26px;letter-spacing:1px;margin-bottom:28px;">ENTER VEHICLE DETAILS</div>
+
+        <div style="margin-bottom:20px;">
+          <label style="display:block;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--white40);margin-bottom:8px;">Vehicle Type</label>
+          <select id="cVehicleType" onchange="calcCost()" style="width:100%;background:var(--navy);border:1px solid var(--border);border-radius:10px;padding:13px 16px;color:var(--white);font-family:&apos;DM Sans&apos;,sans-serif;font-size:15px;outline:none;appearance:none;">
+            <option value="sedan">Sedan / Hatchback</option>
+            <option value="suv">SUV / Crossover</option>
+            <option value="truck">Pickup Truck</option>
+            <option value="luxury">Luxury / Exotic</option>
+            <option value="van">Van / Minivan</option>
+          </select>
+        </div>
+
+        <div style="margin-bottom:20px;">
+          <label style="display:flex;justify-content:space-between;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--white40);margin-bottom:10px;">Auction Car Price <span id="priceDisplay" style="font-family:&apos;Bebas Neue&apos;,sans-serif;font-size:22px;color:var(--gold);letter-spacing:1px;">$5,000</span></label>
+          <input type="range" id="cPrice" min="500" max="50000" step="500" value="5000" oninput="updateSliderPrice();calcCost()" style="width:100%;height:4px;border-radius:2px;background:var(--border);outline:none;cursor:pointer;accent-color:var(--gold);">
+        </div>
+
+        <div style="margin-bottom:20px;">
+          <label style="display:block;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--white40);margin-bottom:8px;">Loading Port</label>
+          <select id="cPort" onchange="calcCost()" style="width:100%;background:var(--navy);border:1px solid var(--border);border-radius:10px;padding:13px 16px;color:var(--white);font-family:&apos;DM Sans&apos;,sans-serif;font-size:15px;outline:none;appearance:none;">
+            <option value="baltimore">Baltimore, MD</option>
+            <option value="california">California (LA / Long Beach)</option>
+            <option value="houston">Houston, TX</option>
+            <option value="seattle">Seattle, WA</option>
+          </select>
+        </div>
+
+        <div style="margin-bottom:20px;">
+          <label style="display:block;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--white40);margin-bottom:8px;">Shipping Method</label>
+          <select id="cMethod" onchange="calcCost()" style="width:100%;background:var(--navy);border:1px solid var(--border);border-radius:10px;padding:13px 16px;color:var(--white);font-family:&apos;DM Sans&apos;,sans-serif;font-size:15px;outline:none;appearance:none;">
+            <option value="roro">RoRo (Roll-On/Roll-Off)</option>
+            <option value="container_shared">Container — Shared / LCL</option>
+            <option value="container_full">Container — Full / FCL</option>
+          </select>
+        </div>
+
+        <button onclick="calcCost()" style="width:100%;background:linear-gradient(135deg,var(--gold),#C77700);color:var(--navy);font-weight:700;font-size:15px;padding:16px;border-radius:12px;border:none;cursor:pointer;margin-top:8px;transition:transform .2s;" onmouseover="this.style.transform=&apos;translateY(-2px)&apos;" onmouseout="this.style.transform=&apos;&apos;">⚡ Calculate Total Cost</button>
+      </div>
+
+      <div style="background:var(--navy3);border:1px solid rgba(227,160,0,0.2);border-radius:24px;padding:40px;position:sticky;top:100px;" class="fade-up">
+        <div style="font-family:&apos;Bebas Neue&apos;,sans-serif;font-size:24px;letter-spacing:1px;margin-bottom:24px;display:flex;align-items:center;gap:10px;"><span style="display:block;width:4px;height:24px;background:var(--gold);border-radius:2px;flex-shrink:0;"></span>Cost Breakdown</div>
+        <div style="display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--border);"><span style="font-size:14px;color:var(--white70);">🔨 Auction Car Price</span><span id="r-auction" style="font-family:&apos;Bebas Neue&apos;,sans-serif;font-size:22px;color:var(--gold);">$5,000</span></div>
+        <div style="display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--border);"><span style="font-size:14px;color:var(--white70);">💳 Bidding &amp; Payment Fee</span><span id="r-bidding" style="font-family:&apos;Bebas Neue&apos;,sans-serif;font-size:22px;color:var(--white);">$350</span></div>
+        <div style="display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--border);"><span style="font-size:14px;color:var(--white70);">🚛 US Inland Transport</span><span id="r-inland" style="font-family:&apos;Bebas Neue&apos;,sans-serif;font-size:22px;color:var(--white);">$250</span></div>
+        <div style="display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--border);"><span style="font-size:14px;color:var(--white70);">⚓ Port Handling &amp; Docs</span><span id="r-port" style="font-family:&apos;Bebas Neue&apos;,sans-serif;font-size:22px;color:var(--white);">$280</span></div>
+        <div style="display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--border);"><span style="font-size:14px;color:var(--white70);">🚢 Ocean Freight</span><span id="r-freight" style="font-family:&apos;Bebas Neue&apos;,sans-serif;font-size:22px;color:var(--white);">$900</span></div>
+        <div style="display:flex;justify-content:space-between;padding:14px 0;"><span style="font-size:14px;color:var(--white70);">📄 Documentation &amp; Title</span><span id="r-docs" style="font-family:&apos;Bebas Neue&apos;,sans-serif;font-size:22px;color:var(--white);">$150</span></div>
+        <div style="background:var(--gold-dim);border:1px solid rgba(227,160,0,0.3);border-radius:14px;padding:20px 24px;margin-top:16px;display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-size:13px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--gold);">Total Estimate</span>
+          <span id="r-total" style="font-family:&apos;Bebas Neue&apos;,sans-serif;font-size:36px;color:var(--gold);">$6,930</span>
+        </div>
+        <p style="font-size:12px;color:var(--white40);margin-top:16px;line-height:1.6;">* Estimate only. Does not include Nigerian customs duty, port charges or clearing fees. Contact us for a precise quote.</p>
+        <a href="#contact" style="display:block;width:100%;background:linear-gradient(135deg,var(--gold),#C77700);color:var(--navy);font-weight:700;font-size:15px;padding:16px;border-radius:12px;border:none;cursor:pointer;margin-top:20px;text-align:center;text-decoration:none;">📩 Get Exact Quote →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ── SERVICES ── -->
+<section class="services" id="services">
+  <div class="container">
+    <div class="section-eyebrow">What We Do</div>
+    <h2 class="section-title">COMPLETE IMPORT <span class="gold">SOLUTIONS</span></h2>
+    <p class="section-desc">From finding your dream car at auction to delivering it to the Nigerian port — we've got every step covered.</p>
+
+    <div class="services-grid">
+      <div class="service-card sc-gold fade-up">
+        <div class="service-icon si-gold">🔨</div>
+        <div class="service-title">AUCTION BIDDING</div>
+        <p class="service-desc">We bid on your behalf at all major US auto auctions — IAAI, Copart, Manheim, and more — getting you the best price.</p>
+        <ul class="service-features">
+          <li>All major US auto auctions</li>
+          <li>Real-time bidding on your behalf</li>
+          <li>Competitive pricing strategy</li>
+          <li>Condition reports &amp; photos provided</li>
+        </ul>
+      </div>
+
+      <div class="service-card sc-blue fade-up" style="transition-delay:.1s">
+        <div class="service-icon si-blue">💳</div>
+        <div class="service-title">AUCTION PAYMENTS</div>
+        <p class="service-desc">We make auction payments on your behalf from any US location — no need for a US bank account or agent.</p>
+        <ul class="service-features">
+          <li>Payments in all US locations</li>
+          <li>Fast &amp; secure transactions</li>
+          <li>Full payment receipts provided</li>
+          <li>No hidden charges</li>
+        </ul>
+      </div>
+
+      <div class="service-card sc-teal fade-up" style="transition-delay:.2s">
+        <div class="service-icon si-teal">🚢</div>
+        <div class="service-title">SHIPPING &amp; LOGISTICS</div>
+        <p class="service-desc">We load and ship your vehicle via RoRo or containerized shipping from 4 strategic US ports to Nigeria.</p>
+        <ul class="service-features">
+          <li>RoRo &amp; containerized options</li>
+          <li>Baltimore, CA, Seattle, Houston</li>
+          <li>Tracking &amp; updates provided</li>
+          <li>Port documentation handled</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── HOW IT WORKS ── -->
+<section id="how">
+  <div class="container">
+    <div class="how-header">
+      <div class="section-eyebrow" style="justify-content:center;">The Process</div>
+      <h2 class="section-title">HOW IT <span class="gold">WORKS</span></h2>
+      <p class="section-desc">Simple, transparent, and stress-free. Here's how we get your car from a US auction to your hands in Nigeria.</p>
+    </div>
+
+    <div class="steps-grid">
+      <div class="step-card fade-up">
+        <div class="step-number">01</div>
+        <div class="step-icon-wrap">📋</div>
+        <div class="step-title">YOU SEND US YOUR BUDGET</div>
+        <p class="step-desc">Share your car preferences, budget, and target destination. We guide you on the best available options at US auctions.</p>
+        <div class="step-connector"></div>
+      </div>
+
+      <div class="step-card fade-up" style="transition-delay:.1s">
+        <div class="step-number">02</div>
+        <div class="step-icon-wrap">🔨</div>
+        <div class="step-title">WE BID &amp; WIN</div>
+        <p class="step-desc">Our team bids at Copart, IAAI, Manheim and more on your behalf. We send you full vehicle details and photos before bidding.</p>
+        <div class="step-connector"></div>
+      </div>
+
+      <div class="step-card fade-up" style="transition-delay:.2s">
+        <div class="step-number">03</div>
+        <div class="step-icon-wrap">💳</div>
+        <div class="step-title">PAYMENT &amp; PICKUP</div>
+        <p class="step-desc">We handle the auction payment and arrange pickup from the yard. Your vehicle is transported to our loading port facility.</p>
+        <div class="step-connector"></div>
+      </div>
+
+      <div class="step-card fade-up" style="transition-delay:.3s">
+        <div class="step-number">04</div>
+        <div class="step-icon-wrap">🚢</div>
+        <div class="step-title">SHIP TO NIGERIA</div>
+        <p class="step-desc">Your car is loaded — either RoRo or containerized — and shipped. We keep you updated every step until it arrives at the Nigerian port.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SHIPPING TYPES ── -->
+<section id="shipping">
+  <div class="container">
+    <div class="section-eyebrow">Shipping Options</div>
+    <h2 class="section-title">RORO &amp; <span class="gold">CONTAINER</span> SHIPPING</h2>
+    <p class="section-desc">We offer both major shipping methods — choose what works best for your budget and vehicle type.</p>
+
+    <div class="shipping-grid">
+      <div class="ship-card ship-card-roro fade-up">
+        <div class="ship-bg-text">RORO</div>
+        <div class="ship-icon">⛴️</div>
+        <div class="ship-title">RORO SHIPPING</div>
+        <p class="ship-desc">Roll-On/Roll-Off shipping drives your vehicle directly onto the vessel. Cost-effective and widely used for standard cars and SUVs.</p>
+        <ul class="ship-bullets sb-blue">
+          <li>Most affordable option</li>
+          <li>Ideal for running vehicles</li>
+          <li>Faster turnaround time</li>
+          <li>Available from Baltimore, Houston &amp; more</li>
+        </ul>
+      </div>
+
+      <div class="ship-card ship-card-container fade-up" style="transition-delay:.15s">
+        <div class="ship-bg-text">CONTAINER</div>
+        <div class="ship-icon">📦</div>
+        <div class="ship-title">CONTAINER SHIPPING</div>
+        <p class="ship-desc">Your vehicle is loaded into a steel shipping container — perfect for luxury cars, non-runners, or shipping multiple vehicles together.</p>
+        <ul class="ship-bullets sb-gold">
+          <li>Maximum protection for the vehicle</li>
+          <li>Ideal for non-runners &amp; luxury cars</li>
+          <li>Share a container to save cost</li>
+          <li>Available from all 4 US ports</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PORTS ── -->
+<section class="ports" id="ports">
+  <div class="container">
+    <div class="ports-intro">
+      <div class="ports-map fade-up">
+        <div class="ports-title-card">🇺🇸 US Loading Ports</div>
+
+        <div class="port-row">
+          <div class="port-flag">⚓</div>
+          <div class="port-info">
+            <div class="port-city">BALTIMORE</div>
+            <div class="port-detail">Maryland — East Coast</div>
+          </div>
+          <div class="port-type">
+            <span class="port-badge pb-gold">RoRo</span>
+            <span class="port-badge pb-blue">Container</span>
+          </div>
+        </div>
+
+        <div class="port-row">
+          <div class="port-flag">⚓</div>
+          <div class="port-info">
+            <div class="port-city">CALIFORNIA</div>
+            <div class="port-detail">West Coast — Los Angeles / Long Beach</div>
+          </div>
+          <div class="port-type">
+            <span class="port-badge pb-gold">RoRo</span>
+            <span class="port-badge pb-blue">Container</span>
+          </div>
+        </div>
+
+        <div class="port-row">
+          <div class="port-flag">⚓</div>
+          <div class="port-info">
+            <div class="port-city">SEATTLE</div>
+            <div class="port-detail">Washington — Pacific Northwest</div>
+          </div>
+          <div class="port-type">
+            <span class="port-badge pb-gold">RoRo</span>
+            <span class="port-badge pb-blue">Container</span>
+          </div>
+        </div>
+
+        <div class="port-row">
+          <div class="port-flag">⚓</div>
+          <div class="port-info">
+            <div class="port-city">HOUSTON</div>
+            <div class="port-detail">Texas — Gulf Coast</div>
+          </div>
+          <div class="port-type">
+            <span class="port-badge pb-gold">RoRo</span>
+            <span class="port-badge pb-blue">Container</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ports-right fade-up" style="transition-delay:.15s">
+        <div class="section-eyebrow">Our Coverage</div>
+        <h2 class="section-title">4 STRATEGIC <span class="gold">US PORTS</span></h2>
+        <p class="section-desc">We operate from four major US shipping ports, giving you the flexibility to choose the most cost-effective and convenient route to Nigeria.</p>
+
+        <div class="ports-perks">
+          <div class="perk-item">
+            <div class="perk-icon">🌐</div>
+            <div class="perk-text">
+              <div class="perk-title">All US Auction Locations</div>
+              <div class="perk-desc">We accept and process vehicles from any US state, then transport them to your chosen loading port.</div>
+            </div>
+          </div>
+          <div class="perk-item">
+            <div class="perk-icon">📄</div>
+            <div class="perk-text">
+              <div class="perk-title">Full Documentation</div>
+              <div class="perk-desc">Title, Bill of Lading, and all shipping documents are handled and provided to you for smooth Nigerian customs clearance.</div>
+            </div>
+          </div>
+          <div class="perk-item">
+            <div class="perk-icon">📡</div>
+            <div class="perk-text">
+              <div class="perk-title">Real-Time Tracking</div>
+              <div class="perk-desc">We keep you informed with regular updates from the moment your car is loaded to when it arrives at the Nigerian port.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── WHY US ── -->
+<section class="whyus">
+  <div class="container">
+    <div class="section-eyebrow">Why Autobridge</div>
+    <h2 class="section-title">WHY IMPORTERS <span class="gold">TRUST US</span></h2>
+    <p class="section-desc">We've built our reputation on transparency, reliability, and results for Nigerian car importers.</p>
+
+    <div class="whyus-grid">
+      <div class="why-card fade-up">
+        <div class="why-num">01</div>
+        <div class="why-title">End-to-End Service</div>
+        <div class="why-desc">From auction search to Nigerian port arrival, we handle everything — so you never have to deal with multiple agents or middlemen.</div>
+      </div>
+      <div class="why-card fade-up" style="transition-delay:.1s">
+        <div class="why-num">02</div>
+        <div class="why-title">US-Based Operations</div>
+        <div class="why-desc">We're physically located in Oakland, CA — giving you a real US address, real-time access to auctions, and faster vehicle handling.</div>
+      </div>
+      <div class="why-card fade-up" style="transition-delay:.2s">
+        <div class="why-num">03</div>
+        <div class="why-title">Transparent Pricing</div>
+        <div class="why-desc">No hidden fees. We provide full cost breakdowns covering the auction price, shipping fee, and documentation charges upfront.</div>
+      </div>
+      <div class="why-card fade-up" style="transition-delay:.0s">
+        <div class="why-num">04</div>
+        <div class="why-title">Nigerian Market Expertise</div>
+        <div class="why-desc">We understand the Nigerian import process inside-out — customs, duty, port clearing — and guide you every step of the way.</div>
+      </div>
+      <div class="why-card fade-up" style="transition-delay:.1s">
+        <div class="why-num">05</div>
+        <div class="why-title">Both Shipping Methods</div>
+        <div class="why-desc">Whether you want the cost-saving RoRo option or the secure container method, we offer both from multiple US ports.</div>
+      </div>
+      <div class="why-card fade-up" style="transition-delay:.2s">
+        <div class="why-num">06</div>
+        <div class="why-title">24/7 Communication</div>
+        <div class="why-desc">Reach us via WhatsApp, phone, or email at any time. We provide real-time updates and respond promptly to all enquiries.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TESTIMONIALS ── -->
+<section>
+  <div class="container">
+    <div class="section-eyebrow">Testimonials</div>
+    <h2 class="section-title">WHAT OUR CLIENTS <span class="gold">SAY</span></h2>
+    <p class="section-desc">Hundreds of Nigerian importers have trusted Autobridge LLC to ship their vehicles safely and affordably.</p>
+
+    <div class="testi-grid">
+      <div class="testi-card fade-up">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Autobridge handled everything from bidding at Copart to getting my Toyota Camry to Apapa port. Smooth process, zero stress. Highly recommended!"</p>
+        <div class="testi-author">
+          <div class="testi-avatar ta-gold">AO</div>
+          <div>
+            <div class="testi-name">Adebayo Okafor</div>
+            <div class="testi-loc">Lagos, Nigeria</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card fade-up" style="transition-delay:.1s">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Very professional team. They sent me pictures of the car at every stage — from auction yard to the ship. My Honda CRV arrived in perfect condition."</p>
+        <div class="testi-author">
+          <div class="testi-avatar ta-blue">CI</div>
+          <div>
+            <div class="testi-name">Chukwuemeka Ike</div>
+            <div class="testi-loc">Abuja, Nigeria</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card fade-up" style="transition-delay:.2s">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"I've used Autobridge three times now. Each time the pricing is clear, the updates are regular, and my cars always arrive safely. Best in the business."</p>
+        <div class="testi-author">
+          <div class="testi-avatar ta-green">FK</div>
+          <div>
+            <div class="testi-name">Fatima Kwara</div>
+            <div class="testi-loc">Kano, Nigeria</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA BANNER ── -->
+<section class="cta-banner">
+  <div class="container cta-banner-content">
+    <h2 class="cta-banner-title">READY TO IMPORT YOUR <span>DREAM CAR?</span></h2>
+    <p class="cta-banner-desc">Get in touch today and let Autobridge LLC handle your entire import journey from the US to Nigeria.</p>
+    <div class="cta-banner-btns">
+      <a href="#contact" class="btn-primary">Get a Free Quote →</a>
+      <a href="https://wa.me/2347038219689" class="btn-secondary" target="_blank">💬 WhatsApp Us</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section id="contact">
+  <div class="container">
+    <div class="section-eyebrow">Get In Touch</div>
+    <h2 class="section-title">CONTACT <span class="gold">AUTOBRIDGE</span></h2>
+    <p class="section-desc">Ready to start your import? Reach out via any of the channels below or fill in the form and we'll get back to you.</p>
+
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="contact-item fade-up">
+          <div class="contact-icon">📞</div>
+          <div>
+            <div class="contact-label">Phone / WhatsApp</div>
+            <div class="contact-value">
+              <a href="tel:+2347038219689">+234 703 821 9689</a><br>
+              <a href="tel:+19173657569">+1 (917) 365-7569</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-item fade-up" style="transition-delay:.1s">
+          <div class="contact-icon">✉️</div>
+          <div>
+            <div class="contact-label">Email</div>
+            <div class="contact-value">
+              <a href="/cdn-cgi/l/email-protection#accdd9d8c3cedec5c8cbc999999994eccbc1cdc5c082cfc3c1"><span class="__cf_email__" data-cfemail="fe9f8b8a919c8c979a999bcbcbcbc6be99939f9792d09d9193">[email&#160;protected]</span></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-item fade-up" style="transition-delay:.2s">
+          <div class="contact-icon">📍</div>
+          <div>
+            <div class="contact-label">US Office Address</div>
+            <div class="contact-value">975 66th Ave,<br>Oakland, CA 94621<br>United States</div>
+          </div>
+        </div>
+
+        <div class="contact-item fade-up" style="transition-delay:.3s">
+          <div class="contact-icon">🕐</div>
+          <div>
+            <div class="contact-label">Business Hours</div>
+            <div class="contact-value">Monday – Saturday<br>8:00 AM – 8:00 PM (WAT / PST)</div>
+          </div>
+        </div>
+
+        <div style="margin-top:8px;">
+          <a href="https://wa.me/2347038219689" class="btn-primary" target="_blank" style="display:inline-flex;">
+            💬 Chat on WhatsApp →
+          </a>
+        </div>
+      </div>
+
+      <div class="contact-form fade-up" style="transition-delay:.15s">
+        <div class="form-title">SEND US A MESSAGE</div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" placeholder="Your full name">
+          </div>
+          <div class="form-group">
+            <label>Phone / WhatsApp</label>
+            <input type="tel" placeholder="+234 xxx xxx xxxx">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="your@email.com">
+        </div>
+        <div class="form-group">
+          <label>Service Needed</label>
+          <select>
+            <option value="">Select a service...</option>
+            <option>Auction Bidding</option>
+            <option>Auction Payment Only</option>
+            <option>RoRo Shipping</option>
+            <option>Container Shipping</option>
+            <option>Full Import Package (Bid + Ship)</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Car Make / Model</label>
+            <input type="text" placeholder="e.g. Toyota Camry">
+          </div>
+          <div class="form-group">
+            <label>Budget (USD)</label>
+            <input type="text" placeholder="e.g. $5,000">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Additional Details</label>
+          <textarea placeholder="Tell us more about what you're looking for..."></textarea>
+        </div>
+        <button class="btn-primary" style="width:100%;justify-content:center;" onclick="submitForm(this)">
+          Send Message →
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="container">
+    <div class="footer-divider"></div>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <div class="footer-logo-icon">AB</div>
+          <span class="footer-logo-name">AUTOBRIDGE LLC</span>
+        </div>
+        <p class="footer-tagline">Your trusted bridge for importing cars from the United States to Nigeria. Bidding, payments, RoRo &amp; container shipping — all handled for you.</p>
+        <div style="margin-top:20px;display:flex;gap:12px;">
+          <a href="https://wa.me/2347038219689" target="_blank" style="width:36px;height:36px;background:var(--white15);border:1px solid var(--border);border-radius:8px;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:16px;" title="WhatsApp">💬</a>
+          <a href="/cdn-cgi/l/email-protection#6f0e1a1b000d1d060b080a5a5a5a572f08020e0603410c0002" style="width:36px;height:36px;background:var(--white15);border:1px solid var(--border);border-radius:8px;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:16px;" title="Email">✉️</a>
+          <a href="tel:+2347038219689" style="width:36px;height:36px;background:var(--white15);border:1px solid var(--border);border-radius:8px;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:16px;" title="Call">📞</a>
+        </div>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Services</div>
+        <ul class="footer-links">
+          <li><a href="#services">Auction Bidding</a></li>
+          <li><a href="#services">Auction Payments</a></li>
+          <li><a href="#shipping">RoRo Shipping</a></li>
+          <li><a href="#shipping">Container Shipping</a></li>
+          <li><a href="#contact">Get a Quote</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer-col-title">US Ports</div>
+        <ul class="footer-links">
+          <li><a href="#ports">Baltimore, MD</a></li>
+          <li><a href="#ports">California</a></li>
+          <li><a href="#ports">Seattle, WA</a></li>
+          <li><a href="#ports">Houston, TX</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Contact</div>
+        <ul class="footer-links">
+          <li><a href="tel:+2347038219689">+234 703 821 9689</a></li>
+          <li><a href="tel:+19173657569">+1 (917) 365-7569</a></li>
+          <li><a href="/cdn-cgi/l/email-protection#b8d9cdccd7dacad1dcdfdd8d8d8d80f8dfd5d9d1d496dbd7d5"><span class="__cf_email__" data-cfemail="dabbafaeb5b8a8b3bebdbfefefefe29abdb7bbb3b6f4b9b5b7">[email&#160;protected]</span></a></li>
+          <li><a href="#contact">975 66th Ave, Oakland CA</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 Autobridge LLC. All rights reserved. Oakland, CA 94621</div>
+      <div class="footer-copy">Bridging the US & Nigeria — One Car at a Time 🚗</div>
+    </div>
+  </div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js">
+// ── PHOTO SCROLL HIDE SCROLLBAR ──
+document.getElementById('photoTrack').style.cssText += ';scrollbar-width:none;';
+
+// ── VEHICLE DATA ──
+const vehicles=[
+  {make:'Toyota',model:'Camry LE',year:2019,type:'Sedan',condition:'Run & Drive',price:4200,img:'https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?w=400&q=75',mileage:'62k miles'},
+  {make:'Honda',model:'CR-V EX',year:2018,type:'SUV',condition:'Clean Title',price:5800,img:'https://images.unsplash.com/photo-1606016159991-dfe4f2746ad5?w=400&q=75',mileage:'55k miles'},
+  {make:'Mercedes-Benz',model:'C300',year:2017,type:'Luxury',condition:'Run & Drive',price:9500,img:'https://images.unsplash.com/photo-1617531653332-bd46c16f4d68?w=400&q=75',mileage:'70k miles'},
+  {make:'Toyota',model:'Highlander XLE',year:2018,type:'SUV',condition:'Clean Title',price:7200,img:'https://images.unsplash.com/photo-1609521263047-f8f205293f24?w=400&q=75',mileage:'48k miles'},
+  {make:'Ford',model:'F-150 XLT',year:2019,type:'Truck',condition:'Run & Drive',price:6800,img:'https://images.unsplash.com/photo-1574023278213-f71b67c7e5ec?w=400&q=75',mileage:'80k miles'},
+  {make:'Lexus',model:'RX350',year:2018,type:'Luxury',condition:'Clean Title',price:11500,img:'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=400&q=75',mileage:'42k miles'},
+  {make:'Honda',model:'Accord Sport',year:2020,type:'Sedan',condition:'Clean Title',price:7800,img:'https://images.unsplash.com/photo-1590362891991-f776e747a588?w=400&q=75',mileage:'30k miles'},
+  {make:'BMW',model:'X5 xDrive',year:2017,type:'Luxury',condition:'Repairable',price:8200,img:'https://images.unsplash.com/photo-1555215695-3004980ad54e?w=400&q=75',mileage:'65k miles'},
+  {make:'Hyundai',model:'Tucson SEL',year:2019,type:'SUV',condition:'Run & Drive',price:4900,img:'https://images.unsplash.com/photo-1619767886558-efdc259cde1a?w=400&q=75',mileage:'58k miles'},
+  {make:'Chevrolet',model:'Silverado 1500',year:2018,type:'Truck',condition:'Run & Drive',price:7500,img:'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=400&q=75',mileage:'72k miles'},
+  {make:'Toyota',model:'RAV4 XLE',year:2020,type:'SUV',condition:'Clean Title',price:9200,img:'https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?w=400&q=75',mileage:'28k miles'},
+  {make:'BMW',model:'3 Series 330i',year:2019,type:'Luxury',condition:'Clean Title',price:13500,img:'https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=400&q=75',mileage:'35k miles'},
+];
+
+function filterCars(){
+  const make=document.getElementById('filterMake').value;
+  const type=document.getElementById('filterType').value;
+  const maxP=parseInt(document.getElementById('filterPrice').value)||999999;
+  const cond=document.getElementById('filterCond').value;
+  const res=vehicles.filter(v=>(!make||v.make===make)&&(!type||v.type===type)&&(v.price<=maxP)&&(!cond||v.condition.includes(cond.replace('&amp;','&'))));
+  renderCars(res);
+}
+
+function renderCars(list){
+  const g=document.getElementById('resultsGrid');
+  if(!list.length){
+    g.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:48px;color:var(--white40);font-size:15px;"><div style="font-size:48px;margin-bottom:16px;">🔍</div>No vehicles match your search.<br>Try different filters or <a href=\"#contact\" style=\"color:var(--gold)\">contact us</a> for custom searches.</div>';
+    return;
+  }
+  g.innerHTML=list.map(v=>`
+    <div style="background:var(--navy);border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:border-color .3s,transform .2s;" onmouseover="this.style.borderColor=&apos;rgba(227,160,0,0.35)&apos;;this.style.transform=&apos;translateY(-3px)&apos;" onmouseout="this.style.borderColor=&apos;rgba(255,255,255,0.08)&apos;;this.style.transform=&apos;&apos;">
+      <img src="${v.img}" alt="${v.year} ${v.make} ${v.model}" style="width:100%;height:180px;object-fit:cover;display:block;" loading="lazy" onerror="this.style.display=&apos;none&apos;;this.nextElementSibling.style.display=&apos;flex&apos;">
+      <div style="width:100%;height:180px;background:var(--navy2);display:none;align-items:center;justify-content:center;font-size:48px;">🚗</div>
+      <div style="padding:20px;">
+        <div style="font-family:&apos;Bebas Neue&apos;,sans-serif;font-size:22px;letter-spacing:1px;margin-bottom:8px;">${v.year} ${v.make} ${v.model}</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;">
+          <span style="font-size:11px;font-weight:600;letter-spacing:1px;padding:3px 10px;border-radius:6px;text-transform:uppercase;background:rgba(255,255,255,0.07);color:rgba(255,255,255,0.7);border:1px solid rgba(255,255,255,0.08);">${v.type}</span>
+          <span style="font-size:11px;font-weight:600;letter-spacing:1px;padding:3px 10px;border-radius:6px;text-transform:uppercase;${v.condition==='Clean Title'?'background:rgba(37,99,235,0.12);color:#4A80FF;border:1px solid rgba(74,128,255,0.3);':v.condition==='Repairable'?'background:rgba(255,255,255,0.07);color:rgba(255,255,255,0.7);border:1px solid rgba(255,255,255,0.08);':'background:rgba(227,160,0,0.15);color:#E3A000;border:1px solid rgba(227,160,0,0.3);'}">${v.condition}</span>
+          <span style="font-size:11px;font-weight:600;padding:3px 10px;border-radius:6px;background:rgba(255,255,255,0.07);color:rgba(255,255,255,0.5);border:1px solid rgba(255,255,255,0.08);">${v.mileage}</span>
+        </div>
+        <div style="font-family:&apos;Bebas Neue&apos;,sans-serif;font-size:28px;color:var(--gold);">$${v.price.toLocaleString()}</div>
+        <div style="font-size:12px;color:var(--white40);margin-bottom:16px;">Auction price only · Shipping &amp; fees extra</div>
+        <button onclick="inquireCar(&apos;${v.year} ${v.make} ${v.model}&apos;)" style="width:100%;background:transparent;border:1px solid rgba(227,160,0,0.3);color:var(--gold);font-weight:600;font-size:13px;padding:10px;border-radius:8px;cursor:pointer;transition:background .2s;" onmouseover="this.style.background=&apos;rgba(227,160,0,0.12)&apos;" onmouseout="this.style.background=&apos;transparent&apos;">📩 Inquire About This Car</button>
+      </div>
+    </div>
+  `).join('');
+}
+function inquireCar(name){
+  const ta=document.querySelector('#contact textarea');
+  if(ta)ta.value=`I am interested in importing a ${name} from the US to Nigeria. Please send me full details and a cost estimate.`;
+  document.querySelector('#contact').scrollIntoView({behavior:'smooth'});
+}
+renderCars(vehicles);
+
+// ── PRICE CALCULATOR ──
+function updateSliderPrice(){
+  const v=parseInt(document.getElementById('cPrice').value);
+  document.getElementById('priceDisplay').textContent='$'+v.toLocaleString();
+}
+function fmt(n){return'$'+Math.round(n).toLocaleString();}
+function calcCost(){
+  const price=parseInt(document.getElementById('cPrice').value)||5000;
+  const type=document.getElementById('cVehicleType').value;
+  const port=document.getElementById('cPort').value;
+  const method=document.getElementById('cMethod').value;
+  const biddingFee=price<3000?200:price<8000?350:price<20000?500:700;
+  const inlandBase={baltimore:200,california:300,houston:250,seattle:350};
+  const inland=inlandBase[port]+(type==='truck'?100:type==='suv'?50:0);
+  const portFee=260+(type==='truck'||type==='luxury'?80:0);
+  const freightBase={roro:{sedan:850,suv:1050,truck:1200,luxury:1100,van:1000},container_shared:{sedan:1100,suv:1300,truck:1500,luxury:1400,van:1250},container_full:{sedan:2200,suv:2500,truck:2800,luxury:2600,van:2400}};
+  const freight=(freightBase[method]&&freightBase[method][type])||900;
+  const docs=150;
+  const total=price+biddingFee+inland+portFee+freight+docs;
+  document.getElementById('r-auction').textContent=fmt(price);
+  document.getElementById('r-bidding').textContent=fmt(biddingFee);
+  document.getElementById('r-inland').textContent=fmt(inland);
+  document.getElementById('r-port').textContent=fmt(portFee);
+  document.getElementById('r-freight').textContent=fmt(freight);
+  document.getElementById('r-docs').textContent=fmt(docs);
+  document.getElementById('r-total').textContent=fmt(total);
+}
+calcCost();
+
+// ── WHATSAPP BUBBLE TOOLTIP AUTO SHOW ──
+setTimeout(()=>{
+  const tt=document.getElementById('waTooltip');
+  if(tt){tt.style.display='block';setTimeout(()=>{tt.style.display='none';},4000);}
+},3000);
+
+</script><script>
+// Mobile menu
+function toggleMenu() {
+  const m = document.getElementById('mobileMenu');
+  m.classList.toggle('open');
+}
+
+// Scroll animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+// Navbar scroll effect
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('navbar');
+  if (window.scrollY > 50) {
+    nav.style.background = 'rgba(5,12,26,0.97)';
+  } else {
+    nav.style.background = 'rgba(5,12,26,0.85)';
+  }
+});
+
+// Form submit
+function submitForm(btn) {
+  btn.textContent = '

@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 200" width="520" height="200">
+  <defs>
+    <!-- Gold gradient for icon -->
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FFD04D"/>
+      <stop offset="100%" style="stop-color:#C77700"/>
+    </linearGradient>
+    <!-- Dark gold for shadow/depth -->
+    <linearGradient id="blueGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#4A80FF"/>
+      <stop offset="100%" style="stop-color:#1B4FD8"/>
+    </linearGradient>
+    <!-- Background for dark version -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#050C1A"/>
+      <stop offset="100%" style="stop-color:#0B1A33"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Dark background pill -->
+  <rect x="0" y="0" width="520" height="200" rx="20" fill="url(#bgGrad)"/>
+
+  <!-- Subtle grid lines overlay -->
+  <rect x="0" y="0" width="520" height="200" rx="20" fill="none" stroke="#E3A000" stroke-width="0.5" stroke-opacity="0.25"/>
+
+  <!-- ===================== ICON MARK ===================== -->
+  <!-- Icon background hex/shield shape -->
+  <g transform="translate(28, 24)">
+    <!-- Outer shield -->
+    <rect x="0" y="0" width="152" height="152" rx="16" fill="url(#goldGrad)" opacity="0.12"/>
+    <rect x="0" y="0" width="152" height="152" rx="16" fill="none" stroke="url(#goldGrad)" stroke-width="1.5"/>
+
+    <!-- BRIDGE structure - stylized A-frame bridge -->
+    <!-- Road / base line -->
+    <line x1="14" y1="110" x2="138" y2="110" stroke="#E3A000" stroke-width="3.5" stroke-linecap="round"/>
+
+    <!-- Left tower -->
+    <rect x="38" y="60" width="8" height="50" rx="2" fill="url(#goldGrad)"/>
+    <!-- Right tower -->
+    <rect x="106" y="60" width="8" height="50" rx="2" fill="url(#goldGrad)"/>
+
+    <!-- Left tower cap -->
+    <rect x="32" y="54" width="20" height="10" rx="3" fill="#FFD04D"/>
+    <!-- Right tower cap -->
+    <rect x="100" y="54" width="20" height="10" rx="3" fill="#FFD04D"/>
+
+    <!-- Bridge cables - left side arcs -->
+    <path d="M42 64 Q76 30 110 64" fill="none" stroke="#FFD04D" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- Second cable arc (smaller) -->
+    <path d="M42 78 Q76 52 110 78" fill="none" stroke="url(#goldGrad)" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
+
+    <!-- Vertical suspenders -->
+    <line x1="60" y1="72" x2="60" y2="110" stroke="#E3A000" stroke-width="1.2" stroke-opacity="0.7"/>
+    <line x1="76" y1="64" x2="76" y2="110" stroke="#E3A000" stroke-width="1.2" stroke-opacity="0.7"/>
+    <line x1="92" y1="72" x2="92" y2="110" stroke="#E3A000" stroke-width="1.2" stroke-opacity="0.7"/>
+
+    <!-- Car silhouette on the bridge (simple but recognizable) -->
+    <!-- Car body -->
+    <rect x="54" y="96" width="44" height="14" rx="4" fill="url(#blueGrad)"/>
+    <!-- Car roof -->
+    <path d="M62 96 Q66 84 86 84 Q90 84 94 96Z" fill="url(#blueGrad)"/>
+    <!-- Left wheel -->
+    <circle cx="64" cy="110" r="6" fill="#050C1A" stroke="#4A80FF" stroke-width="2"/>
+    <circle cx="64" cy="110" r="2" fill="#4A80FF"/>
+    <!-- Right wheel -->
+    <circle cx="88" cy="110" r="6" fill="#050C1A" stroke="#4A80FF" stroke-width="2"/>
+    <circle cx="88" cy="110" r="2" fill="#4A80FF"/>
+
+    <!-- Windshield glint -->
+    <path d="M65 93 Q70 87 82 87 L80 93Z" fill="white" opacity="0.25"/>
+
+    <!-- Shipping container hint (small, below bridge on right) -->
+    <rect x="108" y="124" width="26" height="14" rx="2" fill="none" stroke="#4A80FF" stroke-width="1.5" opacity="0.6"/>
+    <line x1="116" y1="124" x2="116" y2="138" stroke="#4A80FF" stroke-width="1" opacity="0.5"/>
+    <line x1="124" y1="124" x2="124" y2="138" stroke="#4A80FF" stroke-width="1" opacity="0.5"/>
+
+    <!-- Waves (ocean / shipping) -->
+    <path d="M14 136 Q30 128 46 136 Q62 144 78 136 Q94 128 110 136 Q126 144 138 136" fill="none" stroke="#1B4FD8" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+    <path d="M14 146 Q30 138 46 146 Q62 154 78 146 Q94 138 110 146 Q126 154 138 146" fill="none" stroke="#1B4FD8" stroke-width="1.5" stroke-linecap="round" opacity="0.35"/>
+  </g>
+
+  <!-- ===================== TEXT MARK ===================== -->
+  <g transform="translate(200, 0)">
+    <!-- AUTOBRIDGE text -->
+    <text x="0" y="88"
+      font-family="'Arial Black', 'Impact', sans-serif"
+      font-size="58"
+      font-weight="900"
+      fill="#FFFFFF"
+      letter-spacing="3"
+      dominant-baseline="auto">AUTOBRIDGE</text>
+
+    <!-- LLC smaller -->
+    <text x="3" y="112"
+      font-family="'Arial', sans-serif"
+      font-size="16"
+      font-weight="400"
+      fill="#E3A000"
+      letter-spacing="10"
+      dominant-baseline="auto">LLC</text>
+
+    <!-- Gold underline bar -->
+    <rect x="0" y="122" width="280" height="3" rx="1.5" fill="url(#goldGrad)"/>
+    <!-- Blue underline bar (offset) -->
+    <rect x="0" y="127" width="180" height="2" rx="1" fill="url(#blueGrad)" opacity="0.7"/>
+
+    <!-- Tagline -->
+    <text x="2" y="157"
+      font-family="'Arial', sans-serif"
+      font-size="12.5"
+      font-weight="400"
+      fill="#8899BB"
+      letter-spacing="2.5"
+      dominant-baseline="auto">YOUR BRIDGE FROM THE US TO NIGERIA</text>
+
+    <!-- Services sub-line -->
+    <text x="2" y="178"
+      font-family="'Arial', sans-serif"
+      font-size="11"
+      font-weight="400"
+      fill="#E3A000"
+      letter-spacing="1.5"
+      dominant-baseline="auto"
+      opacity="0.8">BID · SHIP · DELIVER · RORO &amp; CONTAINER</text>
+  </g>
+
+  <!-- Top-right star accent -->
+  <circle cx="492" cy="22" r="4" fill="#E3A000" opacity="0.7"/>
+  <circle cx="506" cy="16" r="2.5" fill="#E3A000" opacity="0.4"/>
+  <circle cx="500" cy="30" r="2" fill="#4A80FF" opacity="0.5"/>
+
+</svg>

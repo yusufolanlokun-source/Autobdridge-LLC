@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Autobridge LLC - Logo</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;600;700;900&family=Barlow+Condensed:wght@600;700;900&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #111; font-family: 'Barlow', sans-serif; padding: 40px 20px; }
+
+  h2 { color: rgba(255,255,255,0.4); font-size: 11px; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 24px; font-weight: 400; }
+
+  .section { margin-bottom: 56px; }
+
+  .logo-card {
+    border-radius: 20px;
+    padding: 48px 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+  }
+  .dark-bg { background: #050C1A; border: 1px solid rgba(255,255,255,0.08); }
+  .light-bg { background: #F5F5F0; border: 1px solid rgba(0,0,0,0.08); }
+  .gold-bg  { background: linear-gradient(135deg, #E3A000, #C77700); }
+
+  /* ======== LOGO SVG STYLES ======== */
+  .logo-wrap {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+
+  /* Icon Mark */
+  .icon-mark {
+    width: 80px;
+    height: 80px;
+    flex-shrink: 0;
+    position: relative;
+  }
+  .icon-mark svg { width: 100%; height: 100%; }
+
+  /* Wordmark */
+  .wordmark { display: flex; flex-direction: column; }
+
+  .wm-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 52px;
+    letter-spacing: 4px;
+    line-height: 1;
+    margin-bottom: 2px;
+  }
+  .wm-llc {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 8px;
+    margin-bottom: 8px;
+  }
+  .wm-divider {
+    height: 2px;
+    width: 100%;
+    border-radius: 1px;
+    margin-bottom: 8px;
+  }
+  .wm-tagline {
+    font-family: 'Barlow', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+  .wm-services {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 4px;
+    opacity: 0.75;
+  }
+
+  /* Dark version */
+  .v-dark .wm-name  { color: #FFFFFF; }
+  .v-dark .wm-llc   { color: #E3A000; }
+  .v-dark .wm-tagline { color: rgba(255,255,255,0.45); }
+  .v-dark .wm-services { color: #4A80FF; }
+
+  /* Light version */
+  .v-light .wm-name  { color: #050C1A; }
+  .v-light .wm-llc   { color: #C77700; }
+  .v-light .wm-tagline { color: rgba(5,12,26,0.45); }
+  .v-light .wm-services { color: #1B4FD8; }
+
+  /* Gold-on-dark version */
+  .v-gold .wm-name  { color: #050C1A; }
+  .v-gold .wm-llc   { color: rgba(5,12,26,0.65); }
+  .v-gold .wm-tagline { color: rgba(5,12,26,0.55); }
+  .v-gold .wm-services { color: rgba(5,12,26,0.5); }
+
+  /* Stacked / icon-only row */
+  .small-variants {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+    margin-top: 16px;
+  }
+  .small-card {
+    border-radius: 16px;
+    padding: 32px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+  .icon-only {
+    width: 72px; height: 72px;
+  }
+  .stacked-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 3px;
+    line-height: 1;
+    text-align: center;
+  }
+  .stacked-llc {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 6px;
+    text-align: center;
+  }
+
+  .label-tag {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.3);
+    text-align: center;
+    margin-top: 8px;
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== PRIMARY LOGO — DARK ===== -->
+<div class="section">
+  <h2>Primary Logo — Dark Background</h2>
+  <div class="logo-card dark-bg">
+    <div class="logo-wrap v-dark">
+
+      <!-- Icon Mark SVG -->
+      <div class="icon-mark">
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FFD04D"/>
+              <stop offset="100%" stop-color="#C77700"/>
+            </linearGradient>
+            <linearGradient id="g2" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#4A80FF"/>
+              <stop offset="100%" stop-color="#1B4FD8"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Shield background -->
+          <rect x="2" y="2" width="96" height="96" rx="18" fill="#0B1A33"/>
+          <rect x="2" y="2" width="96" height="96" rx="18" fill="none" stroke="url(#g1)" stroke-width="1.5"/>
+
+          <!-- Gold top accent bar -->
+          <rect x="2" y="2" width="96" height="5" rx="2" fill="url(#g1)"/>
+
+          <!-- Bridge road -->
+          <line x1="8" y1="68" x2="92" y2="68" stroke="#E3A000" stroke-width="3" stroke-linecap="round"/>
+
+          <!-- Left tower -->
+          <rect x="24" y="34" width="7" height="34" rx="2" fill="url(#g1)"/>
+          <!-- Right tower -->
+          <rect x="69" y="34" width="7" height="34" rx="2" fill="url(#g1)"/>
+
+          <!-- Tower caps -->
+          <rect x="19" y="29" width="17" height="8" rx="2" fill="#FFD04D"/>
+          <rect x="64" y="29" width="17" height="8" rx="2" fill="#FFD04D"/>
+
+          <!-- Main cable arc -->
+          <path d="M27.5 37 Q50 14 72.5 37" fill="none" stroke="url(#g1)" stroke-width="2.5" stroke-linecap="round"/>
+          <!-- Secondary cable -->
+          <path d="M27.5 48 Q50 30 72.5 48" fill="none" stroke="#E3A000" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
+
+          <!-- Suspenders -->
+          <line x1="40" y1="42" x2="40" y2="68" stroke="#E3A000" stroke-width="1" opacity="0.6"/>
+          <line x1="50" y1="36" x2="50" y2="68" stroke="#E3A000" stroke-width="1" opacity="0.6"/>
+          <line x1="60" y1="42" x2="60" y2="68" stroke="#E3A000" stroke-width="1" opacity="0.6"/>
+
+          <!-- Car body -->
+          <rect x="33" y="58" width="34" height="10" rx="3" fill="url(#g2)"/>
+          <!-- Car roof -->
+          <path d="M38 58 Q42 49 58 49 Q62 49 67 58Z" fill="url(#g2)"/>
+          <!-- Windshield -->
+          <path d="M41 56 Q45 51 55 51 L53 56Z" fill="white" opacity="0.2"/>
+          <!-- Left wheel -->
+          <circle cx="41" cy="68" r="5" fill="#050C1A" stroke="#4A80FF" stroke-width="2"/>
+          <circle cx="41" cy="68" r="1.8" fill="#4A80FF"/>
+          <!-- Right wheel -->
+          <circle cx="59" cy="68" r="5" fill="#050C1A" stroke="#4A80FF" stroke-width="2"/>
+          <circle cx="59" cy="68" r="1.8" fill="#4A80FF"/>
+
+          <!-- Wave lines -->
+          <path d="M8 80 Q22 74 36 80 Q50 86 64 80 Q78 74 92 80" fill="none" stroke="#1B4FD8" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+          <path d="M8 89 Q22 83 36 89 Q50 95 64 89 Q78 83 92 89" fill="none" stroke="#1B4FD8" stroke-width="1.2" stroke-linecap="round" opacity="0.35"/>
+        </svg>
+      </div>
+
+      <!-- Wordmark -->
+      <div class="wordmark">
+        <div class="wm-name">AUTOBRIDGE</div>
+        <div class="wm-llc">LLC</div>
+        <div class="wm-divider" style="background: linear-gradient(90deg, #E3A000, #4A80FF);"></div>
+        <div class="wm-tagline">Your Bridge from the US to Nigeria</div>
+        <div class="wm-services">Bid &nbsp;·&nbsp; Ship &nbsp;·&nbsp; Deliver</div>
+      </div>
+    </div>
+  </div>
+  <div class="label-tag">Primary version — for dark backgrounds, social media, WhatsApp</div>
+</div>
+
+<!-- ===== LIGHT VERSION ===== -->
+<div class="section">
+  <h2>Light Background Version</h2>
+  <div class="logo-card light-bg">
+    <div class="logo-wrap v-light">
+      <div class="icon-mark">
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="lg1" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#E3A000"/>
+              <stop offset="100%" stop-color="#C77700"/>
+            </linearGradient>
+            <linearGradient id="lg2" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#1B4FD8"/>
+              <stop offset="100%" stop-color="#0A2980"/>
+            </linearGradient>
+          </defs>
+          <rect x="2" y="2" width="96" height="96" rx="18" fill="#EAF0FC"/>
+          <rect x="2" y="2" width="96" height="96" rx="18" fill="none" stroke="#C77700" stroke-width="1.5"/>
+          <rect x="2" y="2" width="96" height="5" rx="2" fill="url(#lg1)"/>
+          <line x1="8" y1="68" x2="92" y2="68" stroke="#C77700" stroke-width="3" stroke-linecap="round"/>
+          <rect x="24" y="34" width="7" height="34" rx="2" fill="url(#lg1)"/>
+          <rect x="69" y="34" width="7" height="34" rx="2" fill="url(#lg1)"/>
+          <rect x="19" y="29" width="17" height="8" rx="2" fill="#E3A000"/>
+          <rect x="64" y="29" width="17" height="8" rx="2" fill="#E3A000"/>
+          <path d="M27.5 37 Q50 14 72.5 37" fill="none" stroke="url(#lg1)" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M27.5 48 Q50 30 72.5 48" fill="none" stroke="#C77700" stroke-width="1.5" stroke-linecap="round" opacity="0.4"/>
+          <line x1="40" y1="42" x2="40" y2="68" stroke="#C77700" stroke-width="1" opacity="0.5"/>
+          <line x1="50" y1="36" x2="50" y2="68" stroke="#C77700" stroke-width="1" opacity="0.5"/>
+          <line x1="60" y1="42" x2="60" y2="68" stroke="#C77700" stroke-width="1" opacity="0.5"/>
+          <rect x="33" y="58" width="34" height="10" rx="3" fill="url(#lg2)"/>
+          <path d="M38 58 Q42 49 58 49 Q62 49 67 58Z" fill="url(#lg2)"/>
+          <circle cx="41" cy="68" r="5" fill="#EAF0FC" stroke="#1B4FD8" stroke-width="2"/>
+          <circle cx="41" cy="68" r="1.8" fill="#1B4FD8"/>
+          <circle cx="59" cy="68" r="5" fill="#EAF0FC" stroke="#1B4FD8" stroke-width="2"/>
+          <circle cx="59" cy="68" r="1.8" fill="#1B4FD8"/>
+          <path d="M8 80 Q22 74 36 80 Q50 86 64 80 Q78 74 92 80" fill="none" stroke="#1B4FD8" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+          <path d="M8 89 Q22 83 36 89 Q50 95 64 89 Q78 83 92 89" fill="none" stroke="#1B4FD8" stroke-width="1.2" stroke-linecap="round" opacity="0.3"/>
+        </svg>
+      </div>
+      <div class="wordmark">
+        <div class="wm-name">AUTOBRIDGE</div>
+        <div class="wm-llc">LLC</div>
+        <div class="wm-divider" style="background: linear-gradient(90deg, #C77700, #1B4FD8);"></div>
+        <div class="wm-tagline">Your Bridge from the US to Nigeria</div>
+        <div class="wm-services">Bid &nbsp;·&nbsp; Ship &nbsp;·&nbsp; Deliver</div>
+      </div>
+    </div>
+  </div>
+  <div class="label-tag" style="color:rgba(255,255,255,0.25);">Light version — for documents, letterheads, print</div>
+</div>
+
+<!-- ===== SMALL VARIANTS ===== -->
+<div class="section">
+  <h2>Icon &amp; Compact Variants</h2>
+  <div class="small-variants">
+
+    <!-- Icon only -->
+    <div>
+      <div class="small-card dark-bg">
+        <div class="icon-only">
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="sg1" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FFD04D"/>
+                <stop offset="100%" stop-color="#C77700"/>
+              </linearGradient>
+              <linearGradient id="sg2" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#4A80FF"/>
+                <stop offset="100%" stop-color="#1B4FD8"/>
+              </linearGradient>
+            </defs>
+            <rect x="2" y="2" width="96" height="96" rx="22" fill="#0B1A33"/>
+            <rect x="2" y="2" width="96" height="96" rx="22" fill="none" stroke="url(#sg1)" stroke-width="1.5"/>
+            <rect x="2" y="2" width="96" height="6" rx="3" fill="url(#sg1)"/>
+            <line x1="8" y1="68" x2="92" y2="68" stroke="#E3A000" stroke-width="3" stroke-linecap="round"/>
+            <rect x="24" y="34" width="7" height="34" rx="2" fill="url(#sg1)"/>
+            <rect x="69" y="34" width="7" height="34" rx="2" fill="url(#sg1)"/>
+            <rect x="19" y="29" width="17" height="8" rx="2" fill="#FFD04D"/>
+            <rect x="64" y="29" width="17" height="8" rx="2" fill="#FFD04D"/>
+            <path d="M27.5 37 Q50 14 72.5 37" fill="none" stroke="url(#sg1)" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="40" y1="42" x2="40" y2="68" stroke="#E3A000" stroke-width="1" opacity="0.6"/>
+            <line x1="50" y1="36" x2="50" y2="68" stroke="#E3A000" stroke-width="1" opacity="0.6"/>
+            <line x1="60" y1="42" x2="60" y2="68" stroke="#E3A000" stroke-width="1" opacity="0.6"/>
+            <rect x="33" y="58" width="34" height="10" rx="3" fill="url(#sg2)"/>
+            <path d="M38 58 Q42 49 58 49 Q62 49 67 58Z" fill="url(#sg2)"/>
+            <circle cx="41" cy="68" r="5" fill="#050C1A" stroke="#4A80FF" stroke-width="2"/>
+            <circle cx="41" cy="68" r="1.8" fill="#4A80FF"/>
+            <circle cx="59" cy="68" r="5" fill="#050C1A" stroke="#4A80FF" stroke-width="2"/>
+            <circle cx="59" cy="68" r="1.8" fill="#4A80FF"/>
+            <path d="M8 80 Q22 74 36 80 Q50 86 64 80 Q78 74 92 80" fill="none" stroke="#1B4FD8" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+          </svg>
+        </div>
+      </div>
+      <div class="label-tag">Icon only — profile pics, favicons</div>
+    </div>
+
+    <!-- Stacked wordmark -->
+    <div>
+      <div class="small-card dark-bg" style="flex-direction:column; gap:10px;">
+        <div style="font-family:'Bebas Neue',sans-serif; font-size:42px; color:#fff; letter-spacing:5px; line-height:1; text-align:center;">AUTOBRIDGE</div>
+        <div style="font-family:'Barlow Condensed',sans-serif; font-size:12px; font-weight:700; letter-spacing:8px; color:#E3A000; text-align:center;">LLC</div>
+        <div style="height:2px; width:160px; background:linear-gradient(90deg,#E3A000,#4A80FF); border-radius:1px;"></div>
+        <div style="font-family:'Barlow',sans-serif; font-size:9px; letter-spacing:2.5px; color:rgba(255,255,255,0.35); text-align:center; text-transform:uppercase;">Your Bridge · US to Nigeria</div>
+      </div>
+      <div class="label-tag">Stacked wordmark — banners, headers</div>
+    </div>
+
+    <!-- Gold version -->
+    <div>
+      <div class="small-card gold-bg">
+        <div class="icon-only">
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="2" width="96" height="96" rx="22" fill="rgba(5,12,26,0.15)"/>
+            <rect x="2" y="2" width="96" height="96" rx="22" fill="none" stroke="rgba(5,12,26,0.3)" stroke-width="1.5"/>
+            <line x1="8" y1="68" x2="92" y2="68" stroke="#050C1A" stroke-width="3" stroke-linecap="round"/>
+            <rect x="24" y="34" width="7" height="34" rx="2" fill="#050C1A"/>
+            <rect x="69" y="34" width="7" height="34" rx="2" fill="#050C1A"/>
+            <rect x="19" y="29" width="17" height="8" rx="2" fill="#050C1A"/>
+            <rect x="64" y="29" width="17" height="8" rx="2" fill="#050C1A"/>
+            <path d="M27.5 37 Q50 14 72.5 37" fill="none" stroke="#050C1A" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="40" y1="42" x2="40" y2="68" stroke="#050C1A" stroke-width="1" opacity="0.5"/>
+            <line x1="50" y1="36" x2="50" y2="68" stroke="#050C1A" stroke-width="1" opacity="0.5"/>
+            <line x1="60" y1="42" x2="60" y2="68" stroke="#050C1A" stroke-width="1" opacity="0.5"/>
+            <rect x="33" y="58" width="34" height="10" rx="3" fill="rgba(5,12,26,0.7)"/>
+            <path d="M38 58 Q42 49 58 49 Q62 49 67 58Z" fill="rgba(5,12,26,0.7)"/>
+            <circle cx="41" cy="68" r="5" fill="rgba(5,12,26,0.2)" stroke="#050C1A" stroke-width="2"/>
+            <circle cx="59" cy="68" r="5" fill="rgba(5,12,26,0.2)" stroke="#050C1A" stroke-width="2"/>
+            <path d="M8 80 Q22 74 36 80 Q50 86 64 80 Q78 74 92 80" fill="none" stroke="#050C1A" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+          </svg>
+        </div>
+        <div style="text-align:center;">
+          <div style="font-family:'Bebas Neue',sans-serif; font-size:30px; color:#050C1A; letter-spacing:4px; line-height:1;">AUTOBRIDGE</div>
+          <div style="font-family:'Barlow Condensed',sans-serif; font-size:11px; font-weight:700; letter-spacing:7px; color:rgba(5,12,26,0.6);">LLC</div>
+        </div>
+      </div>
+      <div class="label-tag">Gold edition — premium print, certificates</div>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>

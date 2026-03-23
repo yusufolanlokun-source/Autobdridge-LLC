@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Autobridge LLC Flier</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700;900&family=Barlow+Condensed:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #0a0a0a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    font-family: 'Barlow', sans-serif;
+  }
+
+  .flier {
+    width: 1080px;
+    height: 1080px;
+    background: #050C1A;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Background grid lines */
+  .flier::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(227,160,0,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(227,160,0,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    z-index: 0;
+  }
+
+  /* Big diagonal accent stripe */
+  .stripe-bg {
+    position: absolute;
+    top: -100px;
+    right: -80px;
+    width: 520px;
+    height: 1300px;
+    background: linear-gradient(135deg, #E3A000 0%, #C77700 60%, #7A4800 100%);
+    transform: rotate(-12deg);
+    transform-origin: top right;
+    z-index: 1;
+    opacity: 0.12;
+  }
+
+  .stripe-bg2 {
+    position: absolute;
+    bottom: -200px;
+    left: -100px;
+    width: 400px;
+    height: 900px;
+    background: linear-gradient(135deg, #1B4FD8 0%, #0A2980 100%);
+    transform: rotate(-12deg);
+    transform-origin: bottom left;
+    z-index: 1;
+    opacity: 0.15;
+  }
+
+  /* Gold accent bar top */
+  .top-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 6px;
+    background: linear-gradient(90deg, #E3A000, #FFD04D, #E3A000);
+    z-index: 10;
+  }
+
+  /* Bottom bar */
+  .bottom-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 6px;
+    background: linear-gradient(90deg, #1B4FD8, #4A80FF, #1B4FD8);
+    z-index: 10;
+  }
+
+  .content {
+    position: relative;
+    z-index: 5;
+    padding: 64px 72px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Logo / Brand */
+  .brand-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 48px;
+  }
+
+  .logo-icon {
+    width: 56px;
+    height: 56px;
+    background: linear-gradient(135deg, #E3A000, #FFD04D);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 26px;
+    color: #050C1A;
+    letter-spacing: 1px;
+    font-weight: 400;
+    flex-shrink: 0;
+  }
+
+  .brand-text {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .brand-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    color: #FFFFFF;
+    letter-spacing: 3px;
+    line-height: 1;
+  }
+
+  .brand-tagline {
+    font-family: 'Barlow', sans-serif;
+    font-size: 11px;
+    color: #E3A000;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+
+  /* Main Headline */
+  .headline-block {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .eyebrow {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #E3A000;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .eyebrow::before {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 2px;
+    background: #E3A000;
+  }
+
+  .main-headline {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 112px;
+    line-height: 0.92;
+    color: #FFFFFF;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+  }
+
+  .main-headline .highlight {
+    color: #E3A000;
+    display: block;
+  }
+
+  .main-headline .blue-word {
+    color: #4A80FF;
+  }
+
+  .subheadline {
+    font-family: 'Barlow', sans-serif;
+    font-size: 20px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.6;
+    max-width: 560px;
+    margin-bottom: 48px;
+  }
+
+  .subheadline strong {
+    color: rgba(255,255,255,0.9);
+    font-weight: 600;
+  }
+
+  /* Services pills */
+  .services-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 52px;
+  }
+
+  .pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-radius: 100px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  .pill-gold {
+    background: rgba(227,160,0,0.15);
+    border: 1px solid rgba(227,160,0,0.5);
+    color: #FFD04D;
+  }
+
+  .pill-blue {
+    background: rgba(74,128,255,0.12);
+    border: 1px solid rgba(74,128,255,0.4);
+    color: #7AAEFF;
+  }
+
+  .pill-white {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.18);
+    color: rgba(255,255,255,0.75);
+  }
+
+  .pill-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+  }
+
+  .pill-gold .pill-dot { background: #E3A000; }
+  .pill-blue .pill-dot { background: #4A80FF; }
+  .pill-white .pill-dot { background: rgba(255,255,255,0.5); }
+
+  /* Ports section */
+  .ports-section {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.10);
+    border-radius: 16px;
+    padding: 24px 28px;
+    margin-bottom: 48px;
+  }
+
+  .ports-label {
+    font-family: 'Barlow', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #E3A000;
+    margin-bottom: 16px;
+  }
+
+  .ports-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+  }
+
+  .port-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 0 8px;
+    border-right: 1px solid rgba(255,255,255,0.10);
+    text-align: center;
+  }
+
+  .port-item:last-child {
+    border-right: none;
+  }
+
+  .port-icon {
+    font-size: 22px;
+    margin-bottom: 2px;
+  }
+
+  .port-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: #FFFFFF;
+    letter-spacing: 0.5px;
+  }
+
+  .port-state {
+    font-family: 'Barlow', sans-serif;
+    font-size: 11px;
+    color: rgba(255,255,255,0.45);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  /* CTA */
+  .cta-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .cta-contact {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .cta-contact-label {
+    font-family: 'Barlow', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+  }
+
+  .cta-contact-value {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: #FFFFFF;
+    letter-spacing: 0.5px;
+  }
+
+  .cta-badge {
+    background: linear-gradient(135deg, #E3A000, #C77700);
+    border-radius: 12px;
+    padding: 20px 36px;
+    text-align: center;
+  }
+
+  .cta-badge-top {
+    font-family: 'Barlow', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(5,12,26,0.7);
+    margin-bottom: 4px;
+  }
+
+  .cta-badge-main {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    color: #050C1A;
+    letter-spacing: 2px;
+  }
+
+  /* Corner accent stars / shapes */
+  .corner-accent {
+    position: absolute;
+    z-index: 3;
+  }
+
+  .corner-accent.top-right {
+    top: 48px;
+    right: 60px;
+    width: 120px;
+    height: 120px;
+    border: 1px solid rgba(227,160,0,0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .corner-accent.top-right::before {
+    content: '';
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    border: 1px solid rgba(227,160,0,0.15);
+    border-radius: 50%;
+  }
+
+  .corner-accent.top-right::after {
+    content: '';
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    background: #E3A000;
+    border-radius: 50%;
+  }
+
+  /* USA flag-inspired accent strip */
+  .usa-strip {
+    position: absolute;
+    right: 64px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    z-index: 4;
+    align-items: flex-end;
+  }
+
+  .usa-line {
+    height: 3px;
+    border-radius: 2px;
+  }
+</style>
+</head>
+<body>
+<div class="flier">
+  <!-- Background accents -->
+  <div class="stripe-bg"></div>
+  <div class="stripe-bg2"></div>
+  <div class="top-bar"></div>
+  <div class="bottom-bar"></div>
+
+  <!-- Corner ring accent -->
+  <div class="corner-accent top-right"></div>
+
+  <!-- USA color strip accent -->
+  <div class="usa-strip">
+    <div class="usa-line" style="width:48px; background:#B22234;"></div>
+    <div class="usa-line" style="width:36px; background:#FFFFFF; opacity:0.7;"></div>
+    <div class="usa-line" style="width:48px; background:#3C3B6E;"></div>
+    <div class="usa-line" style="width:36px; background:#B22234;"></div>
+    <div class="usa-line" style="width:48px; background:#FFFFFF; opacity:0.7;"></div>
+  </div>
+
+  <div class="content">
+
+    <!-- Brand row -->
+    <div class="brand-row">
+      <div class="logo-icon">AB</div>
+      <div class="brand-text">
+        <div class="brand-name">AUTOBRIDGE LLC</div>
+        <div class="brand-tagline">Your Bridge from the US to Nigeria</div>
+      </div>
+    </div>
+
+    <!-- Headline -->
+    <div class="headline-block">
+      <div class="eyebrow">Car Importation Specialists</div>
+
+      <div class="main-headline">
+        WE BID,<br>
+        <span class="highlight">WE SHIP,</span>
+        WE <span class="blue-word">DELIVER.</span>
+      </div>
+
+      <p class="subheadline">
+        From <strong>US auction floors to Nigerian ports</strong> — we handle everything. Auction payments, bidding, RoRo &amp; containerized shipping, all from one trusted source.
+      </p>
+
+      <!-- Service Pills -->
+      <div class="services-row">
+        <div class="pill pill-gold">
+          <div class="pill-dot"></div>
+          Auction Bidding
+        </div>
+        <div class="pill pill-gold">
+          <div class="pill-dot"></div>
+          Auction Payments
+        </div>
+        <div class="pill pill-blue">
+          <div class="pill-dot"></div>
+          RoRo Shipping
+        </div>
+        <div class="pill pill-blue">
+          <div class="pill-dot"></div>
+          Container Shipping
+        </div>
+        <div class="pill pill-white">
+          <div class="pill-dot"></div>
+          All US Locations
+        </div>
+      </div>
+
+      <!-- Ports -->
+      <div class="ports-section">
+        <div class="ports-label">🇺🇸 Loading Ports Across the USA</div>
+        <div class="ports-grid">
+          <div class="port-item">
+            <div class="port-icon">⚓</div>
+            <div class="port-name">Baltimore</div>
+            <div class="port-state">Maryland</div>
+          </div>
+          <div class="port-item">
+            <div class="port-icon">⚓</div>
+            <div class="port-name">California</div>
+            <div class="port-state">West Coast</div>
+          </div>
+          <div class="port-item">
+            <div class="port-icon">⚓</div>
+            <div class="port-name">Seattle</div>
+            <div class="port-state">Washington</div>
+          </div>
+          <div class="port-item">
+            <div class="port-icon">⚓</div>
+            <div class="port-name">Houston</div>
+            <div class="port-state">Texas</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTA Row -->
+      <div class="cta-row">
+        <div class="cta-contact">
+          <div class="cta-contact-label">Get in Touch</div>
+          <div class="cta-contact-value">📞 +234 703 821 9689</div>
+          <div class="cta-contact-value">📞 +1 (917) 365-7569</div>
+          <div class="cta-contact-value" style="font-size:16px; color:#E3A000; margin-top:4px;">✉️ autobridge5558@gmail.com</div>
+          <div class="cta-contact-value" style="font-size:15px; color:rgba(255,255,255,0.5); margin-top:4px;">📍 975 66th Ave, Oakland, CA 94621</div>
+        </div>
+        <div class="cta-badge">
+          <div class="cta-badge-top">Trusted By Nigerian Importers</div>
+          <div cla

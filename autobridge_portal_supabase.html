@@ -1,0 +1,4341 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Autobridge LLC — Client Portal</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="./app-config.js"></script>
+    <style>
+      :root {
+        --navy: #050c1a;
+        --navy2: #0b1729;
+        --navy3: #112040;
+        --gold: #e3a000;
+        --gold-light: #ffd04d;
+        --gold-dim: rgba(227, 160, 0, 0.12);
+        --gold-border: rgba(227, 160, 0, 0.3);
+        --blue: #2563eb;
+        --blue-light: #4a80ff;
+        --blue-dim: rgba(37, 99, 235, 0.12);
+        --green: #059669;
+        --green-dim: rgba(5, 150, 105, 0.12);
+        --red: #dc2626;
+        --red-dim: rgba(220, 38, 38, 0.1);
+        --orange: #ea580c;
+        --purple: #7c3aed;
+        --white: #fff;
+        --w70: rgba(255, 255, 255, 0.7);
+        --w40: rgba(255, 255, 255, 0.4);
+        --w08: rgba(255, 255, 255, 0.04);
+        --border: rgba(255, 255, 255, 0.08);
+        --border2: rgba(255, 255, 255, 0.14);
+      }
+      *,
+      *::before,
+      *::after {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        background: var(--navy);
+        color: var(--white);
+        font-family: "DM Sans", sans-serif;
+        font-size: 15px;
+        line-height: 1.6;
+        min-height: 100vh;
+      }
+      ::-webkit-scrollbar {
+        width: 4px;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--gold);
+        border-radius: 2px;
+      }
+
+      /* ── AUTH ── */
+      #authScreen {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        overflow: hidden;
+      }
+      #authScreen::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(227, 160, 0, 0.04) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(227, 160, 0, 0.04) 1px, transparent 1px);
+        background-size: 64px 64px;
+      }
+      .auth-glow {
+        position: absolute;
+        width: 500px;
+        height: 500px;
+        border-radius: 50%;
+        background: radial-gradient(
+          ellipse,
+          rgba(227, 160, 0, 0.07) 0%,
+          transparent 70%
+        );
+        top: -100px;
+        right: -100px;
+      }
+      .auth-glow2 {
+        position: absolute;
+        width: 400px;
+        height: 400px;
+        border-radius: 50%;
+        background: radial-gradient(
+          ellipse,
+          rgba(37, 99, 235, 0.08) 0%,
+          transparent 70%
+        );
+        bottom: -100px;
+        left: -80px;
+      }
+      .auth-card {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+        max-width: 460px;
+        margin: 20px;
+        background: var(--navy2);
+        border: 1px solid var(--border2);
+        border-radius: 24px;
+        padding: 44px;
+      }
+      .auth-logo {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        justify-content: center;
+        margin-bottom: 6px;
+      }
+      .auth-logo-icon {
+        width: 46px;
+        height: 46px;
+        background: linear-gradient(135deg, var(--gold-light), #c77700);
+        border-radius: 11px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 21px;
+        color: var(--navy);
+      }
+      .auth-logo-name {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 26px;
+        color: var(--white);
+        letter-spacing: 3px;
+      }
+      .auth-sub {
+        text-align: center;
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin-bottom: 28px;
+      }
+      .auth-tabs {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        background: var(--w08);
+        border-radius: 12px;
+        padding: 4px;
+        margin-bottom: 24px;
+      }
+      .auth-tab {
+        padding: 10px;
+        text-align: center;
+        font-size: 13px;
+        font-weight: 600;
+        border-radius: 9px;
+        cursor: pointer;
+        color: var(--w40);
+        border: none;
+        background: transparent;
+      }
+      .auth-tab.active {
+        background: var(--gold);
+        color: var(--navy);
+      }
+      .fg {
+        margin-bottom: 14px;
+      }
+      .fl {
+        display: block;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--w40);
+        margin-bottom: 6px;
+      }
+      .fi {
+        width: 100%;
+        background: var(--navy);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 12px 15px;
+        color: var(--white);
+        font-family: "DM Sans", sans-serif;
+        font-size: 14px;
+        outline: none;
+        transition: border-color 0.2s;
+      }
+      .fi:focus {
+        border-color: var(--gold);
+      }
+      .fi::placeholder {
+        color: var(--w40);
+      }
+      .frow2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .btn-gold {
+        width: 100%;
+        background: linear-gradient(135deg, var(--gold), #c77700);
+        color: var(--navy);
+        font-weight: 700;
+        font-size: 14px;
+        padding: 14px;
+        border-radius: 11px;
+        border: none;
+        cursor: pointer;
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s;
+      }
+      .btn-gold:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(227, 160, 0, 0.3);
+      }
+      .btn-ghost {
+        width: 100%;
+        background: var(--navy3);
+        color: var(--gold);
+        font-weight: 600;
+        font-size: 14px;
+        padding: 13px;
+        border-radius: 11px;
+        border: 1px solid var(--gold-border);
+        cursor: pointer;
+        margin-top: 8px;
+      }
+      .msg {
+        border-radius: 9px;
+        padding: 10px 14px;
+        font-size: 13px;
+        margin-bottom: 14px;
+        display: none;
+      }
+      .msg-err {
+        background: var(--red-dim);
+        border: 1px solid rgba(220, 38, 38, 0.3);
+        color: #fca5a5;
+      }
+      .msg-ok {
+        background: var(--green-dim);
+        border: 1px solid rgba(5, 150, 105, 0.3);
+        color: #6ee7b7;
+      }
+      .spinner {
+        display: inline-block;
+        width: 16px;
+        height: 16px;
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        border-top-color: var(--gold);
+        border-radius: 50%;
+        animation: spin 0.7s linear infinite;
+        margin-right: 8px;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      .loading-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(5, 12, 26, 0.7);
+        backdrop-filter: blur(4px);
+        z-index: 500;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        gap: 16px;
+      }
+      .loading-overlay.show {
+        display: flex;
+      }
+      .loading-overlay .spinner {
+        width: 36px;
+        height: 36px;
+        border-width: 3px;
+      }
+      .loading-overlay p {
+        font-size: 14px;
+        color: var(--w70);
+      }
+
+      /* ── PORTAL ── */
+      #portalScreen {
+        display: none;
+        min-height: 100vh;
+      }
+      .pnav {
+        position: sticky;
+        top: 0;
+        z-index: 200;
+        background: rgba(5, 12, 26, 0.94);
+        backdrop-filter: blur(20px);
+        border-bottom: 1px solid var(--border);
+        padding: 0 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 60px;
+      }
+      .pnav-brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+      }
+      .pnav-icon {
+        width: 32px;
+        height: 32px;
+        background: linear-gradient(135deg, var(--gold-light), #c77700);
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 15px;
+        color: var(--navy);
+      }
+      .pnav-name {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 19px;
+        color: var(--white);
+        letter-spacing: 2px;
+      }
+      .pnav-badge {
+        font-size: 9px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        background: var(--gold-dim);
+        border: 1px solid var(--gold-border);
+        color: var(--gold);
+        padding: 2px 8px;
+        border-radius: 5px;
+      }
+      .pnav-tabs {
+        display: flex;
+        gap: 2px;
+      }
+      .ptab {
+        padding: 7px 14px;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--w70);
+        cursor: pointer;
+        border: none;
+        background: none;
+        transition:
+          background 0.2s,
+          color 0.2s;
+        white-space: nowrap;
+      }
+      .ptab:hover {
+        background: var(--w08);
+        color: var(--white);
+      }
+      .ptab.active {
+        background: var(--gold-dim);
+        color: var(--gold);
+        border: 1px solid var(--gold-border);
+      }
+      .pnav-right {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .notif-btn {
+        position: relative;
+        width: 34px;
+        height: 34px;
+        background: var(--w08);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        font-size: 16px;
+      }
+      .notif-dot {
+        position: absolute;
+        top: 4px;
+        right: 4px;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--red);
+        border: 2px solid var(--navy2);
+        display: none;
+      }
+      .user-chip {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: var(--w08);
+        border: 1px solid var(--border);
+        border-radius: 100px;
+        padding: 5px 12px;
+      }
+      .user-av {
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        background: var(--gold-dim);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--gold);
+      }
+      .user-nm {
+        font-size: 13px;
+        font-weight: 500;
+      }
+      .admin-badge {
+        background: rgba(124, 58, 237, 0.2);
+        border: 1px solid rgba(124, 58, 237, 0.4);
+        color: #c4b5fd;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        padding: 2px 8px;
+        border-radius: 5px;
+        text-transform: uppercase;
+      }
+      .btn-logout {
+        background: none;
+        border: 1px solid var(--border);
+        color: var(--w40);
+        font-size: 12px;
+        padding: 6px 12px;
+        border-radius: 7px;
+        cursor: pointer;
+      }
+      .btn-logout:hover {
+        border-color: var(--red);
+        color: var(--red);
+      }
+      .notif-panel {
+        position: absolute;
+        top: 60px;
+        right: 16px;
+        width: 360px;
+        background: var(--navy2);
+        border: 1px solid var(--border2);
+        border-radius: 16px;
+        z-index: 999;
+        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+        display: none;
+        max-height: 80vh;
+        overflow-y: auto;
+      }
+      .notif-panel.open {
+        display: block;
+      }
+      .notif-header {
+        padding: 14px 20px;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .notif-hdr-lbl {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--w40);
+      }
+      .notif-clear {
+        font-size: 12px;
+        color: var(--gold);
+        cursor: pointer;
+        background: none;
+        border: none;
+      }
+      .notif-item {
+        padding: 13px 20px;
+        border-bottom: 1px solid var(--border);
+        cursor: pointer;
+        transition: background 0.15s;
+      }
+      .notif-item:hover {
+        background: var(--w08);
+      }
+      .notif-item.unread {
+        background: rgba(227, 160, 0, 0.03);
+      }
+
+      /* ── PANELS ── */
+      .panel {
+        display: none;
+        padding: 28px 24px 90px;
+        max-width: 1240px;
+        margin: 0 auto;
+      }
+      .panel.active {
+        display: block;
+      }
+      .ptitle {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 34px;
+        letter-spacing: 2px;
+        margin-bottom: 3px;
+      }
+      .psub {
+        font-size: 14px;
+        color: var(--w70);
+        margin-bottom: 26px;
+      }
+      .card {
+        background: var(--navy2);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 24px;
+      }
+      .card-title {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--w40);
+        margin-bottom: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      /* STATS */
+      .stats4 {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+        margin-bottom: 24px;
+      }
+      .scard {
+        background: var(--navy2);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 20px;
+        position: relative;
+        overflow: hidden;
+      }
+      .scard::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+      }
+      .sc1::before {
+        background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      }
+      .sc2::before {
+        background: linear-gradient(90deg, var(--blue), var(--blue-light));
+      }
+      .sc3::before {
+        background: linear-gradient(90deg, var(--green), #34d399);
+      }
+      .sc4::before {
+        background: linear-gradient(90deg, var(--purple), #a78bfa);
+      }
+      .scard-icon {
+        font-size: 24px;
+        margin-bottom: 8px;
+      }
+      .scard-val {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 30px;
+        letter-spacing: 1px;
+        line-height: 1;
+        margin-bottom: 2px;
+      }
+      .scard-sub {
+        font-size: 11px;
+        color: var(--w40);
+        margin-top: 3px;
+      }
+      .scard-lbl {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: var(--w40);
+      }
+
+      /* STATUS BADGES */
+      .sb {
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        padding: 3px 10px;
+        border-radius: 100px;
+        white-space: nowrap;
+        display: inline-block;
+      }
+      .sb-won {
+        background: rgba(124, 58, 237, 0.15);
+        color: #c4b5fd;
+        border: 1px solid rgba(124, 58, 237, 0.3);
+      }
+      .sb-transit {
+        background: var(--blue-dim);
+        color: var(--blue-light);
+        border: 1px solid rgba(74, 128, 255, 0.3);
+      }
+      .sb-port {
+        background: rgba(245, 158, 11, 0.12);
+        color: #fcd34d;
+        border: 1px solid rgba(245, 158, 11, 0.3);
+      }
+      .sb-shipped {
+        background: var(--green-dim);
+        color: #34d399;
+        border: 1px solid rgba(5, 150, 105, 0.3);
+      }
+      .sb-delivered {
+        background: var(--green-dim);
+        color: #34d399;
+        border: 1px solid rgba(5, 150, 105, 0.3);
+      }
+      .sb-pickup {
+        background: var(--red-dim);
+        color: #fca5a5;
+        border: 1px solid rgba(220, 38, 38, 0.3);
+      }
+      .sb-pending {
+        background: var(--w08);
+        color: var(--w70);
+        border: 1px solid var(--border);
+      }
+
+      /* WIZARD */
+      .wizard {
+        background: var(--navy2);
+        border: 1px solid var(--border2);
+        border-radius: 20px;
+        overflow: hidden;
+      }
+      .wsteps {
+        display: flex;
+        background: var(--navy3);
+        border-bottom: 1px solid var(--border);
+      }
+      .wstep {
+        flex: 1;
+        padding: 13px 14px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        border: none;
+        background: none;
+        color: var(--w40);
+        font-family: "DM Sans", sans-serif;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: default;
+      }
+      .wstep.active {
+        background: var(--gold-dim);
+        color: var(--gold);
+        border-bottom: 2px solid var(--gold);
+      }
+      .wstep.done {
+        color: var(--green);
+      }
+      .wstep-num {
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        background: var(--w08);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 11px;
+        font-weight: 700;
+        flex-shrink: 0;
+      }
+      .wstep.active .wstep-num {
+        background: var(--gold);
+        color: var(--navy);
+      }
+      .wstep.done .wstep-num {
+        background: var(--green-dim);
+        color: var(--green);
+      }
+      .wbody {
+        padding: 30px 34px;
+      }
+      .wpanel {
+        display: none;
+      }
+      .wpanel.active {
+        display: block;
+      }
+      .wnav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 18px 34px;
+        border-top: 1px solid var(--border);
+        background: var(--navy3);
+      }
+      .btn-back-w {
+        background: none;
+        border: 1px solid var(--border2);
+        color: var(--w70);
+        font-size: 13px;
+        padding: 10px 22px;
+        border-radius: 9px;
+        cursor: pointer;
+      }
+      .btn-next-w {
+        background: linear-gradient(135deg, var(--gold), #c77700);
+        color: var(--navy);
+        font-weight: 700;
+        font-size: 13px;
+        padding: 11px 26px;
+        border-radius: 9px;
+        border: none;
+        cursor: pointer;
+        transition: transform 0.2s;
+      }
+      .btn-next-w:hover {
+        transform: translateY(-2px);
+      }
+      .btn-next-w:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+        transform: none;
+      }
+
+      /* PORT REC CARD */
+      .port-rec {
+        background: linear-gradient(
+          135deg,
+          rgba(5, 150, 105, 0.12),
+          rgba(5, 150, 105, 0.05)
+        );
+        border: 1px solid rgba(5, 150, 105, 0.3);
+        border-radius: 13px;
+        padding: 18px 22px;
+        margin-bottom: 18px;
+        display: none;
+      }
+      .port-rec.show {
+        display: block;
+      }
+      .port-rec-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 10px;
+        margin-top: 12px;
+      }
+      .prd {
+        background: rgba(5, 150, 105, 0.08);
+        border: 1px solid rgba(5, 150, 105, 0.15);
+        border-radius: 8px;
+        padding: 11px 13px;
+      }
+      .prd-k {
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: rgba(52, 211, 153, 0.6);
+        margin-bottom: 3px;
+      }
+      .prd-v {
+        font-size: 13px;
+        font-weight: 600;
+      }
+
+      /* LINK BOX */
+      .link-box {
+        background: var(--navy);
+        border: 2px dashed var(--border2);
+        border-radius: 12px;
+        padding: 22px;
+        margin-bottom: 16px;
+        transition: border-color 0.3s;
+      }
+      .link-box:focus-within {
+        border-color: var(--gold);
+      }
+      .link-lbl {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--w40);
+        margin-bottom: 7px;
+      }
+      .link-ta {
+        width: 100%;
+        background: transparent;
+        border: none;
+        color: var(--white);
+        font-family: "DM Sans", sans-serif;
+        font-size: 14px;
+        outline: none;
+        resize: none;
+        min-height: 46px;
+      }
+      .link-ta::placeholder {
+        color: var(--w40);
+      }
+      .det-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 16px;
+      }
+      .det-badge {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        padding: 7px 13px;
+        border-radius: 8px;
+        font-size: 12px;
+        font-weight: 600;
+      }
+      .db-co {
+        background: var(--blue-dim);
+        border: 1px solid rgba(74, 128, 255, 0.3);
+        color: var(--blue-light);
+      }
+      .db-ia {
+        background: rgba(124, 58, 237, 0.12);
+        border: 1px solid rgba(124, 58, 237, 0.3);
+        color: #c4b5fd;
+      }
+      .db-no {
+        background: var(--w08);
+        border: 1px solid var(--border);
+        color: var(--w40);
+      }
+      .db-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: currentColor;
+      }
+      .parse-btn {
+        background: var(--blue-dim);
+        border: 1px solid rgba(74, 128, 255, 0.3);
+        color: var(--blue-light);
+        font-size: 12px;
+        font-weight: 700;
+        padding: 8px 16px;
+        border-radius: 8px;
+        cursor: pointer;
+      }
+      .parsed-card {
+        background: var(--navy3);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 16px;
+        margin-bottom: 16px;
+        display: none;
+      }
+      .parsed-card.show {
+        display: block;
+      }
+      .pc-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 6px 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .pc-row:last-child {
+        border-bottom: none;
+      }
+      .pc-k {
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: var(--w40);
+      }
+      .pc-v {
+        font-size: 13px;
+        font-weight: 600;
+      }
+
+      /* COST BREAKDOWN */
+      .cost-table {
+        background: var(--navy);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        overflow: hidden;
+        margin-bottom: 14px;
+      }
+      .cost-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 16px;
+        border-bottom: 1px solid var(--border);
+      }
+      .cost-row:last-child {
+        border-bottom: none;
+      }
+      .cost-lbl {
+        font-size: 13px;
+        color: var(--w70);
+      }
+      .cost-vals {
+        text-align: right;
+      }
+      .cost-usd {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 19px;
+        letter-spacing: 0.5px;
+      }
+      .cost-ngn {
+        font-size: 10px;
+        font-weight: 600;
+        color: var(--w40);
+        display: block;
+        margin-top: 1px;
+      }
+      .ctotal {
+        background: var(--gold-dim);
+        border-top: 2px solid var(--gold-border);
+        padding: 16px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .ctotal-lbl {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--gold);
+      }
+      .ctotal-usd {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 34px;
+        color: var(--gold);
+        line-height: 1;
+      }
+      .ctotal-ngn {
+        font-size: 12px;
+        color: var(--gold-light);
+        opacity: 0.75;
+        font-weight: 600;
+        margin-top: 2px;
+      }
+      .exrate {
+        background: var(--navy3);
+        border: 1px solid var(--border);
+        border-radius: 9px;
+        padding: 9px 13px;
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 12px;
+      }
+
+      /* ORDERS TABLE */
+      .ot-wrap {
+        background: var(--navy2);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        overflow-x: auto;
+      }
+      .ot {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        min-width: 900px;
+      }
+      .ot th {
+        background: var(--navy3);
+        padding: 10px 13px;
+        text-align: left;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--w40);
+        border-bottom: 1px solid var(--border);
+      }
+      .ot td {
+        padding: 11px 13px;
+        font-size: 13px;
+        border-bottom: 1px solid var(--border);
+        vertical-align: middle;
+      }
+      .ot tr:last-child td {
+        border-bottom: none;
+      }
+      .ot tr:hover td {
+        background: var(--w08);
+      }
+      .ot-toolbar {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 14px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .ot-search {
+        background: var(--navy2);
+        border: 1px solid var(--border);
+        border-radius: 9px;
+        padding: 9px 13px;
+        color: var(--white);
+        font-family: "DM Sans", sans-serif;
+        font-size: 13px;
+        outline: none;
+        width: 220px;
+        transition: border-color 0.2s;
+      }
+      .ot-search:focus {
+        border-color: var(--gold);
+      }
+      .ot-filter {
+        background: var(--navy2);
+        border: 1px solid var(--border);
+        border-radius: 9px;
+        padding: 9px 12px;
+        color: var(--white);
+        font-family: "DM Sans", sans-serif;
+        font-size: 13px;
+        outline: none;
+        cursor: pointer;
+      }
+      .act-btn {
+        background: none;
+        border: 1px solid var(--border);
+        color: var(--w70);
+        font-size: 11px;
+        padding: 4px 10px;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+      .act-btn:hover {
+        border-color: var(--gold-border);
+        color: var(--gold);
+        background: var(--gold-dim);
+      }
+      .alink {
+        font-size: 11px;
+        color: var(--blue-light);
+        text-decoration: none;
+        display: block;
+        max-width: 160px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        margin-top: 2px;
+      }
+
+      /* TRACKER */
+      .timeline {
+        position: relative;
+        padding-left: 26px;
+      }
+      .timeline::before {
+        content: "";
+        position: absolute;
+        left: 7px;
+        top: 6px;
+        bottom: 6px;
+        width: 2px;
+        background: var(--border);
+      }
+      .tl-item {
+        position: relative;
+        padding-bottom: 22px;
+      }
+      .tl-item:last-child {
+        padding-bottom: 0;
+      }
+      .tl-dot {
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        border: 2px solid;
+        position: absolute;
+        left: -26px;
+        top: 2px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 8px;
+        background: var(--navy2);
+      }
+      .tl-dot.done {
+        background: var(--green);
+        border-color: var(--green);
+        color: #fff;
+      }
+      .tl-dot.active {
+        background: var(--gold);
+        border-color: var(--gold);
+        animation: tpulse 2s infinite;
+      }
+      .tl-dot.pend {
+        border-color: var(--border2);
+      }
+      @keyframes tpulse {
+        0%,
+        100% {
+          box-shadow: 0 0 0 0 rgba(227, 160, 0, 0.4);
+        }
+        50% {
+          box-shadow: 0 0 0 6px rgba(227, 160, 0, 0);
+        }
+      }
+      .tl-stage {
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .tl-stage.done {
+        color: var(--white);
+      }
+      .tl-stage.active {
+        color: var(--gold);
+      }
+      .tl-stage.pend {
+        color: var(--w40);
+      }
+      .tl-date {
+        font-size: 11px;
+        color: var(--w40);
+        margin-top: 2px;
+      }
+      .tl-note {
+        font-size: 12px;
+        color: var(--w70);
+        margin-top: 3px;
+      }
+      .track-meta {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+        margin-top: 18px;
+        padding-top: 18px;
+        border-top: 1px solid var(--border);
+      }
+      .tm-item {
+        background: var(--navy);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 11px;
+      }
+      .tm-k {
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--w40);
+        margin-bottom: 4px;
+      }
+      .tm-v {
+        font-size: 13px;
+        font-weight: 600;
+      }
+
+      /* FINANCE */
+      .fin-stats {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 12px;
+        margin-bottom: 22px;
+      }
+      .txn-wrap {
+        background: var(--navy2);
+        border: 1px solid var(--border);
+        border-radius: 13px;
+        overflow: hidden;
+      }
+      .txn-t {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+      }
+      .txn-t th {
+        background: var(--navy3);
+        padding: 10px 13px;
+        text-align: left;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--w40);
+        border-bottom: 1px solid var(--border);
+      }
+      .txn-t td {
+        padding: 11px 13px;
+        font-size: 13px;
+        border-bottom: 1px solid var(--border);
+        vertical-align: middle;
+      }
+      .txn-t tr:last-child td {
+        border-bottom: none;
+      }
+      .txn-t tr:hover td {
+        background: var(--w08);
+      }
+
+      /* ADMIN */
+      .aol-item {
+        background: var(--navy);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 13px 15px;
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+      .aol-item:hover,
+      .aol-item.sel {
+        border-color: var(--gold-border);
+        background: var(--gold-dim);
+      }
+      .aol-id {
+        font-family: "Bebas Neue", sans-serif;
+        font-size: 14px;
+        color: var(--gold);
+        letter-spacing: 1px;
+        min-width: 100px;
+      }
+      .uf {
+        background: var(--navy2);
+        border: 1px solid var(--border2);
+        border-radius: 14px;
+        padding: 24px;
+      }
+      .uf-lbl {
+        display: block;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--w40);
+        margin-bottom: 7px;
+      }
+      .uf-inp {
+        width: 100%;
+        background: var(--navy);
+        border: 1px solid var(--border);
+        border-radius: 9px;
+        padding: 11px 13px;
+        color: var(--white);
+        font-family: "DM Sans", sans-serif;
+        font-size: 14px;
+        outline: none;
+        transition: border-color 0.2s;
+      }
+      .uf-inp:focus {
+        border-color: var(--gold);
+      }
+      .uf-sel {
+        width: 100%;
+        background: var(--navy);
+        border: 1px solid var(--border);
+        border-radius: 9px;
+        padding: 11px 13px;
+        color: var(--white);
+        font-family: "DM Sans", sans-serif;
+        font-size: 14px;
+        outline: none;
+        appearance: none;
+        cursor: pointer;
+      }
+      .uf-sel option {
+        background: var(--navy2);
+      }
+      .btn-purple {
+        background: linear-gradient(135deg, var(--purple), #5b21b6);
+        color: #fff;
+        font-weight: 700;
+        font-size: 14px;
+        padding: 13px 22px;
+        border-radius: 10px;
+        border: none;
+        cursor: pointer;
+        width: 100%;
+        transition: transform 0.2s;
+      }
+      .btn-purple:hover {
+        transform: translateY(-2px);
+      }
+      .notif-prev {
+        background: var(--gold-dim);
+        border: 1px solid var(--gold-border);
+        border-radius: 10px;
+        padding: 13px 15px;
+        margin: 14px 0;
+      }
+      .np-lbl {
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin-bottom: 7px;
+      }
+
+      /* WA */
+      .wa-f {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        z-index: 9999;
+        display: none;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 8px;
+      }
+      .wa-ring {
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        background: rgba(37, 211, 102, 0.2);
+        animation: wap 2s infinite;
+        pointer-events: none;
+      }
+      @keyframes wap {
+        0% {
+          transform: scale(1);
+          opacity: 0.8;
+        }
+        100% {
+          transform: scale(1.8);
+          opacity: 0;
+        }
+      }
+      .wa-a {
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #25d366, #128c7e);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 16px rgba(37, 211, 102, 0.4);
+        text-decoration: none;
+        font-size: 24px;
+        position: relative;
+      }
+
+      /* MOBILE */
+      .mob-nav {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        background: rgba(11, 23, 41, 0.97);
+        backdrop-filter: blur(16px);
+        border-top: 1px solid var(--border);
+        display: none;
+        justify-content: space-around;
+        padding: 6px 0;
+      }
+      @media (max-width: 900px) {
+        .pnav-tabs {
+          display: none;
+        }
+        .mob-nav {
+          display: flex;
+        }
+        .stats4 {
+          grid-template-columns: 1fr 1fr;
+        }
+        .fin-stats {
+          grid-template-columns: 1fr 1fr;
+        }
+        .port-rec-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .track-meta {
+          grid-template-columns: 1fr 1fr;
+        }
+        .wbody {
+          padding: 20px 16px;
+        }
+        .wnav {
+          padding: 16px;
+        }
+      }
+      @media (max-width: 600px) {
+        .frow2 {
+          grid-template-columns: 1fr;
+        }
+        .stats4 {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- LOADING OVERLAY -->
+    <div class="loading-overlay" id="loadingOverlay">
+      <div class="spinner"></div>
+      <p id="loadingMsg">Loading...</p>
+    </div>
+
+    <!-- AUTH -->
+    <div id="authScreen">
+      <div class="auth-glow"></div>
+      <div class="auth-glow2"></div>
+      <div class="auth-card">
+        <div class="auth-logo">
+          <div class="auth-logo-icon">AB</div>
+          <div class="auth-logo-name">AUTOBRIDGE</div>
+        </div>
+        <div class="auth-sub">Client Portal — LLC</div>
+        <div class="auth-tabs">
+          <button class="auth-tab active" onclick="switchTab('login')">
+            Sign In
+          </button>
+          <button class="auth-tab" onclick="switchTab('register')">
+            Create Account
+          </button>
+        </div>
+        <div id="loginForm">
+          <div id="loginMsg" class="msg msg-err"></div>
+          <div class="fg">
+            <label class="fl">Email</label
+            ><input
+              class="fi"
+              id="lEmail"
+              type="email"
+              placeholder="your@email.com"
+            />
+          </div>
+          <div class="fg">
+            <label class="fl">Password</label
+            ><input
+              class="fi"
+              id="lPass"
+              type="password"
+              placeholder="••••••••"
+              onkeydown="if (event.key === 'Enter') doLogin();"
+            />
+          </div>
+          <button class="btn-gold" onclick="doLogin()">Sign In →</button>
+        </div>
+        <div id="registerForm" style="display: none">
+          <div id="regMsg" class="msg msg-err"></div>
+          <div class="frow2">
+            <div class="fg">
+              <label class="fl">First Name</label
+              ><input class="fi" id="rFirst" placeholder="Adebayo" />
+            </div>
+            <div class="fg">
+              <label class="fl">Last Name</label
+              ><input class="fi" id="rLast" placeholder="Okafor" />
+            </div>
+          </div>
+          <div class="fg">
+            <label class="fl">Email</label
+            ><input
+              class="fi"
+              id="rEmail"
+              type="email"
+              placeholder="your@email.com"
+            />
+          </div>
+          <div class="fg">
+            <label class="fl">Phone / WhatsApp</label
+            ><input
+              class="fi"
+              id="rPhone"
+              type="tel"
+              placeholder="+234 xxx xxx xxxx"
+            />
+          </div>
+          <div class="frow2">
+            <div class="fg">
+              <label class="fl">Password</label
+              ><input
+                class="fi"
+                id="rPass"
+                type="password"
+                placeholder="Min 8 chars"
+              />
+            </div>
+            <div class="fg">
+              <label class="fl">Confirm</label
+              ><input
+                class="fi"
+                id="rPass2"
+                type="password"
+                placeholder="Repeat"
+              />
+            </div>
+          </div>
+          <button class="btn-gold" onclick="doRegister()">
+            Create Account →
+          </button>
+        </div>
+        <div
+          style="
+            text-align: center;
+            font-size: 12px;
+            color: var(--w40);
+            margin-top: 20px;
+          "
+        >
+          Need help?
+          <a
+            href="https://wa.me/2347038219689"
+            target="_blank"
+            style="color: var(--gold); text-decoration: none"
+            >WhatsApp Autobridge</a
+          >
+        </div>
+      </div>
+    </div>
+
+    <!-- PORTAL -->
+    <div id="portalScreen">
+      <nav class="pnav">
+        <div style="display: flex; align-items: center; gap: 16px">
+          <a href="#" class="pnav-brand"
+            ><div class="pnav-icon">AB</div>
+            <span class="pnav-name">AUTOBRIDGE</span
+            ><span class="pnav-badge">CLIENT PORTAL</span></a
+          >
+          <div class="pnav-tabs">
+            <button class="ptab active" onclick="nav('dashboard')">
+              📊 Dashboard
+            </button>
+            <button class="ptab" onclick="nav('newOrder')">
+              ➕ New Import
+            </button>
+            <button class="ptab" onclick="nav('orders')">📦 My Orders</button>
+            <button class="ptab" onclick="nav('tracker')">📡 Track</button>
+            <button class="ptab" onclick="nav('finance')">💰 Financials</button>
+            <button
+              class="ptab admin-only"
+              onclick="nav('admin')"
+              style="display: none; color: #c4b5fd"
+            >
+              ⚙️ Admin
+            </button>
+            <button class="ptab" onclick="nav('profile')">👤 Profile</button>
+          </div>
+        </div>
+        <div class="pnav-right">
+          <div class="notif-btn" onclick="toggleNotif()">
+            🔔
+            <div class="notif-dot" id="notifDot"></div>
+          </div>
+          <div class="user-chip">
+            <div class="user-av" id="navAv">AO</div>
+            <span class="user-nm" id="navNm">—</span>
+            <span class="admin-badge" id="adminBadge" style="display: none"
+              >ADMIN</span
+            >
+          </div>
+          <button class="btn-logout" onclick="doLogout()">Sign Out</button>
+        </div>
+      </nav>
+
+      <!-- NOTIFICATION PANEL -->
+      <div class="notif-panel" id="notifPanel">
+        <div class="notif-header">
+          <span class="notif-hdr-lbl">Notifications</span
+          ><button class="notif-clear" onclick="markAllRead()">
+            Mark all read
+          </button>
+        </div>
+        <div id="notifList">
+          <div
+            style="
+              padding: 24px;
+              text-align: center;
+              color: var(--w40);
+              font-size: 13px;
+            "
+          >
+            No notifications
+          </div>
+        </div>
+      </div>
+
+      <!-- DASHBOARD -->
+      <div class="panel active" id="panel-dashboard">
+        <h1 class="ptitle">
+          WELCOME BACK,
+          <span id="welcomeName" style="color: var(--gold)">—</span> 👋
+        </h1>
+        <p class="psub">Your Autobridge import activity at a glance.</p>
+        <div class="stats4" id="dashStats"></div>
+        <div style="display: grid; grid-template-columns: 1.3fr 1fr; gap: 18px">
+          <div class="card">
+            <div class="card-title">
+              Recent Orders
+              <button
+                class="act-btn"
+                onclick="nav('orders')"
+                style="font-size: 11px"
+              >
+                View all →
+              </button>
+            </div>
+            <div id="dashOrders"></div>
+          </div>
+          <div class="card">
+            <div class="card-title">🔔 Notifications</div>
+            <div id="dashNotifs"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- NEW ORDER WIZARD -->
+      <div class="panel" id="panel-newOrder">
+        <h1 class="ptitle">
+          NEW <span style="color: var(--gold)">IMPORT ORDER</span>
+        </h1>
+        <p class="psub">
+          Paste your auction link — we automatically assign the best US port and
+          calculate all costs.
+        </p>
+        <div class="wizard">
+          <div class="wsteps">
+            <button class="wstep active" id="ws1">
+              <div class="wstep-num">1</div>
+              Auction Link
+            </button>
+            <button class="wstep" id="ws2">
+              <div class="wstep-num">2</div>
+              Bid &amp; Method
+            </button>
+            <button class="wstep" id="ws3">
+              <div class="wstep-num">3</div>
+              Cost Breakdown
+            </button>
+            <button class="wstep" id="ws4">
+              <div class="wstep-num">4</div>
+              Confirm
+            </button>
+          </div>
+          <div class="wbody">
+            <!-- STEP 1 -->
+            <div class="wpanel active" id="wp1">
+              <h3
+                style="
+                  font-family: &quot;Bebas Neue&quot;, sans-serif;
+                  font-size: 21px;
+                  letter-spacing: 1px;
+                  margin-bottom: 5px;
+                "
+              >
+                PASTE YOUR AUCTION LINK
+              </h3>
+              <p
+                style="font-size: 13px; color: var(--w70); margin-bottom: 16px"
+              >
+                Copy the vehicle URL from Copart or IAAI. The system
+                auto-detects the location and assigns the nearest US sea port.
+              </p>
+              <div class="link-box">
+                <div class="link-lbl">🔗 Vehicle URL</div>
+                <textarea
+                  class="link-ta"
+                  id="linkInput"
+                  rows="2"
+                  placeholder="https://www.copart.com/lot/12345678  or  https://www.iaai.com/vehicle/67890"
+                  oninput="onLinkType(this.value)"
+                ></textarea>
+              </div>
+              <div class="det-row">
+                <div class="det-badge db-no" id="detBadge">
+                  <div class="db-dot"></div>
+                  <span id="detLabel">Paste a link above</span>
+                </div>
+                <button class="parse-btn" onclick="doParseLink()">
+                  🔍 Detect Port &amp; Cost
+                </button>
+              </div>
+              <div class="parsed-card" id="parsedCard">
+                <div
+                  style="
+                    font-size: 10px;
+                    font-weight: 700;
+                    letter-spacing: 2px;
+                    text-transform: uppercase;
+                    color: var(--gold);
+                    margin-bottom: 10px;
+                  "
+                >
+                  ✅ Vehicle Detected
+                </div>
+                <div class="pc-row">
+                  <span class="pc-k">Auction Site</span
+                  ><span class="pc-v" id="pc-site">—</span>
+                </div>
+                <div class="pc-row">
+                  <span class="pc-k">Lot / Item #</span
+                  ><span class="pc-v" id="pc-lot" style="color: var(--gold)"
+                    >—</span
+                  >
+                </div>
+                <div class="pc-row">
+                  <span class="pc-k">Vehicle</span
+                  ><span class="pc-v" id="pc-veh">—</span>
+                </div>
+                <div class="pc-row">
+                  <span class="pc-k">Auction Yard</span
+                  ><span class="pc-v" id="pc-loc">—</span>
+                </div>
+                <div class="pc-row">
+                  <span class="pc-k">State</span
+                  ><span class="pc-v" id="pc-state">—</span>
+                </div>
+              </div>
+              <div class="port-rec" id="portRec">
+                <div
+                  style="
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+                    margin-bottom: 12px;
+                  "
+                >
+                  <span style="font-size: 26px">⚓</span>
+                  <div>
+                    <div
+                      style="
+                        font-family: &quot;Bebas Neue&quot;, sans-serif;
+                        font-size: 18px;
+                        color: #34d399;
+                        letter-spacing: 1px;
+                      "
+                    >
+                      RECOMMENDED PORT
+                    </div>
+                    <div
+                      style="font-size: 11px; color: rgba(52, 211, 153, 0.6)"
+                    >
+                      Auto-assigned based on auction yard state
+                    </div>
+                  </div>
+                </div>
+                <div class="port-rec-grid">
+                  <div class="prd">
+                    <div class="prd-k">Assigned Port</div>
+                    <div
+                      class="prd-v"
+                      id="pr-port"
+                      style="color: var(--gold-light)"
+                    >
+                      —
+                    </div>
+                  </div>
+                  <div class="prd">
+                    <div class="prd-k">Distance</div>
+                    <div class="prd-v" id="pr-dist">—</div>
+                  </div>
+                  <div class="prd">
+                    <div class="prd-k">Towing Cost</div>
+                    <div class="prd-v" id="pr-tow" style="color: #34d399">
+                      —
+                    </div>
+                  </div>
+                </div>
+                <div
+                  style="
+                    margin-top: 10px;
+                    font-size: 11px;
+                    color: rgba(52, 211, 153, 0.55);
+                  "
+                >
+                  ℹ️ All vehicles ship to
+                  <strong style="color: #34d399"
+                    >Apapa Port, Lagos, Nigeria</strong
+                  >
+                </div>
+              </div>
+            </div>
+            <!-- STEP 2 -->
+            <div class="wpanel" id="wp2">
+              <h3
+                style="
+                  font-family: &quot;Bebas Neue&quot;, sans-serif;
+                  font-size: 21px;
+                  letter-spacing: 1px;
+                  margin-bottom: 5px;
+                "
+              >
+                SET YOUR BID &amp; SHIPPING
+              </h3>
+              <p
+                style="font-size: 13px; color: var(--w70); margin-bottom: 18px"
+              >
+                Enter your maximum bid. Autobridge will
+                <strong style="color: var(--white)">never</strong> exceed this
+                amount.
+              </p>
+              <div
+                style="
+                  display: grid;
+                  grid-template-columns: 1fr 1fr;
+                  gap: 16px;
+                  margin-bottom: 16px;
+                "
+              >
+                <div>
+                  <label class="fl">Auction Listed Price (USD)</label>
+                  <div style="position: relative">
+                    <span
+                      style="
+                        position: absolute;
+                        left: 12px;
+                        top: 50%;
+                        transform: translateY(-50%);
+                        color: var(--gold);
+                        font-weight: 700;
+                      "
+                      >$</span
+                    >
+                    <input
+                      class="fi"
+                      id="aPrice"
+                      type="number"
+                      style="padding-left: 26px"
+                      placeholder="5000"
+                      oninput="
+                        checkBids();
+                        calcCosts();
+                      "
+                    />
+                  </div>
+                  <div
+                    style="font-size: 11px; color: var(--w40); margin-top: 4px"
+                  >
+                    Current listing or your estimate
+                  </div>
+                </div>
+                <div>
+                  <label class="fl"
+                    >Your Max Bid / Reservation Price (USD)</label
+                  >
+                  <div style="position: relative">
+                    <span
+                      style="
+                        position: absolute;
+                        left: 12px;
+                        top: 50%;
+                        transform: translateY(-50%);
+                        color: #fca5a5;
+                        font-weight: 700;
+                      "
+                      >$</span
+                    >
+                    <input
+                      class="fi"
+                      id="maxBid"
+                      type="number"
+                      style="
+                        padding-left: 26px;
+                        border-color: rgba(220, 38, 38, 0.25);
+                      "
+                      placeholder="7000"
+                      oninput="
+                        checkBids();
+                        calcCosts();
+                      "
+                    />
+                  </div>
+                  <div
+                    style="font-size: 11px; color: var(--w40); margin-top: 4px"
+                  >
+                    We NEVER bid above this
+                  </div>
+                </div>
+              </div>
+              <div
+                id="bidCheck"
+                style="
+                  display: none;
+                  border-radius: 10px;
+                  padding: 10px 14px;
+                  font-size: 13px;
+                  font-weight: 600;
+                  margin-bottom: 16px;
+                "
+              ></div>
+              <div
+                style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px"
+              >
+                <div>
+                  <label class="fl">Shipping Method</label>
+                  <select
+                    class="fi"
+                    id="shipMethod"
+                    onchange="calcCosts()"
+                    style="appearance: none; cursor: pointer"
+                  >
+                    <option value="roro">RoRo — Most affordable</option>
+                    <option value="lcl">Container Shared (LCL)</option>
+                    <option value="fcl">Container Full (FCL)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="fl">Vehicle Type</label>
+                  <select
+                    class="fi"
+                    id="vehType"
+                    onchange="calcCosts()"
+                    style="appearance: none; cursor: pointer"
+                  >
+                    <option value="sedan">Sedan / Hatchback</option>
+                    <option value="suv">SUV / Crossover</option>
+                    <option value="truck">Pickup Truck</option>
+                    <option value="luxury">Luxury / Exotic</option>
+                    <option value="van">Van / Minivan</option>
+                  </select>
+                </div>
+              </div>
+              <div
+                style="
+                  background: var(--navy3);
+                  border: 1px solid rgba(74, 128, 255, 0.2);
+                  border-radius: 9px;
+                  padding: 11px 14px;
+                  margin-top: 14px;
+                  font-size: 12px;
+                  color: var(--w70);
+                "
+              >
+                📍 <strong style="color: #34d399">Destination:</strong> Apapa
+                Port, Lagos, Nigeria — all Autobridge shipments.
+              </div>
+            </div>
+            <!-- STEP 3 -->
+            <div class="wpanel" id="wp3">
+              <h3
+                style="
+                  font-family: &quot;Bebas Neue&quot;, sans-serif;
+                  font-size: 21px;
+                  letter-spacing: 1px;
+                  margin-bottom: 5px;
+                "
+              >
+                FULL COST BREAKDOWN
+              </h3>
+              <p
+                style="font-size: 13px; color: var(--w70); margin-bottom: 14px"
+              >
+                Your complete import estimate in USD and Nigerian Naira.
+              </p>
+              <div class="exrate">
+                <span
+                  style="
+                    font-size: 11px;
+                    font-weight: 700;
+                    letter-spacing: 2px;
+                    text-transform: uppercase;
+                    color: var(--w40);
+                  "
+                  >Live Rate</span
+                ><span
+                  style="
+                    font-size: 13px;
+                    font-weight: 700;
+                    color: var(--gold-light);
+                  "
+                  id="rateDisplay"
+                  >$1 = ₦1,620</span
+                >
+              </div>
+              <div class="cost-table">
+                <div class="cost-row">
+                  <span class="cost-lbl">🔨 Auction Bid</span>
+                  <div class="cost-vals">
+                    <div
+                      class="cost-usd"
+                      style="color: var(--gold)"
+                      id="c-auction"
+                    >
+                      $0
+                    </div>
+                    <div class="cost-ngn" id="c-auction-ngn">₦0</div>
+                  </div>
+                </div>
+                <div class="cost-row">
+                  <span class="cost-lbl">💳 Bidding &amp; Payment Fee</span>
+                  <div class="cost-vals">
+                    <div class="cost-usd" id="c-bid">$0</div>
+                    <div class="cost-ngn" id="c-bid-ngn">₦0</div>
+                  </div>
+                </div>
+                <div class="cost-row">
+                  <span class="cost-lbl"
+                    >🚛 Towing to <span id="c-portlbl">Port</span></span
+                  >
+                  <div class="cost-vals">
+                    <div class="cost-usd" id="c-tow">$0</div>
+                    <div class="cost-ngn" id="c-tow-ngn">₦0</div>
+                  </div>
+                </div>
+                <div class="cost-row">
+                  <span class="cost-lbl">⚓ Port Handling &amp; Docs</span>
+                  <div class="cost-vals">
+                    <div class="cost-usd" id="c-port">$0</div>
+                    <div class="cost-ngn" id="c-port-ngn">₦0</div>
+                  </div>
+                </div>
+                <div class="cost-row">
+                  <span class="cost-lbl">🚢 Ocean Freight to Apapa</span>
+                  <div class="cost-vals">
+                    <div class="cost-usd" id="c-freight">$0</div>
+                    <div class="cost-ngn" id="c-freight-ngn">₦0</div>
+                  </div>
+                </div>
+                <div class="cost-row">
+                  <span class="cost-lbl">📄 Title &amp; Export Docs</span>
+                  <div class="cost-vals">
+                    <div class="cost-usd" id="c-docs">$150</div>
+                    <div class="cost-ngn" id="c-docs-ngn">₦243,000</div>
+                  </div>
+                </div>
+                <div class="ctotal">
+                  <span class="ctotal-lbl">Total Estimate</span>
+                  <div style="text-align: right">
+                    <div class="ctotal-usd" id="c-total">$0</div>
+                    <div class="ctotal-ngn" id="c-total-ngn">≈ ₦0</div>
+                  </div>
+                </div>
+              </div>
+              <div
+                id="budgetCheck"
+                style="
+                  display: none;
+                  border-radius: 10px;
+                  padding: 11px 14px;
+                  font-size: 13px;
+                  font-weight: 600;
+                  margin-bottom: 12px;
+                "
+              ></div>
+              <div
+                style="
+                  background: var(--navy3);
+                  border: 1px solid var(--border);
+                  border-radius: 9px;
+                  padding: 11px 14px;
+                  font-size: 12px;
+                  color: var(--w70);
+                "
+              >
+                ⚠️ Excludes Nigerian customs duty, NAFDAC, NCS levies and
+                clearing agent fees.
+              </div>
+            </div>
+            <!-- STEP 4 -->
+            <div class="wpanel" id="wp4">
+              <div id="confirmView">
+                <h3
+                  style="
+                    font-family: &quot;Bebas Neue&quot;, sans-serif;
+                    font-size: 21px;
+                    letter-spacing: 1px;
+                    margin-bottom: 5px;
+                  "
+                >
+                  CONFIRM ORDER
+                </h3>
+                <p
+                  style="
+                    font-size: 13px;
+                    color: var(--w70);
+                    margin-bottom: 16px;
+                  "
+                >
+                  Review and submit your import request to Autobridge LLC.
+                </p>
+                <div
+                  style="
+                    background: var(--navy3);
+                    border: 1px solid var(--border2);
+                    border-radius: 13px;
+                    padding: 20px;
+                    margin-bottom: 14px;
+                  "
+                >
+                  <div
+                    style="
+                      display: flex;
+                      justify-content: space-between;
+                      align-items: flex-start;
+                      margin-bottom: 16px;
+                      padding-bottom: 14px;
+                      border-bottom: 1px solid var(--border);
+                    "
+                  >
+                    <div>
+                      <div
+                        style="
+                          font-family: &quot;Bebas Neue&quot;, sans-serif;
+                          font-size: 24px;
+                          color: var(--gold);
+                          letter-spacing: 2px;
+                        "
+                        id="confId"
+                      >
+                        —
+                      </div>
+                      <div
+                        style="font-size: 12px; color: var(--w40)"
+                        id="confDate"
+                      >
+                        —
+                      </div>
+                    </div>
+                    <span class="sb sb-pending">Pending</span>
+                  </div>
+                  <div
+                    style="
+                      display: grid;
+                      grid-template-columns: 1fr 1fr;
+                      gap: 9px;
+                    "
+                  >
+                    <div
+                      style="
+                        background: var(--navy);
+                        border: 1px solid var(--border);
+                        border-radius: 8px;
+                        padding: 11px;
+                      "
+                    >
+                      <div
+                        style="
+                          font-size: 10px;
+                          font-weight: 700;
+                          letter-spacing: 2px;
+                          text-transform: uppercase;
+                          color: var(--w40);
+                          margin-bottom: 4px;
+                        "
+                      >
+                        Auction Site
+                      </div>
+                      <div
+                        style="font-size: 13px; font-weight: 600"
+                        id="conf-site"
+                      >
+                        —
+                      </div>
+                    </div>
+                    <div
+                      style="
+                        background: var(--navy);
+                        border: 1px solid var(--border);
+                        border-radius: 8px;
+                        padding: 11px;
+                      "
+                    >
+                      <div
+                        style="
+                          font-size: 10px;
+                          font-weight: 700;
+                          letter-spacing: 2px;
+                          text-transform: uppercase;
+                          color: var(--w40);
+                          margin-bottom: 4px;
+                        "
+                      >
+                        Vehicle
+                      </div>
+                      <div
+                        style="font-size: 13px; font-weight: 600"
+                        id="conf-veh"
+                      >
+                        —
+                      </div>
+                    </div>
+                    <div
+                      style="
+                        background: var(--navy);
+                        border: 1px solid var(--border);
+                        border-radius: 8px;
+                        padding: 11px;
+                      "
+                    >
+                      <div
+                        style="
+                          font-size: 10px;
+                          font-weight: 700;
+                          letter-spacing: 2px;
+                          text-transform: uppercase;
+                          color: var(--w40);
+                          margin-bottom: 4px;
+                        "
+                      >
+                        Assigned Port
+                      </div>
+                      <div
+                        style="
+                          font-size: 13px;
+                          font-weight: 600;
+                          color: #34d399;
+                        "
+                        id="conf-port"
+                      >
+                        —
+                      </div>
+                    </div>
+                    <div
+                      style="
+                        background: var(--navy);
+                        border: 1px solid var(--border);
+                        border-radius: 8px;
+                        padding: 11px;
+                      "
+                    >
+                      <div
+                        style="
+                          font-size: 10px;
+                          font-weight: 700;
+                          letter-spacing: 2px;
+                          text-transform: uppercase;
+                          color: var(--w40);
+                          margin-bottom: 4px;
+                        "
+                      >
+                        Shipping
+                      </div>
+                      <div
+                        style="font-size: 13px; font-weight: 600"
+                        id="conf-ship"
+                      >
+                        —
+                      </div>
+                    </div>
+                    <div
+                      style="
+                        background: var(--red-dim);
+                        border: 1px solid rgba(220, 38, 38, 0.2);
+                        border-radius: 8px;
+                        padding: 11px;
+                      "
+                    >
+                      <div
+                        style="
+                          font-size: 10px;
+                          font-weight: 700;
+                          letter-spacing: 2px;
+                          text-transform: uppercase;
+                          color: var(--red);
+                          margin-bottom: 4px;
+                        "
+                      >
+                        Max Bid
+                      </div>
+                      <div
+                        style="
+                          font-family: &quot;Bebas Neue&quot;, sans-serif;
+                          font-size: 20px;
+                          color: #fca5a5;
+                        "
+                        id="conf-maxbid"
+                      >
+                        —
+                      </div>
+                    </div>
+                    <div
+                      style="
+                        background: var(--gold-dim);
+                        border: 1px solid var(--gold-border);
+                        border-radius: 8px;
+                        padding: 11px;
+                      "
+                    >
+                      <div
+                        style="
+                          font-size: 10px;
+                          font-weight: 700;
+                          letter-spacing: 2px;
+                          text-transform: uppercase;
+                          color: var(--gold);
+                          margin-bottom: 4px;
+                        "
+                      >
+                        Total Estimate
+                      </div>
+                      <div
+                        style="
+                          font-family: &quot;Bebas Neue&quot;, sans-serif;
+                          font-size: 20px;
+                          color: var(--gold);
+                        "
+                        id="conf-total"
+                      >
+                        —
+                      </div>
+                      <div
+                        style="
+                          font-size: 11px;
+                          color: var(--gold-light);
+                          opacity: 0.7;
+                        "
+                        id="conf-total-ngn"
+                      >
+                        —
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div
+                  style="
+                    background: var(--gold-dim);
+                    border: 1px solid var(--gold-border);
+                    border-radius: 9px;
+                    padding: 11px 14px;
+                    font-size: 12px;
+                    color: var(--w70);
+                  "
+                >
+                  By submitting, you authorise Autobridge LLC to bid on your
+                  behalf up to your maximum bid price.
+                </div>
+              </div>
+              <div
+                id="successView"
+                style="display: none; text-align: center; padding: 32px 16px"
+              >
+                <div style="font-size: 56px; margin-bottom: 12px">🎉</div>
+                <div
+                  style="
+                    font-family: &quot;Bebas Neue&quot;, sans-serif;
+                    font-size: 32px;
+                    color: var(--gold);
+                    letter-spacing: 2px;
+                    margin-bottom: 8px;
+                  "
+                >
+                  ORDER SUBMITTED!
+                </div>
+                <p
+                  style="
+                    font-size: 14px;
+                    color: var(--w70);
+                    max-width: 360px;
+                    margin: 0 auto 22px;
+                  "
+                >
+                  Your request is saved in our system. Autobridge will contact
+                  you within 24 hours.
+                </p>
+                <div
+                  style="
+                    display: flex;
+                    gap: 12px;
+                    justify-content: center;
+                    flex-wrap: wrap;
+                  "
+                >
+                  <a
+                    href="https://wa.me/2347038219689"
+                    target="_blank"
+                    class="btn-next-w"
+                    style="text-decoration: none"
+                    >💬 WhatsApp Us</a
+                  >
+                  <button class="btn-back-w" onclick="nav('orders')">
+                    View My Orders →
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="wnav" id="wizNav">
+            <button
+              class="btn-back-w"
+              id="wBtnBack"
+              onclick="wBack()"
+              style="visibility: hidden"
+            >
+              ← Back
+            </button>
+            <span style="font-size: 12px; color: var(--w40)" id="wStepLbl"
+              >Step 1 of 4</span
+            >
+            <button class="btn-next-w" id="wBtnNext" onclick="wNext()">
+              Continue →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ORDERS -->
+      <div class="panel" id="panel-orders">
+        <h1 class="ptitle">
+          MY <span style="color: var(--gold)">ORDERS</span>
+        </h1>
+        <p class="psub">All your import orders with Autobridge LLC.</p>
+        <div class="ot-toolbar">
+          <input
+            class="ot-search"
+            id="otSearch"
+            placeholder="🔍 Search..."
+            oninput="renderOrders()"
+          />
+          <select class="ot-filter" id="otFilter" onchange="renderOrders()">
+            <option value="">All Statuses</option>
+            <option>Bid Won</option>
+            <option>Awaiting Pickup</option>
+            <option>In Transit</option>
+            <option>At Port</option>
+            <option>Shipped</option>
+            <option>Delivered</option>
+          </select>
+          <button
+            class="btn-next-w"
+            style="margin-left: auto; font-size: 13px; padding: 9px 18px"
+            onclick="nav('newOrder')"
+          >
+            ➕ New Import
+          </button>
+        </div>
+        <div class="ot-wrap">
+          <table class="ot" id="ordersTable">
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Vehicle</th>
+                <th>Port</th>
+                <th>Method</th>
+                <th>Bid Price</th>
+                <th>Max Bid</th>
+                <th>Total (USD)</th>
+                <th>Total (₦)</th>
+                <th>Status</th>
+                <th>Date</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="ordersTbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TRACKER -->
+      <div class="panel" id="panel-tracker">
+        <h1 class="ptitle">
+          TRACK YOUR <span style="color: var(--gold)">SHIPMENT</span>
+        </h1>
+        <p class="psub">
+          Enter your Order ID to see live status of your car's journey to Apapa
+          Port, Lagos.
+        </p>
+        <div style="display: flex; gap: 10px; margin-bottom: 24px">
+          <input
+            style="
+              flex: 1;
+              background: var(--navy2);
+              border: 1px solid var(--border);
+              border-radius: 10px;
+              padding: 12px 16px;
+              color: var(--white);
+              font-family: &quot;DM Sans&quot;, sans-serif;
+              font-size: 14px;
+              outline: none;
+            "
+            id="trackInp"
+            placeholder="e.g. AB-2025-001"
+            onkeydown="if (event.key === 'Enter') doTrack();"
+          />
+          <button class="btn-next-w" onclick="doTrack()">Track →</button>
+        </div>
+        <div id="trackResult"></div>
+      </div>
+
+      <!-- FINANCE -->
+      <div class="panel" id="panel-finance">
+        <h1 class="ptitle">
+          FINANCIAL <span style="color: var(--gold)">SUMMARY</span>
+        </h1>
+        <p class="psub">
+          All transactions in USD and Nigerian Naira. Updated in real time when
+          Autobridge processes your orders.
+        </p>
+        <div
+          style="
+            background: var(--navy2);
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            padding: 12px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 18px;
+          "
+        >
+          <span
+            style="
+              font-size: 11px;
+              font-weight: 700;
+              letter-spacing: 2px;
+              text-transform: uppercase;
+              color: var(--w40);
+            "
+            >Exchange Rate (Indicative)</span
+          >
+          <div style="text-align: right">
+            <div
+              style="
+                font-size: 15px;
+                font-weight: 700;
+                color: var(--gold-light);
+              "
+            >
+              $1 = ₦<span id="finRate">1,620</span>
+            </div>
+            <div style="font-size: 10px; color: var(--w40)">
+              Actual rate at payment may vary
+            </div>
+          </div>
+        </div>
+        <div class="fin-stats" id="finStats"></div>
+        <div
+          style="
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            margin-top: 4px;
+          "
+        >
+          <div>
+            <div
+              style="
+                font-size: 11px;
+                font-weight: 700;
+                letter-spacing: 2px;
+                text-transform: uppercase;
+                color: var(--w40);
+                margin-bottom: 12px;
+              "
+            >
+              Per-Order Breakdown
+            </div>
+            <div
+              id="finOrderCards"
+              style="display: flex; flex-direction: column; gap: 14px"
+            ></div>
+          </div>
+          <div>
+            <div
+              style="
+                font-size: 11px;
+                font-weight: 700;
+                letter-spacing: 2px;
+                text-transform: uppercase;
+                color: var(--w40);
+                margin-bottom: 12px;
+              "
+            >
+              Transaction History
+            </div>
+            <div class="txn-wrap">
+              <table class="txn-t">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Description</th>
+                    <th>USD</th>
+                    <th>₦ Naira</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="txnBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ADMIN -->
+      <div class="panel" id="panel-admin">
+        <h1 class="ptitle">
+          ADMIN <span style="color: #c4b5fd">BACKEND</span>
+        </h1>
+        <p class="psub">
+          Update orders, record bid results, trigger client notifications.
+          Changes save to Supabase instantly.
+        </p>
+        <div style="display: grid; grid-template-columns: 1fr 1.5fr; gap: 20px">
+          <div>
+            <div
+              style="
+                font-size: 11px;
+                font-weight: 700;
+                letter-spacing: 2px;
+                text-transform: uppercase;
+                color: var(--w40);
+                margin-bottom: 10px;
+              "
+            >
+              All Orders
+            </div>
+            <div
+              id="adminList"
+              style="
+                display: flex;
+                flex-direction: column;
+                gap: 7px;
+                max-height: 650px;
+                overflow-y: auto;
+                padding-right: 4px;
+              "
+            ></div>
+          </div>
+          <div>
+            <div
+              style="
+                font-size: 11px;
+                font-weight: 700;
+                letter-spacing: 2px;
+                text-transform: uppercase;
+                color: var(--w40);
+                margin-bottom: 10px;
+              "
+            >
+              Update Selected Order
+            </div>
+            <div
+              id="adminForm"
+              class="uf"
+              style="text-align: center; color: var(--w40)"
+            >
+              <div style="font-size: 36px; margin-bottom: 10px">👈</div>
+              <div>Select an order to update</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROFILE -->
+      <div class="panel" id="panel-profile">
+        <h1 class="ptitle">
+          MY <span style="color: var(--gold)">PROFILE</span>
+        </h1>
+        <p class="psub">Manage your account and preferences.</p>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px">
+          <div class="card">
+            <div
+              style="
+                display: flex;
+                align-items: center;
+                gap: 14px;
+                margin-bottom: 20px;
+                padding-bottom: 18px;
+                border-bottom: 1px solid var(--border);
+              "
+            >
+              <div
+                style="
+                  width: 60px;
+                  height: 60px;
+                  border-radius: 50%;
+                  background: var(--gold-dim);
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+                  font-family: &quot;Bebas Neue&quot;, sans-serif;
+                  font-size: 24px;
+                  color: var(--gold);
+                  border: 2px solid var(--gold-border);
+                "
+                id="profAv"
+              >
+                —
+              </div>
+              <div>
+                <div style="font-size: 17px; font-weight: 700" id="profName">
+                  —
+                </div>
+                <div style="font-size: 13px; color: var(--w40)" id="profEmail">
+                  —
+                </div>
+              </div>
+            </div>
+            <div class="fg">
+              <label class="fl">Full Name</label
+              ><input class="fi" id="eNm" placeholder="" />
+            </div>
+            <div class="fg">
+              <label class="fl">Email</label
+              ><input class="fi" id="eEm" type="email" placeholder="" />
+            </div>
+            <div class="fg">
+              <label class="fl">Phone / WhatsApp</label
+              ><input
+                class="fi"
+                id="ePh"
+                type="tel"
+                placeholder="+234 xxx xxx xxxx"
+              />
+            </div>
+            <div class="fg">
+              <label class="fl">City / State (Nigeria)</label
+              ><input class="fi" id="eCt" placeholder="Lagos, Nigeria" />
+            </div>
+            <button class="btn-gold" onclick="saveProfile()">
+              Save Changes
+            </button>
+          </div>
+          <div class="card">
+            <div class="card-title">Contact Autobridge</div>
+            <div style="display: flex; flex-direction: column; gap: 10px">
+              <a
+                href="https://wa.me/2347038219689"
+                target="_blank"
+                class="btn-gold"
+                style="
+                  text-decoration: none;
+                  text-align: center;
+                  display: block;
+                "
+                >💬 WhatsApp +234 703 821 9689</a
+              >
+              <a
+                href="tel:+19173657569"
+                class="btn-gold"
+                style="
+                  background: var(--navy3);
+                  color: var(--gold);
+                  border: 1px solid var(--gold-border);
+                  text-decoration: none;
+                  text-align: center;
+                  display: block;
+                "
+                >📞 +1 (917) 365-7569 (US)</a
+              >
+              <a
+                href="mailto:autobridge5558@gmail.com"
+                class="btn-gold"
+                style="
+                  background: var(--navy3);
+                  color: var(--gold);
+                  border: 1px solid var(--gold-border);
+                  text-decoration: none;
+                  text-align: center;
+                  display: block;
+                "
+                >✉️ autobridge5558@gmail.com</a
+              >
+            </div>
+            <div
+              style="
+                margin-top: 20px;
+                padding-top: 18px;
+                border-top: 1px solid var(--border);
+                font-size: 12px;
+                color: var(--w40);
+                line-height: 1.7;
+              "
+            >
+              <strong style="color: var(--w70)">Autobridge LLC</strong><br />
+              975 66th Ave, Oakland, CA 94621<br />
+              US: +1 (917) 365-7569 · Nigeria: +234 703 821 9689
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MOBILE NAV -->
+      <div class="mob-nav">
+        <button
+          class="ptab"
+          style="
+            flex-direction: column;
+            gap: 1px;
+            font-size: 10px;
+            padding: 5px 12px;
+          "
+          onclick="nav('dashboard')"
+        >
+          📊<span>Home</span>
+        </button>
+        <button
+          class="ptab"
+          style="
+            flex-direction: column;
+            gap: 1px;
+            font-size: 10px;
+            padding: 5px 12px;
+          "
+          onclick="nav('newOrder')"
+        >
+          ➕<span>Import</span>
+        </button>
+        <button
+          class="ptab"
+          style="
+            flex-direction: column;
+            gap: 1px;
+            font-size: 10px;
+            padding: 5px 12px;
+          "
+          onclick="nav('tracker')"
+        >
+          📡<span>Track</span>
+        </button>
+        <button
+          class="ptab"
+          style="
+            flex-direction: column;
+            gap: 1px;
+            font-size: 10px;
+            padding: 5px 12px;
+          "
+          onclick="nav('finance')"
+        >
+          💰<span>Finance</span>
+        </button>
+        <button
+          class="ptab"
+          style="
+            flex-direction: column;
+            gap: 1px;
+            font-size: 10px;
+            padding: 5px 12px;
+          "
+          onclick="nav('profile')"
+        >
+          👤<span>Profile</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- WA BUBBLE -->
+    <div class="wa-f" id="waF">
+      <div style="position: relative">
+        <div class="wa-ring"></div>
+        <a
+          href="https://wa.me/2347038219689?text=Hello%20Autobridge%2C%20I%20need%20help%20with%20my%20import."
+          target="_blank"
+          class="wa-a"
+          >💬</a
+        >
+      </div>
+    </div>
+
+    <script>
+      // ═══════════════════════════════════════════════════════════
+      //  SUPABASE INTEGRATION — AUTOBRIDGE LLC CLIENT PORTAL
+      //  Built by Claude for Autobridge LLC © 2025
+      // ═══════════════════════════════════════════════════════════
+
+      // ─── CONFIG ───
+      // To connect your real Supabase project:
+      //   1. Set SUPABASE_URL and SUPABASE_ANON_KEY in Netlify environment variables
+      //   2. Netlify will generate app-config.js during deploy
+      const APP_CONFIG = window.AUTOBRIDGE_CONFIG || {};
+      let SUPABASE_URL = APP_CONFIG.supabaseUrl || "";
+      let SUPABASE_KEY = APP_CONFIG.supabaseAnonKey || "";
+      let SB = null; // Supabase client instance
+
+      const NGN_RATE = 1620;
+      const fmtU = (n) => "$" + Math.round(n || 0).toLocaleString();
+      const fmtN = (n) =>
+        "₦" + Math.round((n || 0) * NGN_RATE).toLocaleString();
+      let CU = null; // current user
+      let WP = 1; // wizard step
+      let PD = {}; // parsed link data
+      let ORDERS = [],
+        NOTIFS = [],
+        TXNS = []; // cached data
+      const PENDING_PROFILE_KEY = "ab_pending_profile";
+
+      // ─── SUPABASE INIT ───
+      function initSupabase(url, key) {
+        try {
+          SB = supabase.createClient(url, key);
+          console.log("connected");
+          return true;
+        } catch (e) {
+          console.warn("Supabase init failed:", e);
+          return false;
+        }
+      }
+
+      if (SUPABASE_URL && SUPABASE_KEY) {
+        initSupabase(SUPABASE_URL, SUPABASE_KEY);
+      }
+
+      // ─── LOADING HELPERS ───
+      function showLoading(msg = "Loading...") {
+        document.getElementById("loadingMsg").textContent = msg;
+        document.getElementById("loadingOverlay").classList.add("show");
+      }
+      function hideLoading() {
+        document.getElementById("loadingOverlay").classList.remove("show");
+      }
+      function showMsg(id, text, isErr) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.textContent = text;
+        el.className = "msg " + (isErr ? "msg-err" : "msg-ok");
+        el.style.display = "block";
+        setTimeout(() => (el.style.display = "none"), 4000);
+      }
+
+      function savePendingProfile(email, profile) {
+        localStorage.setItem(
+          PENDING_PROFILE_KEY,
+          JSON.stringify({ email: email.toLowerCase(), ...profile }),
+        );
+      }
+
+      function getPendingProfile(email) {
+        try {
+          const raw = localStorage.getItem(PENDING_PROFILE_KEY);
+          if (!raw) return null;
+          const profile = JSON.parse(raw);
+          return profile?.email === email.toLowerCase() ? profile : null;
+        } catch (error) {
+          console.warn("Could not read pending profile details:", error);
+          return null;
+        }
+      }
+
+      function clearPendingProfile() {
+        localStorage.removeItem(PENDING_PROFILE_KEY);
+      }
+
+      async function ensureProfile(user) {
+        if (!SB || !user?.id || !user?.email) return null;
+        const pending = getPendingProfile(user.email) || {};
+        const { error } = await SB.from("profiles").upsert(
+          {
+            id: user.id,
+            first_name: pending.first_name || "",
+            last_name: pending.last_name || "",
+            phone: pending.phone || "",
+          },
+          { onConflict: "id" },
+        );
+        if (!error && Object.keys(pending).length) clearPendingProfile();
+        return error;
+      }
+
+      async function syncPendingProfile(user) {
+        if (!SB || !user?.id || !user?.email) return null;
+        const pending = getPendingProfile(user.email);
+        if (!pending) return null;
+        const { error } = await SB.from("profiles")
+          .update({
+            first_name: pending.first_name || "",
+            last_name: pending.last_name || "",
+            phone: pending.phone || "",
+          })
+          .eq("id", user.id);
+        if (!error) clearPendingProfile();
+        return error;
+      }
+
+      // ─── AUTH ───
+      function switchTab(t) {
+        document
+          .querySelectorAll(".auth-tab")
+          .forEach((el, i) =>
+            el.classList.toggle("active", i === (t === "login" ? 0 : 1)),
+          );
+        document.getElementById("loginForm").style.display =
+          t === "login" ? "block" : "none";
+        document.getElementById("registerForm").style.display =
+          t === "register" ? "block" : "none";
+      }
+
+      async function doLogin() {
+        const email = document.getElementById("lEmail").value.trim();
+        const pass = document.getElementById("lPass").value;
+        if (!email || !pass) {
+          showMsg("loginMsg", "Please enter your email and password.", true);
+          return;
+        }
+        showLoading("Signing in...");
+        if (SB) {
+          const { data, error } = await SB.auth.signInWithPassword({
+            email,
+            password: pass,
+          });
+          if (error) {
+            hideLoading();
+            showMsg("loginMsg", error.message, true);
+            return;
+          }
+          const pendingProfileError = await syncPendingProfile(data.user);
+          if (pendingProfileError) {
+            console.warn("Pending profile sync failed:", pendingProfileError);
+          }
+          const ensureProfileError = await ensureProfile(data.user);
+          if (ensureProfileError) {
+            console.warn("Profile ensure failed:", ensureProfileError);
+          }
+          // Load profile from profiles table
+          const { data: profile, error: profileError } = await SB.from(
+            "profiles",
+          )
+            .select("*")
+            .eq("id", data.user.id)
+            .maybeSingle();
+          hideLoading();
+          if (profileError || !profile) {
+            showMsg(
+              "loginMsg",
+              "Signed in, but we could not load your profile yet. Please try again.",
+              true,
+            );
+            return;
+          }
+          CU = { id: data.user.id, email: data.user.email, ...profile };
+          await loadUserData();
+          enterPortal();
+        } else {
+          hideLoading();
+          showMsg(
+            "loginMsg",
+            "Supabase is not connected. Connect your project and try again.",
+            true,
+          );
+        }
+      }
+
+      async function doRegister() {
+        const f = document.getElementById("rFirst").value.trim(),
+          l = document.getElementById("rLast").value.trim();
+        const e = document.getElementById("rEmail").value.trim(),
+          ph = document.getElementById("rPhone").value.trim();
+        const p = document.getElementById("rPass").value,
+          p2 = document.getElementById("rPass2").value;
+        if (!f || !l || !e || !p) {
+          showMsg("regMsg", "Please fill in all required fields.", true);
+          return;
+        }
+        if (p.length < 8) {
+          showMsg("regMsg", "Password must be at least 8 characters.", true);
+          return;
+        }
+        if (p !== p2) {
+          showMsg("regMsg", "Passwords do not match.", true);
+          return;
+        }
+        showLoading("Creating account...");
+        if (SB) {
+          savePendingProfile(e, {
+            first_name: f,
+            last_name: l,
+            phone: ph,
+          });
+          const { data, error } = await SB.auth.signUp({
+            email: e,
+            password: p,
+          });
+          if (error) {
+            hideLoading();
+            showMsg("regMsg", error.message, true);
+            return;
+          }
+          if (!data.user?.id) {
+            hideLoading();
+            showMsg(
+              "regMsg",
+              "Account created, but we could not finish profile setup yet. Please confirm your email, then sign in.",
+              false,
+            );
+            setTimeout(() => switchTab("login"), 3000);
+            return;
+          }
+
+          const ensuredProfileError = await ensureProfile(data.user);
+          if (ensuredProfileError) {
+            console.warn(
+              "Profile setup deferred until login:",
+              ensuredProfileError,
+            );
+          }
+          hideLoading();
+          showMsg(
+            "regMsg",
+            "✅ Account created! Check your email to confirm, then sign in.",
+            false,
+          );
+          setTimeout(() => switchTab("login"), 3000);
+        } else {
+          hideLoading();
+          showMsg(
+            "regMsg",
+            "Supabase is not connected. Connect your project and try again.",
+            true,
+          );
+        }
+      }
+
+      async function doLogout() {
+        if (SB) await SB.auth.signOut();
+        CU = null;
+        ORDERS = [];
+        NOTIFS = [];
+        TXNS = [];
+        document.getElementById("authScreen").style.display = "flex";
+        document.getElementById("portalScreen").style.display = "none";
+        document.getElementById("waF").style.display = "none";
+      }
+
+      // ─── LOAD USER DATA FROM SUPABASE ───
+      async function loadUserData() {
+        if (!SB || !CU) return;
+        showLoading("Loading your data...");
+        const isAdmin = CU.role === "admin";
+        const ordersQ = isAdmin
+          ? SB.from("orders")
+              .select("*")
+              .order("created_at", { ascending: false })
+          : SB.from("orders")
+              .select("*")
+              .eq("client_id", CU.id)
+              .order("created_at", { ascending: false });
+        const [{ data: orders }, { data: notifs }, { data: txns }] =
+          await Promise.all([
+            ordersQ,
+            SB.from("notifications")
+              .select("*")
+              .eq("user_id", CU.id)
+              .order("created_at", { ascending: false })
+              .limit(50),
+            SB.from("transactions")
+              .select("*")
+              .in(
+                "order_id",
+                (orders || []).map((o) => o.id),
+              )
+              .order("date", { ascending: false }),
+          ]);
+        ORDERS = orders || [];
+        NOTIFS = notifs || [];
+        TXNS = txns || [];
+        hideLoading();
+      }
+
+      // ─── ENTER PORTAL ───
+      function enterPortal() {
+        document.getElementById("authScreen").style.display = "none";
+        document.getElementById("portalScreen").style.display = "block";
+        document.getElementById("waF").style.display = "flex";
+        const initials = (
+          (CU.first_name || "?")[0] + (CU.last_name || "?")[0]
+        ).toUpperCase();
+        document.getElementById("navAv").textContent = initials;
+        document.getElementById("navNm").textContent = CU.first_name;
+        document.getElementById("welcomeName").textContent = (
+          CU.first_name || ""
+        ).toUpperCase();
+        document.getElementById("profAv").textContent = initials;
+        document.getElementById("profName").textContent =
+          (CU.first_name || "") + " " + (CU.last_name || "");
+        document.getElementById("profEmail").textContent = CU.email || "";
+        document.getElementById("eNm").value =
+          (CU.first_name || "") + " " + (CU.last_name || "");
+        document.getElementById("eEm").value = CU.email || "";
+        document.getElementById("ePh").value = CU.phone || "";
+        if (CU.role === "admin") {
+          document.getElementById("adminBadge").style.display = "inline-flex";
+          document
+            .querySelectorAll(".admin-only")
+            .forEach((el) => (el.style.display = "flex"));
+        }
+        renderDashboard();
+        updateNotifDot();
+        renderNotifList();
+        nav("dashboard");
+        setTimeout(() => {
+          if (document.getElementById("waF"))
+            document.getElementById("waF").style.opacity = "1";
+        }, 3000);
+      }
+
+      // ─── NAVIGATION ───
+      function nav(name) {
+        document
+          .querySelectorAll(".panel")
+          .forEach((p) => p.classList.remove("active"));
+        const p = document.getElementById("panel-" + name);
+        if (p) p.classList.add("active");
+        document
+          .querySelectorAll(".ptab,.mob-nav button")
+          .forEach((t) => t.classList.remove("active"));
+        document.querySelectorAll(".ptab,.mob-nav button").forEach((t) => {
+          if (t.onclick && t.onclick.toString().includes("'" + name + "'"))
+            t.classList.add("active");
+        });
+        if (name === "newOrder") resetWizard();
+        if (name === "orders") renderOrders();
+        if (name === "finance") renderFinance();
+        if (name === "admin") renderAdmin();
+        if (name === "tracker") {
+          const first = ORDERS[0];
+          if (first) showTracker(first.id);
+        }
+        document.getElementById("notifPanel").classList.remove("open");
+      }
+
+      // ─── NOTIFICATIONS ───
+      function toggleNotif() {
+        document.getElementById("notifPanel").classList.toggle("open");
+      }
+      document.addEventListener("click", (e) => {
+        if (
+          !e.target.closest(".notif-btn") &&
+          !e.target.closest(".notif-panel")
+        )
+          document.getElementById("notifPanel").classList.remove("open");
+      });
+      function updateNotifDot() {
+        const unread = NOTIFS.filter((n) => !n.is_read).length;
+        document.getElementById("notifDot").style.display =
+          unread > 0 ? "block" : "none";
+      }
+      function renderNotifList() {
+        const el = document.getElementById("notifList");
+        if (!el) return;
+        const list = NOTIFS.slice(0, 30);
+        el.innerHTML =
+          list.length === 0
+            ? '<div style="padding:24px;text-align:center;color:var(--w40);font-size:13px;">No notifications yet.</div>'
+            : list
+                .map(
+                  (
+                    n,
+                  ) => `<div class="notif-item${n.is_read ? "" : " unread"}" onclick="markNotifRead('${n.id}')">
+              <div style="display:flex;gap:10px;align-items:flex-start;">
+                <span style="font-size:18px;flex-shrink:0;">${n.icon || "📋"}</span>
+                <div style="flex:1;"><div style="font-size:13px;color:var(--w70);line-height:1.5;">${n.body}</div><div style="font-size:11px;color:var(--w40);margin-top:3px;">${n.created_at ? new Date(n.created_at).toLocaleDateString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : n.time || "—"}</div></div>
+                ${!n.is_read ? '<div style="width:7px;height:7px;border-radius:50%;background:var(--gold);flex-shrink:0;margin-top:5px;"></div>' : ""}
+              </div></div>`,
+                )
+                .join("");
+      }
+      async function markNotifRead(id) {
+        const n = NOTIFS.find((n) => n.id === id);
+        if (!n) return;
+        n.is_read = true;
+        if (SB)
+          await SB.from("notifications").update({ is_read: true }).eq("id", id);
+        updateNotifDot();
+        renderNotifList();
+      }
+      async function markAllRead() {
+        NOTIFS.forEach((n) => (n.is_read = true));
+        if (SB)
+          await SB.from("notifications")
+            .update({ is_read: true })
+            .eq("user_id", CU.id);
+        updateNotifDot();
+        renderNotifList();
+      }
+      async function pushNotif(uid, icon, body) {
+        const n = {
+          id: "n_" + Date.now(),
+          user_id: uid,
+          icon,
+          body,
+          is_read: false,
+          created_at: new Date().toISOString(),
+        };
+        if (uid === CU.id || CU.role === "admin") {
+          NOTIFS.unshift(n);
+          updateNotifDot();
+          renderNotifList();
+          renderDashboard();
+        }
+        if (SB)
+          await SB.from("notifications").insert({ user_id: uid, icon, body });
+      }
+
+      // ─── DASHBOARD ───
+      function renderDashboard() {
+        const total = ORDERS.reduce((s, o) => s + (o.total_usd || 0), 0);
+        const inT = ORDERS.filter((o) =>
+          ["In Transit", "Shipped", "At Port"].includes(o.status),
+        ).length;
+        const done = ORDERS.filter((o) => o.status === "Delivered").length;
+        document.getElementById("dashStats").innerHTML = `
+          <div class="scard sc1"><div class="scard-icon">📦</div><div class="scard-val" style="color:var(--gold);">${ORDERS.length}</div><div class="scard-lbl">Total Orders</div></div>
+          <div class="scard sc2"><div class="scard-icon">🚢</div><div class="scard-val" style="color:var(--blue-light);">${inT}</div><div class="scard-lbl">In Transit</div></div>
+          <div class="scard sc3"><div class="scard-icon">✅</div><div class="scard-val" style="color:#34D399;">${done}</div><div class="scard-lbl">Delivered</div></div>
+          <div class="scard sc4"><div class="scard-icon">💰</div><div class="scard-val" style="color:#C4B5FD;font-size:24px;">${fmtU(total)}</div><div class="scard-lbl">Total (USD)</div><div class="scard-sub">${fmtN(total)}</div></div>
+        `;
+        const SM = {
+          "Bid Won": "sb-won",
+          "In Transit": "sb-transit",
+          "At Port": "sb-port",
+          Shipped: "sb-shipped",
+          Delivered: "sb-delivered",
+          "Awaiting Pickup": "sb-pickup",
+        };
+        document.getElementById("dashOrders").innerHTML =
+          ORDERS.slice(0, 5)
+            .map(
+              (o) => `
+          <div style="display:flex;align-items:center;gap:9px;padding:10px 0;border-bottom:1px solid var(--border);">
+            <span style="font-size:11px;font-weight:700;color:var(--gold);min-width:100px;">${o.id}</span>
+            <span style="font-size:13px;font-weight:500;flex:1;">${o.vehicle || "—"}</span>
+            <span style="font-size:11px;color:var(--w40);">${(o.assigned_port || "").split(",")[0]}</span>
+            <span class="sb ${SM[o.status] || "sb-pending"}">${o.status}</span>
+          </div>`,
+            )
+            .join("") +
+          '<div style="margin-top:12px;"><button class="btn-next-w" style="font-size:12px;padding:8px 16px;" onclick="nav(&quot;newOrder&quot;)">➕ New Import</button></div>';
+        // Notifs in dashboard
+        document.getElementById("dashNotifs").innerHTML =
+          NOTIFS.slice(0, 4)
+            .map(
+              (n) => `
+          <div style="background:${n.is_read ? "var(--w08)" : "var(--gold-dim)"};border:1px solid ${n.is_read ? "var(--border)" : "var(--gold-border)"};border-radius:9px;padding:11px 13px;margin-bottom:9px;cursor:pointer;" onclick="markNotifRead('${n.id}')">
+            <div style="font-size:11px;font-weight:700;color:${n.is_read ? "var(--w70)" : "var(--gold)"};margin-bottom:4px;">${n.icon || "📋"} ${n.created_at ? new Date(n.created_at).toLocaleDateString("en-GB", { day: "numeric", month: "short" }) : n.time || ""}</div>
+            <div style="font-size:13px;color:var(--w70);line-height:1.4;">${n.body}</div>
+          </div>`,
+            )
+            .join("") ||
+          '<div style="color:var(--w40);font-size:13px;">No notifications yet.</div>';
+      }
+
+      // ─── PORT MAPPING ───
+      const STATE_PORT = {
+        MD: "Baltimore, MD",
+        DE: "Baltimore, MD",
+        VA: "Baltimore, MD",
+        PA: "Baltimore, MD",
+        NJ: "Baltimore, MD",
+        NY: "Baltimore, MD",
+        CT: "Baltimore, MD",
+        MA: "Baltimore, MD",
+        NH: "Baltimore, MD",
+        VT: "Baltimore, MD",
+        ME: "Baltimore, MD",
+        RI: "Davisville, RI",
+        NC: "Baltimore, MD",
+        WV: "Baltimore, MD",
+        DC: "Baltimore, MD",
+        OH: "Baltimore, MD",
+        IN: "Baltimore, MD",
+        KY: "Baltimore, MD",
+        MI: "Baltimore, MD",
+        IL: "Baltimore, MD",
+        WI: "Baltimore, MD",
+        MN: "Baltimore, MD",
+        MO: "Baltimore, MD",
+        TX: "Houston, TX",
+        LA: "Houston, TX",
+        MS: "Houston, TX",
+        AL: "Houston, TX",
+        AR: "Houston, TX",
+        OK: "Houston, TX",
+        NM: "Houston, TX",
+        FL: "Jacksonville, FL",
+        GA: "Brunswick, GA",
+        SC: "Brunswick, GA",
+        TN: "Baltimore, MD",
+        CA: "California (LA/Long Beach)",
+        AZ: "California (LA/Long Beach)",
+        NV: "California (LA/Long Beach)",
+        HI: "California (LA/Long Beach)",
+        WA: "Seattle, WA",
+        OR: "Seattle, WA",
+        ID: "Seattle, WA",
+        MT: "Seattle, WA",
+        CO: "Houston, TX",
+        KS: "Houston, TX",
+        NE: "Baltimore, MD",
+        SD: "Baltimore, MD",
+        ND: "Baltimore, MD",
+        WY: "Seattle, WA",
+        UT: "California (LA/Long Beach)",
+      };
+      const PORT_TOWING = {
+        "Baltimore, MD": 350,
+        "California (LA/Long Beach)": 280,
+        "Houston, TX": 280,
+        "Seattle, WA": 260,
+        "Jacksonville, FL": 260,
+        "Brunswick, GA": 280,
+        "Davisville, RI": 380,
+      };
+      const PORT_FREIGHT = {
+        "Baltimore, MD": { roro: 850, lcl: 1200, fcl: 2600 },
+        "California (LA/Long Beach)": { roro: 900, lcl: 1250, fcl: 2700 },
+        "Houston, TX": { roro: 820, lcl: 1180, fcl: 2550 },
+        "Seattle, WA": { roro: 960, lcl: 1320, fcl: 2800 },
+        "Jacksonville, FL": { roro: 800, lcl: 1150, fcl: 2480 },
+        "Brunswick, GA": { roro: 780, lcl: 1100, fcl: 2400 },
+        "Davisville, RI": { roro: 870, lcl: 1220, fcl: 2620 },
+      };
+      const DEMO_LOTS = {
+        12345678: {
+          site: "Copart",
+          veh: "2019 Toyota Camry LE",
+          loc: "Baltimore, MD",
+          state: "MD",
+        },
+        87654321: {
+          site: "Copart",
+          veh: "2018 Lexus RX 350",
+          loc: "Los Angeles, CA",
+          state: "CA",
+        },
+        67890: {
+          site: "IAAI",
+          veh: "2018 Honda CR-V EX",
+          loc: "Houston, TX",
+          state: "TX",
+        },
+        54321: {
+          site: "IAAI",
+          veh: "2020 Toyota RAV4",
+          loc: "Atlanta, GA",
+          state: "GA",
+        },
+        11223344: {
+          site: "Copart",
+          veh: "2017 BMW X5 xDrive",
+          loc: "Houston, TX",
+          state: "TX",
+        },
+      };
+      const STATE_CITY = {
+        TX: "Houston, TX",
+        MD: "Baltimore, MD",
+        CA: "Los Angeles, CA",
+        FL: "Jacksonville, FL",
+        GA: "Atlanta, GA",
+        NY: "New York, NY",
+        OH: "Columbus, OH",
+        PA: "Philadelphia, PA",
+        IL: "Chicago, IL",
+        WA: "Seattle, WA",
+        NC: "Charlotte, NC",
+        NJ: "Newark, NJ",
+        SC: "Columbia, SC",
+        OR: "Portland, OR",
+      };
+
+      // ─── LINK PARSING ───
+      function onLinkType(v) {
+        const b = document.getElementById("detBadge"),
+          l = document.getElementById("detLabel");
+        if (v.includes("copart.com")) {
+          b.className = "det-badge db-co";
+          l.textContent = "✓ Copart.com detected";
+        } else if (v.includes("iaai.com")) {
+          b.className = "det-badge db-ia";
+          l.textContent = "✓ IAAI.com detected";
+        } else if (v.length > 5) {
+          b.className = "det-badge db-no";
+          l.textContent = "⚠ Only Copart & IAAI supported";
+        } else {
+          b.className = "det-badge db-no";
+          l.textContent = "Paste a link above";
+        }
+      }
+      function doParseLink() {
+        const url = document.getElementById("linkInput").value.trim();
+        if (!url) {
+          alert("Please paste a Copart or IAAI auction link first.");
+          return;
+        }
+        const isCopart = url.includes("copart.com"),
+          isIAAI = url.includes("iaai.com");
+        if (!isCopart && !isIAAI) {
+          alert("Only Copart.com and IAAI.com links are supported.");
+          return;
+        }
+        const m =
+          url.match(/\/lot\/(\d+)/i) ||
+          url.match(/\/vehicle\/(\d+)/i) ||
+          url.match(/(\d{5,10})/);
+        const lotId = m ? m[1] : null;
+        let data = lotId ? DEMO_LOTS[lotId] : null;
+        if (!data) {
+          const states = Object.keys(STATE_CITY),
+            state = states[Math.floor(Math.random() * states.length)];
+          const cars = isCopart
+            ? [
+                "2019 Toyota Camry",
+                "2020 Honda Accord",
+                "2018 Ford F-150",
+                "2021 Toyota RAV4 XLE",
+                "2017 BMW 330i",
+              ]
+            : [
+                "2018 Honda CR-V EX",
+                "2019 Hyundai Tucson",
+                "2020 Nissan Rogue",
+                "2018 Chevrolet Malibu",
+              ];
+          data = {
+            site: isCopart ? "Copart" : "IAAI",
+            veh: cars[Math.floor(Math.random() * cars.length)],
+            loc: STATE_CITY[state],
+            state,
+            lotId: lotId || "AUTO-" + Math.floor(Math.random() * 99999),
+          };
+        }
+        const port = STATE_PORT[data.state] || "Baltimore, MD";
+        const towing = PORT_TOWING[port] || 280;
+        PD = {
+          ...data,
+          url,
+          lotId: data.lotId || lotId,
+          assignedPort: port,
+          towingCost: towing,
+        };
+        document.getElementById("pc-site").textContent = data.site;
+        document.getElementById("pc-lot").textContent = PD.lotId;
+        document.getElementById("pc-veh").textContent = data.veh;
+        document.getElementById("pc-loc").textContent = data.loc;
+        document.getElementById("pc-state").textContent = data.state;
+        document.getElementById("parsedCard").classList.add("show");
+        document.getElementById("pr-port").textContent = port;
+        document.getElementById("pr-dist").textContent = "~" + towing + "+ mi";
+        document.getElementById("pr-tow").textContent =
+          "$" + towing.toLocaleString();
+        document.getElementById("portRec").classList.add("show");
+        document.getElementById("detBadge").className =
+          data.site === "Copart" ? "det-badge db-co" : "det-badge db-ia";
+        document.getElementById("detLabel").textContent =
+          "✓ " + data.site + " — " + data.veh;
+        document.getElementById("c-portlbl").textContent = port.split(",")[0];
+      }
+
+      // ─── WIZARD ───
+      function resetWizard() {
+        WP = 1;
+        PD = {};
+        for (let i = 1; i <= 4; i++) {
+          document.getElementById("wp" + i).classList.toggle("active", i === 1);
+          const s = document.getElementById("ws" + i);
+          if (s) {
+            s.className = "wstep" + (i === 1 ? " active" : "");
+            s.querySelector(".wstep-num").textContent = i;
+          }
+        }
+        document.getElementById("wBtnBack").style.visibility = "hidden";
+        document.getElementById("wBtnNext").textContent = "Continue →";
+        document.getElementById("wStepLbl").textContent = "Step 1 of 4";
+        document.getElementById("parsedCard").classList.remove("show");
+        document.getElementById("portRec").classList.remove("show");
+        document.getElementById("linkInput").value = "";
+        document.getElementById("successView").style.display = "none";
+        document.getElementById("confirmView").style.display = "block";
+        document.getElementById("wizNav").style.display = "flex";
+        document.getElementById("detBadge").className = "det-badge db-no";
+        document.getElementById("detLabel").textContent = "Paste a link above";
+      }
+      function wBack() {
+        if (WP > 1) {
+          WP--;
+          updateWiz();
+        }
+      }
+      async function wNext() {
+        if (WP === 1 && !PD.site) {
+          alert("Please paste and parse an auction link first.");
+          return;
+        }
+        if (WP === 2) {
+          const ap = parseFloat(document.getElementById("aPrice").value);
+          const mb = parseFloat(document.getElementById("maxBid").value);
+          if (!ap || !mb) {
+            alert("Please enter both the auction price and your maximum bid.");
+            return;
+          }
+          calcCosts();
+          fillConfirm();
+        }
+        if (WP === 3) fillConfirm();
+        if (WP === 4) {
+          await submitOrder();
+          return;
+        }
+        WP++;
+        updateWiz();
+      }
+      function updateWiz() {
+        for (let i = 1; i <= 4; i++) {
+          document
+            .getElementById("wp" + i)
+            .classList.toggle("active", i === WP);
+          const s = document.getElementById("ws" + i);
+          if (i < WP) {
+            s.className = "wstep done";
+            s.querySelector(".wstep-num").textContent = "✓";
+          } else if (i === WP) {
+            s.className = "wstep active";
+            s.querySelector(".wstep-num").textContent = i;
+          } else {
+            s.className = "wstep";
+            s.querySelector(".wstep-num").textContent = i;
+          }
+        }
+        document.getElementById("wBtnBack").style.visibility =
+          WP === 1 ? "hidden" : "visible";
+        document.getElementById("wBtnNext").textContent =
+          WP === 4 ? "🚀 Submit Order" : "Continue →";
+        document.getElementById("wStepLbl").textContent =
+          "Step " + WP + " of 4";
+      }
+      function checkBids() {
+        const ap = parseFloat(document.getElementById("aPrice").value) || 0;
+        const mb = parseFloat(document.getElementById("maxBid").value) || 0;
+        const el = document.getElementById("bidCheck");
+        if (!el) return;
+        if (!ap || !mb) {
+          el.style.display = "none";
+          return;
+        }
+        el.style.display = "block";
+        if (mb >= ap * 1.05) {
+          el.style.cssText =
+            "display:block;background:var(--green-dim);border:1px solid rgba(5,150,105,.3);color:#6EE7B7;border-radius:10px;padding:10px 13px;font-size:13px;font-weight:600;";
+          el.textContent =
+            "✅ Good — your reservation price gives a comfortable buffer.";
+        } else if (mb >= ap) {
+          el.style.cssText =
+            "display:block;background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.3);color:#FCD34D;border-radius:10px;padding:10px 13px;font-size:13px;font-weight:600;";
+          el.textContent =
+            "⚠️ Covers the current price but consider adding a buffer.";
+        } else {
+          el.style.cssText =
+            "display:block;background:var(--red-dim);border:1px solid rgba(220,38,38,.3);color:#FCA5A5;border-radius:10px;padding:10px 13px;font-size:13px;font-weight:600;";
+          el.textContent =
+            "❌ Your max bid is below the listed price. We may not win this vehicle.";
+        }
+      }
+      let _calc = {};
+      function calcCosts() {
+        const ap = parseFloat(document.getElementById("aPrice").value) || 0;
+        const method = document.getElementById("shipMethod").value;
+        const vtype = document.getElementById("vehType").value;
+        const port = PD.assignedPort || "Baltimore, MD";
+        const towing = PD.towingCost || 280;
+        const bidFee =
+          ap < 3000 ? 200 : ap < 8000 ? 350 : ap < 20000 ? 500 : 700;
+        const portFee =
+          vtype === "luxury"
+            ? 340
+            : vtype === "truck" || vtype === "suv"
+              ? 300
+              : 260;
+        const rates = PORT_FREIGHT[port] || PORT_FREIGHT["Baltimore, MD"];
+        const typeAdj =
+          vtype === "suv" || vtype === "truck"
+            ? 1.15
+            : vtype === "luxury"
+              ? 1.25
+              : 1.0;
+        const freight = Math.round((rates[method] || rates.roro) * typeAdj);
+        const docs = 150;
+        const total = ap + bidFee + towing + portFee + freight + docs;
+        _calc = {
+          ap,
+          bidFee,
+          towing,
+          portFee,
+          freight,
+          docs,
+          total,
+          method,
+          vtype,
+          port,
+        };
+        const s = (id, v) => {
+          const e = document.getElementById(id);
+          if (e) e.textContent = fmtU(v);
+          const n = document.getElementById(id + "-ngn");
+          if (n) n.textContent = fmtN(v);
+        };
+        s("c-auction", ap);
+        s("c-bid", bidFee);
+        s("c-tow", towing);
+        s("c-port", portFee);
+        s("c-freight", freight);
+        s("c-docs", docs);
+        document.getElementById("c-total").textContent = fmtU(total);
+        document.getElementById("c-total-ngn").textContent = "≈ " + fmtN(total);
+        const mb = parseFloat(document.getElementById("maxBid").value) || 0;
+        const bc = document.getElementById("budgetCheck");
+        if (!bc) return;
+        bc.style.display = "block";
+        if (mb >= total) {
+          bc.style.cssText =
+            "display:block;background:var(--green-dim);border:1px solid rgba(5,150,105,.3);color:#6EE7B7;border-radius:10px;padding:10px 13px;font-size:13px;font-weight:600;";
+          bc.textContent =
+            "✅ Your reservation price covers the total estimated cost.";
+        } else {
+          bc.style.cssText =
+            "display:block;background:var(--red-dim);border:1px solid rgba(220,38,38,.3);color:#FCA5A5;border-radius:10px;padding:10px 13px;font-size:13px;font-weight:600;";
+          bc.textContent =
+            "⚠️ Total " +
+            fmtU(total) +
+            " exceeds your max bid " +
+            fmtU(mb) +
+            ".";
+        }
+      }
+      function fillConfirm() {
+        const ml = {
+          roro: "RoRo (Roll-On/Roll-Off)",
+          lcl: "Container — Shared (LCL)",
+          fcl: "Container — Full (FCL)",
+        };
+        const oid =
+          "AB-" +
+          new Date().getFullYear() +
+          "-" +
+          (ORDERS.length + 1).toString().padStart(3, "0");
+        document.getElementById("confId").textContent = oid;
+        document.getElementById("confDate").textContent =
+          new Date().toLocaleDateString("en-GB", {
+            day: "numeric",
+            month: "long",
+            year: "numeric",
+          });
+        document.getElementById("conf-site").textContent = PD.site || "—";
+        document.getElementById("conf-veh").textContent = PD.veh || "—";
+        document.getElementById("conf-port").textContent =
+          PD.assignedPort || "—";
+        document.getElementById("conf-ship").textContent =
+          ml[_calc.method] || "—";
+        document.getElementById("conf-maxbid").textContent = fmtU(
+          parseFloat(document.getElementById("maxBid").value) || 0,
+        );
+        document.getElementById("conf-total").textContent = fmtU(
+          _calc.total || 0,
+        );
+        document.getElementById("conf-total-ngn").textContent =
+          "≈ " + fmtN(_calc.total || 0);
+      }
+      async function submitOrder() {
+        const mb = parseFloat(document.getElementById("maxBid").value) || 0;
+        const now = new Date().toISOString().split("T")[0];
+        const methodLbl = {
+          roro: "RoRo",
+          lcl: "Container LCL",
+          fcl: "Container FCL",
+        };
+        const oid =
+          "AB-" +
+          new Date().getFullYear() +
+          "-" +
+          (ORDERS.length + 1).toString().padStart(3, "0");
+        const order = {
+          id: oid,
+          client_id: CU.id,
+          client_name: (CU.first_name + " " + CU.last_name).trim(),
+          vehicle: PD.veh || "",
+          auction_site: PD.site || "",
+          auction_link: PD.url || "",
+          auction_location: PD.loc || "",
+          state: PD.state || "",
+          lot_id: PD.lotId || "",
+          assigned_port: PD.assignedPort || "",
+          towing_usd: PD.towingCost || 0,
+          shipping_method: methodLbl[_calc.method] || "RoRo",
+          vehicle_type: _calc.vtype || "sedan",
+          bid_price_usd: _calc.ap || 0,
+          max_bid_usd: mb,
+          total_usd: _calc.total || 0,
+          total_ngn: Math.round((_calc.total || 0) * NGN_RATE),
+          status: "Bid Won",
+          date: now,
+          created_at: new Date().toISOString(),
+        };
+        const txns = [
+          {
+            order_id: oid,
+            date: now,
+            description: "Auction Bid (Pending)",
+            usd: _calc.ap,
+            type: "bid",
+            is_paid: false,
+          },
+          {
+            order_id: oid,
+            date: now,
+            description: "Bidding & Payment Fee",
+            usd: _calc.bidFee,
+            type: "fee",
+            is_paid: false,
+          },
+          {
+            order_id: oid,
+            date: now,
+            description: "Towing — " + PD.assignedPort,
+            usd: _calc.towing,
+            type: "towing",
+            is_paid: false,
+          },
+          {
+            order_id: oid,
+            date: now,
+            description: "Port Handling & Docs",
+            usd: _calc.portFee,
+            type: "port",
+            is_paid: false,
+          },
+          {
+            order_id: oid,
+            date: now,
+            description: "Ocean Freight — " + (methodLbl[_calc.method] || ""),
+            usd: _calc.freight,
+            type: "freight",
+            is_paid: false,
+          },
+          {
+            order_id: oid,
+            date: now,
+            description: "Title & Export Docs",
+            usd: _calc.docs,
+            type: "docs",
+            is_paid: false,
+          },
+        ];
+        showLoading("Saving your order...");
+        if (SB) {
+          const { error: oe } = await SB.from("orders").insert(order);
+          if (oe) {
+            hideLoading();
+            alert("Error saving order: " + oe.message);
+            return;
+          }
+          await SB.from("transactions").insert(txns);
+          await SB.from("notifications").insert({
+            user_id: CU.id,
+            icon: "📋",
+            body:
+              "New import order submitted: " +
+              order.vehicle +
+              " (" +
+              oid +
+              "). Autobridge will contact you within 24 hours.",
+          });
+        }
+        hideLoading();
+        ORDERS.unshift(order);
+        TXNS.push(
+          ...txns.map((t, i) => ({ ...t, id: "t_" + Date.now() + "_" + i })),
+        );
+        await pushNotif(
+          CU.id,
+          "📋",
+          "Order submitted: '+order.vehicle+' ('+oid+'). We'll contact you within 24 hours.",
+        );
+        renderOrders();
+        renderDashboard();
+        document.getElementById("confirmView").style.display = "none";
+        document.getElementById("successView").style.display = "block";
+        document.getElementById("wizNav").style.display = "none";
+      }
+
+      // ─── ORDERS TABLE ───
+      function renderOrders() {
+        const q = (
+          document.getElementById("otSearch").value || ""
+        ).toLowerCase();
+        const sf = document.getElementById("otFilter").value;
+        const SM = {
+          "Bid Won": "sb-won",
+          "In Transit": "sb-transit",
+          "At Port": "sb-port",
+          Shipped: "sb-shipped",
+          Delivered: "sb-delivered",
+          "Awaiting Pickup": "sb-pickup",
+        };
+        const rows = ORDERS.filter((o) => {
+          const mq =
+            !q ||
+            (o.id + o.vehicle + o.assigned_port + o.status)
+              .toLowerCase()
+              .includes(q);
+          return mq && (!sf || o.status === sf);
+        });
+        document.getElementById("ordersTbody").innerHTML =
+          rows
+            .map(
+              (o) => `
+          <tr>
+            <td style="font-weight:700;color:var(--gold);font-size:11px;">${o.id}</td>
+            <td><div style="font-weight:600;">${o.vehicle || "—"}</div><a href="${o.auction_link || "#"}" target="_blank" class="alink">${o.auction_site || ""}${o.lot_id ? " #" + o.lot_id : ""}</a></td>
+            <td style="font-size:12px;">${o.assigned_port || "—"}</td>
+            <td style="font-size:12px;">${o.shipping_method || "—"}</td>
+            <td style="font-weight:700;color:var(--blue-light);">${fmtU(o.bid_price_usd)}</td>
+            <td style="font-weight:700;color:#FCA5A5;">${fmtU(o.max_bid_usd)}</td>
+            <td style="font-weight:700;color:var(--gold);">${fmtU(o.total_usd)}</td>
+            <td style="font-size:12px;color:var(--w40);">${fmtN(o.total_usd)}</td>
+            <td><span class="sb ${SM[o.status] || "sb-pending"}">${o.status}</span></td>
+            <td style="font-size:12px;color:var(--w40);">${o.date || ""}</td>
+            <td><button class="act-btn" onclick="showTracker('${o.id}');nav('tracker')">📡</button></td>
+          </tr>`,
+            )
+            .join("") ||
+          '<tr><td colspan="11" style="text-align:center;padding:32px;color:var(--w40);">No orders yet — start a new import!</td></tr>';
+      }
+
+      // ─── TRACKER ───
+      const STAGES = [
+        { l: "Bid Placed & Confirmed", i: "🔨" },
+        { l: "Bid Won — Payment Processing", i: "✅" },
+        { l: "Vehicle Picked Up from Auction", i: "🚛" },
+        { l: "Arrived at US Sea Port", i: "⚓" },
+        { l: "Loaded onto Vessel", i: "🚢" },
+        { l: "In Ocean Transit", i: "🌊" },
+        { l: "Arrived at Apapa Port, Lagos", i: "🇳🇬" },
+        { l: "Cleared Customs & Delivered", i: "🏁" },
+      ];
+      const SS = {
+        "Bid Won": 1,
+        "Awaiting Pickup": 2,
+        "In Transport": 3,
+        "At Port": 4,
+        Shipped: 5,
+        "In Transit": 6,
+        Customs: 7,
+        Delivered: 8,
+      };
+      const SM2 = {
+        "Bid Won": "sb-won",
+        "In Transit": "sb-transit",
+        "At Port": "sb-port",
+        Shipped: "sb-shipped",
+        Delivered: "sb-delivered",
+        "Awaiting Pickup": "sb-pickup",
+      };
+      function doTrack(id) {
+        const v =
+          id || document.getElementById("trackInp").value.trim().toUpperCase();
+        showTracker(v);
+      }
+      function showTracker(id) {
+        const o = ORDERS.find((o) => o.id === id);
+        if (!o) {
+          document.getElementById("trackResult").innerHTML =
+            '<div style="text-align:center;padding:32px;color:var(--w40);">Order not found.</div>';
+          return;
+        }
+        const si = SS[o.status] || 1;
+        const d0 = new Date(o.date || o.created_at || Date.now());
+        const dates = STAGES.map((_, i) => {
+          if (i >= si) return "";
+          const d = new Date(d0);
+          d.setDate(d.getDate() + i * 3);
+          return d.toLocaleDateString("en-GB", {
+            day: "numeric",
+            month: "short",
+          });
+        });
+        document.getElementById("trackResult").innerHTML = `
+          <div style="background:var(--navy2);border:1px solid var(--border2);border-radius:17px;overflow:hidden;">
+            <div style="background:var(--navy3);padding:18px 22px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:flex-start;">
+              <div><div style="font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--gold);letter-spacing:2px;">${o.id}</div>
+                <div style="font-size:14px;font-weight:600;margin-top:2px;">${o.vehicle || "—"}</div>
+                <div style="font-size:12px;color:var(--w40);margin-top:2px;">${o.auction_site || ""} · ${o.auction_location || ""} → Apapa Port, Lagos 🇳🇬</div></div>
+              <span class="sb ${SM2[o.status] || "sb-pending"}">${o.status}</span>
+            </div>
+            <div style="padding:22px;">
+              <div class="timeline">
+                ${STAGES.map((s, i) => {
+                  const done = i < si - 1,
+                    active = i === si - 1,
+                    pend = i > si - 1;
+                  return `<div class="tl-item">
+                  <div class="tl-dot ${done ? "done" : active ? "active" : "pend"}">${done ? "✓" : s.i}</div>
+                  <div><div class="tl-stage ${done ? "done" : active ? "active" : "pend"}">${s.l}</div>
+                  ${dates[i] ? '<div class="tl-date">' + dates[i] + "</div>" : ""}
+                  ${active ? '<div class="tl-note" style="color:var(--gold);">▶ Current status — awaiting update from Autobridge</div>' : ""}</div>
+                </div>`;
+                }).join("")}
+              </div>
+              <div class="track-meta">
+                <div class="tm-item"><div class="tm-k">Port</div><div class="tm-v" style="color:#34D399;font-size:12px;">${o.assigned_port || "—"}</div></div>
+                <div class="tm-item"><div class="tm-k">Method</div><div class="tm-v">${o.shipping_method || "—"}</div></div>
+                <div class="tm-item"><div class="tm-k">Max Bid</div><div class="tm-v" style="color:#FCA5A5;">${fmtU(o.max_bid_usd)}</div></div>
+                <div class="tm-item"><div class="tm-k">Total Cost</div><div class="tm-v" style="color:var(--gold);">${fmtU(o.total_usd)}<div style="font-size:10px;color:var(--w40);font-weight:400;">${fmtN(o.total_usd)}</div></div></div>
+              </div>
+            </div>
+          </div>
+          <div style="text-align:center;margin-top:12px;">
+            <a href="https://wa.me/2347038219689?text=Hi%20Autobridge%2C%20please%20update%20me%20on%20order%20${o.id}" target="_blank" class="btn-next-w" style="text-decoration:none;display:inline-flex;">💬 Request Update via WhatsApp</a>
+          </div>`;
+        document.getElementById("trackInp").value = id;
+      }
+
+      // ─── FINANCIALS ───
+      function renderFinance() {
+        const myT = ORDERS.reduce((s, o) => s + (o.total_usd || 0), 0);
+        const allTxns = TXNS.filter((t) =>
+          ORDERS.find((o) => o.id === t.order_id),
+        );
+        const paidUSD = allTxns
+          .filter((t) => t.is_paid)
+          .reduce((s, t) => s + (t.usd || 0), 0);
+        const pendUSD = allTxns
+          .filter((t) => !t.is_paid)
+          .reduce((s, t) => s + (t.usd || 0), 0);
+        const bids = allTxns
+          .filter((t) => t.type === "bid")
+          .reduce((s, t) => s + (t.usd || 0), 0);
+        const ship = allTxns
+          .filter((t) => ["towing", "port", "freight"].includes(t.type))
+          .reduce((s, t) => s + (t.usd || 0), 0);
+        const stats = [
+          {
+            i: "💰",
+            v: fmtU(myT),
+            n: fmtN(myT),
+            l: "Total",
+            c: "var(--gold)",
+            b: "linear-gradient(90deg,var(--gold),var(--gold-light))",
+          },
+          {
+            i: "✅",
+            v: fmtU(paidUSD),
+            n: fmtN(paidUSD),
+            l: "Paid",
+            c: "#34D399",
+            b: "linear-gradient(90deg,var(--green),#34D399)",
+          },
+          {
+            i: "⏳",
+            v: fmtU(pendUSD),
+            n: fmtN(pendUSD),
+            l: "Pending",
+            c: "var(--orange)",
+            b: "linear-gradient(90deg,var(--orange),#FB923C)",
+          },
+          {
+            i: "🔨",
+            v: fmtU(bids),
+            n: fmtN(bids),
+            l: "Car Bids",
+            c: "var(--blue-light)",
+            b: "linear-gradient(90deg,var(--blue),var(--blue-light))",
+          },
+          {
+            i: "🚢",
+            v: fmtU(ship),
+            n: fmtN(ship),
+            l: "Shipping",
+            c: "#C4B5FD",
+            b: "linear-gradient(90deg,var(--purple),#A78BFA)",
+          },
+        ];
+        document.getElementById("finStats").innerHTML = stats
+          .map(
+            (s) => `
+          <div style="background:var(--navy2);border:1px solid var(--border);border-radius:13px;padding:17px;position:relative;overflow:hidden;">
+            <div style="position:absolute;top:0;left:0;right:0;height:3px;background:${s.b};"></div>
+            <div style="font-size:22px;margin-bottom:7px;">${s.i}</div>
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:24px;color:${s.c};line-height:1;">${s.v}</div>
+            <div style="font-size:11px;color:var(--w40);margin-top:2px;">${s.n}</div>
+            <div style="font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--w40);margin-top:5px;">${s.l}</div>
+          </div>`,
+          )
+          .join("");
+        document.getElementById("finOrderCards").innerHTML =
+          ORDERS.map((o) => {
+            const otxns = allTxns.filter((t) => t.order_id === o.id);
+            const paid = otxns
+              .filter((t) => t.is_paid)
+              .reduce((s, t) => s + (t.usd || 0), 0);
+            const pct =
+              o.total_usd > 0 ? Math.round((paid / o.total_usd) * 100) : 0;
+            const rows = otxns
+              .map(
+                (
+                  t,
+                ) => `<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--border);">
+            <div><div style="font-size:12px;font-weight:500;">${t.description}</div><div style="font-size:10px;color:var(--w40);">${t.date}</div></div>
+            <div style="text-align:right;"><div style="font-size:12px;font-weight:700;color:${t.is_paid ? "#34D399" : "#FCA5A5"};">${fmtU(t.usd)}</div><div style="font-size:10px;color:var(--w40);">${fmtN(t.usd)}</div></div>
+            <span style="margin-left:8px;font-size:10px;font-weight:700;letter-spacing:1px;padding:2px 7px;border-radius:100px;${t.is_paid ? "background:rgba(5,150,105,.12);color:#34D399;border:1px solid rgba(5,150,105,.3);" : "background:rgba(220,38,38,.1);color:#FCA5A5;border:1px solid rgba(220,38,38,.3);"}">${t.is_paid ? "PAID" : "PEND"}</span>
+          </div>`,
+              )
+              .join("");
+            return `<div style="background:var(--navy2);border:1px solid var(--border);border-radius:13px;overflow:hidden;">
+            <div style="background:var(--navy3);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);">
+              <div><div style="font-family:'Bebas Neue',sans-serif;font-size:16px;color:var(--gold);letter-spacing:1px;">${o.id}</div><div style="font-size:12px;font-weight:500;">${o.vehicle || "—"}</div></div>
+              <div style="text-align:right;"><div style="font-size:14px;font-weight:700;color:var(--gold);">${fmtU(o.total_usd)}</div><div style="font-size:10px;color:var(--w40);">${fmtN(o.total_usd)}</div></div>
+            </div>
+            <div style="padding:13px 16px;">${rows}
+              <div style="margin-top:10px;"><div style="display:flex;justify-content:space-between;font-size:11px;color:var(--w40);margin-bottom:3px;"><span>Payment progress</span><span style="color:${pct === 100 ? "#34D399" : "var(--gold)"};">${pct}%</span></div>
+              <div style="background:var(--navy);border-radius:4px;height:4px;overflow:hidden;"><div style="height:100%;width:${pct}%;background:${pct === 100 ? "var(--green)" : "var(--gold)"};border-radius:4px;"></div></div></div>
+            </div></div>`;
+          }).join("") ||
+          '<div style="text-align:center;padding:24px;color:var(--w40);">No orders yet.</div>';
+        document.getElementById("txnBody").innerHTML =
+          allTxns
+            .sort(
+              (a, b) =>
+                new Date(b.date || b.created_at) -
+                new Date(a.date || a.created_at),
+            )
+            .map(
+              (t) => `
+          <tr>
+            <td style="font-size:11px;color:var(--w40);">${t.date || "—"}</td>
+            <td><div style="font-size:13px;font-weight:500;">${t.description}</div><div style="font-size:10px;color:var(--w40);">${t.order_id}</div></td>
+            <td style="text-align:right;font-weight:700;color:${t.is_paid ? "#34D399" : "#FCA5A5"};">${fmtU(t.usd)}</td>
+            <td style="text-align:right;font-size:11px;color:var(--w40);">${fmtN(t.usd)}</td>
+            <td style="text-align:center;"><span style="font-size:10px;font-weight:700;letter-spacing:1px;padding:2px 8px;border-radius:100px;${t.is_paid ? "background:rgba(5,150,105,.12);color:#34D399;border:1px solid rgba(5,150,105,.3);" : "background:rgba(220,38,38,.1);color:#FCA5A5;border:1px solid rgba(220,38,38,.3);"}">${t.is_paid ? "Paid" : "Pending"}</span></td>
+          </tr>`,
+            )
+            .join("") ||
+          '<tr><td colspan="5" style="text-align:center;padding:20px;color:var(--w40);">No transactions yet.</td></tr>';
+      }
+
+      // ─── ADMIN ───
+      function renderAdmin() {
+        document.getElementById("adminList").innerHTML =
+          ORDERS.map(
+            (o) => `
+          <div class="aol-item" id="aoi_${o.id}" onclick="selectOrder('${o.id}')">
+            <div class="aol-id">${o.id}</div>
+            <div style="flex:1;"><div style="font-size:13px;font-weight:600;">${o.vehicle || "—"}</div><div style="font-size:11px;color:var(--w40);">${o.client_name || o.client_id} · ${o.assigned_port || ""}</div></div>
+            <span class="sb ${"Bid Won" === o.status ? "sb-won" : "In Transit" === o.status ? "sb-transit" : "sb-port"}">${o.status}</span>
+          </div>`,
+          ).join("") ||
+          '<div style="color:var(--w40);font-size:13px;padding:16px;">No orders found.</div>';
+      }
+      function selectOrder(id) {
+        document
+          .querySelectorAll(".aol-item")
+          .forEach((el) => el.classList.remove("sel"));
+        const sel = document.getElementById("aoi_" + id);
+        if (sel) sel.classList.add("sel");
+        const o = ORDERS.find((o) => o.id === id);
+        if (!o) return;
+        const statuses = [
+          "Bid Won",
+          "Awaiting Pickup",
+          "In Transport",
+          "At Port",
+          "Shipped",
+          "In Transit",
+          "Customs",
+          "Delivered",
+        ];
+        const unpaidTxns = TXNS.filter((t) => t.order_id === id && !t.is_paid);
+        document.getElementById("adminForm").innerHTML = `
+          <div style="padding-bottom:14px;margin-bottom:16px;border-bottom:1px solid var(--border);">
+            <div style="font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--gold);letter-spacing:2px;">${o.id}</div>
+            <div style="font-size:13px;font-weight:600;margin-top:2px;">${o.vehicle || "—"}</div>
+            <div style="font-size:11px;color:var(--w40);">Client: ${o.client_name || o.client_id} · ${o.assigned_port || ""}</div>
+          </div>
+          <div style="margin-bottom:14px;"><label class="uf-lbl">Order Status</label>
+            <select class="uf-sel" id="adSt" onchange="prevN('${id}')">
+              ${statuses.map((s) => `<option${s === o.status ? " selected" : ""}>${s}</option>`).join("")}
+            </select></div>
+          <div style="margin-bottom:14px;"><label class="uf-lbl">Actual Winning Bid (USD)</label>
+            <div style="position:relative;"><span style="position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--gold);font-weight:700;">$</span>
+            <input class="uf-inp" id="adBid" type="number" value="${o.bid_price_usd || 0}" style="padding-left:26px;" oninput="prevN('${id}');updNGN()"></div>
+            <div id="bidNGN" style="font-size:12px;font-weight:700;color:var(--gold-light);margin-top:5px;">${fmtU(o.bid_price_usd || 0)} = ${fmtN(o.bid_price_usd || 0)}</div></div>
+          <div style="margin-bottom:14px;"><label class="uf-lbl">Mark a Payment as Paid</label>
+            <select class="uf-sel" id="adPay">
+              <option value="">— Select payment to mark paid —</option>
+              ${unpaidTxns.map((t, i) => `<option value="${i}">${t.description} — ${fmtU(t.usd)} (${fmtN(t.usd)})</option>`).join("")}
+            </select></div>
+          <div style="margin-bottom:14px;"><label class="uf-lbl">Note to Client (optional)</label>
+            <textarea class="uf-inp" id="adNote" rows="3" oninput="prevN('${id}')" style="resize:vertical;" placeholder="e.g. Vehicle collected and heading to port.">${o.latest_note || ""}</textarea></div>
+          <div class="notif-prev" id="nPrev"><div class="np-lbl">📱 Notification Preview</div><div id="nPrevTxt" style="font-size:13px;color:var(--w70);line-height:1.5;"></div></div>
+          <button class="btn-purple" id="applyBtn" onclick="applyUpdate('${id}')">⚙️ Apply Update &amp; Notify Client</button>
+        `;
+        prevN(id);
+        updNGN();
+      }
+      function updNGN() {
+        const v = parseFloat(document.getElementById("adBid")?.value) || 0;
+        const el = document.getElementById("bidNGN");
+        if (el) el.textContent = fmtU(v) + " = " + fmtN(v);
+      }
+      function prevN(id) {
+        const o = ORDERS.find((o) => o.id === id);
+        if (!o) return;
+        const st = document.getElementById("adSt")?.value || o.status;
+        const bid =
+          parseFloat(document.getElementById("adBid")?.value) ||
+          o.bid_price_usd ||
+          0;
+        const note = document.getElementById("adNote")?.value || "";
+        let msg = "";
+        if (st === "Bid Won")
+          msg = `🎉 Bid WON on <strong>${o.vehicle}</strong>! Winning bid: <strong style="color:var(--gold-light);">${fmtU(bid)} (${fmtN(bid)})</strong>. Order: ${id}. We'll contact you to confirm payment.`;
+        else if (st === "At Port")
+          msg = `⚓ Your <strong>${o.vehicle}</strong> has arrived at <strong>${o.assigned_port}</strong> and is being prepared for loading.`;
+        else if (st === "Shipped")
+          msg = `🚢 Your <strong>${o.vehicle}</strong> has been loaded. Vessel departed from <strong>${o.assigned_port}</strong>. ETA to Apapa Port, Lagos: ~18 days.`;
+        else if (st === "In Transit")
+          msg = `🌊 Your <strong>${o.vehicle}</strong> is in ocean transit. Arriving at Apapa Port, Lagos soon.`;
+        else if (st === "Delivered")
+          msg = `🏁 DELIVERED! Your <strong>${o.vehicle}</strong> has cleared customs at Apapa Port, Lagos. Ready for pickup!`;
+        else
+          msg = `📋 Order <strong>${id}</strong> updated to: <strong>${st}</strong>.`;
+        if (note) msg += `<br><em style="color:var(--w40);">"${note}"</em>`;
+        const el = document.getElementById("nPrevTxt");
+        if (el) el.innerHTML = msg;
+      }
+      async function applyUpdate(id) {
+        const o = ORDERS.find((o) => o.id === id);
+        if (!o) return;
+        const st = document.getElementById("adSt").value;
+        const bid =
+          parseFloat(document.getElementById("adBid").value) || o.bid_price_usd;
+        const note = document.getElementById("adNote").value;
+        const payIdx = document.getElementById("adPay").value;
+        const prev = o.status;
+        o.status = st;
+        o.bid_price_usd = bid;
+        o.total_usd = bid + (o.total_usd - o.bid_price_usd);
+        o.total_ngn = Math.round(o.total_usd * NGN_RATE);
+        if (note) o.latest_note = note;
+        const unpaid = TXNS.filter((t) => t.order_id === id && !t.is_paid);
+        if (payIdx !== "" && unpaid[parseInt(payIdx)])
+          unpaid[parseInt(payIdx)].is_paid = true;
+        const bidTxn = TXNS.find((t) => t.order_id === id && t.type === "bid");
+        if (bidTxn) bidTxn.usd = bid;
+        if (SB) {
+          await SB.from("orders")
+            .update({
+              status: st,
+              bid_price_usd: bid,
+              total_usd: o.total_usd,
+              total_ngn: o.total_ngn,
+              latest_note: note,
+            })
+            .eq("id", id);
+          if (payIdx !== "" && unpaid[parseInt(payIdx)]) {
+            await SB.from("transactions")
+              .update({ is_paid: true })
+              .eq("id", unpaid[parseInt(payIdx)].id);
+          }
+          if (bidTxn)
+            await SB.from("transactions")
+              .update({ usd: bid })
+              .eq("id", bidTxn.id);
+        }
+        // Build notification
+        let icon = "📋",
+          body = "";
+        if (st === "Bid Won" && prev !== "Bid Won") {
+          icon = "🎉";
+          body = `Bid WON on ${o.vehicle}! Winning price: ${fmtU(bid)} (${fmtN(bid)}). Order: ${id}. We will contact you shortly.`;
+        } else if (st === "Shipped") {
+          icon = "🚢";
+          body = `Your ${o.vehicle} has been loaded. Vessel departed ${o.assigned_port}. ETA Apapa Port ~18 days. Order: ${id}.`;
+        } else if (st === "In Transit") {
+          icon = "🌊";
+          body = `Your ${o.vehicle} (${id}) is in ocean transit. Arriving at Apapa Port, Lagos soon.`;
+        } else if (st === "At Port") {
+          icon = "⚓";
+          body = `Your ${o.vehicle} arrived at ${o.assigned_port} and is being prepared for loading. Order: ${id}.`;
+        } else if (st === "Delivered") {
+          icon = "🏁";
+          body = `DELIVERED! Your ${o.vehicle} has cleared customs at Apapa Port, Lagos. Ready for pickup!`;
+        } else {
+          body = `Order ${id} updated to: ${st}.${note ? " " + note : ""}`;
+        }
+        if (SB)
+          await SB.from("notifications").insert({
+            user_id: o.client_id,
+            icon,
+            body,
+          });
+        if (o.client_id === CU.id || CU.role === "admin")
+          await pushNotif(o.client_id, icon, body);
+        renderAdmin();
+        renderOrders();
+        renderFinance();
+        renderDashboard();
+        selectOrder(id);
+        const btn = document.getElementById("applyBtn");
+        if (btn) {
+          btn.textContent = "✅ Saved & Notification Sent!";
+          btn.style.background = "linear-gradient(135deg,var(--green),#047857)";
+          setTimeout(() => {
+            btn.textContent = "⚙️ Apply Update & Notify Client";
+            btn.style.background = "";
+          }, 3000);
+        }
+      }
+
+      // ─── PROFILE ───
+      async function saveProfile() {
+        const btn = event.target;
+        if (SB && CU?.id) {
+          const nm = (document.getElementById("eNm").value || "").split(" ");
+          await SB.from("profiles")
+            .update({
+              first_name: nm[0] || "",
+              last_name: nm.slice(1).join(" ") || "",
+              phone: document.getElementById("ePh").value,
+              city: document.getElementById("eCt").value,
+            })
+            .eq("id", CU.id);
+        }
+        btn.textContent = "✓ Saved!";
+        btn.style.background = "linear-gradient(135deg,var(--green),#047857)";
+        setTimeout(() => {
+          btn.textContent = "Save Changes";
+          btn.style.background = "";
+        }, 2500);
+      }
+
+    </script>
+  </body>
+</html>
